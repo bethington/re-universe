@@ -1,0 +1,90 @@
+[
+  {
+    "dll": "Bnclient.dll",
+    "hooks": 1,
+    "transplanted": 1,
+    "patched": 1,
+    "internal_fixups": 0,
+    "section_size": 23
+  },
+  {
+    "dll": "D2CLIENT.dll",
+    "hooks": 44,
+    "transplanted": 44,
+    "patched": 44,
+    "internal_fixups": 1,
+    "section_size": 1376
+  },
+  {
+    "dll": "D2COMMON.dll",
+    "hooks": 12,
+    "transplanted": 12,
+    "patched": 12,
+    "internal_fixups": 0,
+    "section_size": 318
+  },
+  {
+    "dll": "D2DDraw.dll",
+    "hooks": 5,
+    "transplanted": 5,
+    "patched": 5,
+    "internal_fixups": 0,
+    "section_size": 167
+  },
+  {
+    "dll": "D2Direct3D.dll",
+    "hooks": 2,
+    "transplanted": 2,
+    "patched": 2,
+    "internal_fixups": 0,
+    "section_size": 39
+  },
+  {
+    "dll": "D2GAME.dll",
+    "hooks": 9,
+    "transplanted": 9,
+    "patched": 9,
+    "internal_fixups": 0,
+    "section_size": 153
+  },
+  {
+    "dll": "D2Glide.dll",
+    "hooks": 2,
+    "transplanted": 2,
+    "patched": 2,
+    "internal_fixups": 0,
+    "section_size": 40
+  },
+  {
+    "dll": "D2MCPClient.dll",
+    "hooks": 1,
+    "transplanted": 1,
+    "patched": 1,
+    "internal_fixups": 0,
+    "section_size": 53
+  },
+  {
+    "dll": "D2MULTI.dll",
+    "hooks": 2,
+    "transplanted": 2,
+    "patched": 2,
+    "internal_fixups": 0,
+    "section_size": 86
+  },
+  {
+    "dll": "D2Win.dll",
+    "hooks": 1,
+    "transplanted": 1,
+    "patched": 1,
+    "internal_fixups": 0,
+    "section_size": 49
+  },
+  {
+    "dll": "D2gfx.dll",
+    "hooks": 3,
+    "transplanted": 3,
+    "patched": 3,
+    "internal_fixups": 0,
+    "section_size": 211
+  }
+]

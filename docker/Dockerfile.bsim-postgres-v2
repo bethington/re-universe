@@ -1,0 +1,81 @@
+# PostgreSQL with Ghidra BSim lshvector, pgvector, and Apache AGE extensions
+# This Dockerfile builds lshvector from Ghidra source, pgvector for semantic search,
+# and Apache AGE for graph database capabilities, all installed into PostgreSQL 15
+
+FROM postgres:15 AS builder
+
+# Install build dependencies (includes AGE requirements: bison, flex, libreadline-dev)
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    postgresql-server-dev-15 \
+    postgresql-contrib-15 \
+    bison \
+    flex \
+    libreadline-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Clone Ghidra repository (only the lshvector source needed)
+WORKDIR /build
+RUN git clone --depth 1 --filter=blob:none --sparse \
+    https://github.com/NationalSecurityAgency/ghidra.git && \
+    cd ghidra && \
+    git sparse-checkout set Ghidra/Features/BSim/src/lshvector
+
+# Build the lshvector extension
+WORKDIR /build/ghidra/Ghidra/Features/BSim/src/lshvector
+RUN cp c/*.c c/*.h . && PG_CONFIG=/usr/bin/pg_config make -f Makefile.lshvector
+
+# Clone and build pgvector extension
+WORKDIR /build
+RUN git clone --depth 1 --branch v0.6.0 https://github.com/pgvector/pgvector.git && \
+    cd pgvector && \
+    make && \
+    make install
+
+# Clone and build Apache AGE extension
+WORKDIR /build
+RUN git clone --depth 1 --branch release/PG15/1.5.0 https://github.com/apache/age.git && \
+    cd age && \
+    make && \
+    make install
+
+# Final image
+FROM postgres:15
+
+# Copy built extensions from builder stage
+# LSHVector extension (Ghidra BSim)
+COPY --from=builder /build/ghidra/Ghidra/Features/BSim/src/lshvector/lshvector.so \
+    /usr/lib/postgresql/15/lib/
+COPY --from=builder /build/ghidra/Ghidra/Features/BSim/src/lshvector/lshvector.control \
+    /usr/share/postgresql/15/extension/
+COPY --from=builder /build/ghidra/Ghidra/Features/BSim/src/lshvector/lshvector--1.0.sql \
+    /usr/share/postgresql/15/extension/
+
+# pgvector extension (for semantic search)
+COPY --from=builder /usr/lib/postgresql/15/lib/vector.so \
+    /usr/lib/postgresql/15/lib/
+COPY --from=builder /usr/share/postgresql/15/extension/vector* \
+    /usr/share/postgresql/15/extension/
+
+# Apache AGE extension (for graph database)
+COPY --from=builder /usr/lib/postgresql/15/lib/age.so \
+    /usr/lib/postgresql/15/lib/
+COPY --from=builder /usr/share/postgresql/15/extension/age* \
+    /usr/share/postgresql/15/extension/
+
+# Verify extension files are in place
+RUN ls -la /usr/lib/postgresql/15/lib/lshvector.so && \
+    ls -la /usr/lib/postgresql/15/lib/vector.so && \
+    ls -la /usr/lib/postgresql/15/lib/age.so && \
+    ls -la /usr/share/postgresql/15/extension/lshvector* && \
+    ls -la /usr/share/postgresql/15/extension/vector* && \
+    ls -la /usr/share/postgresql/15/extension/age*
+
+# Copy BSim initialization scripts
+COPY bsim-init/ /docker-entrypoint-initdb.d/
+
+# Make init scripts executable
+RUN chmod +x /docker-entrypoint-initdb.d/*.sh
+
+# Default entrypoint from postgres image

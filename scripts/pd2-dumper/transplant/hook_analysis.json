@@ -1,0 +1,2457 @@
+{
+  "summary": {
+    "total_hooks": 82,
+    "unique_functions": 75,
+    "tier1_count": 2,
+    "tier2_count": 9,
+    "tier3_count": 63,
+    "tier4_count": 1
+  },
+  "tier1": [
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 414727,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5136,
+      "target_abs": 1818694672,
+      "function_size": 4,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 0,
+      "analysis": {
+        "rva": 5136,
+        "abs_addr": 1818694672,
+        "size": 4,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": true,
+        "complexity_score": 0
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 777974,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 1673152,
+      "target_abs": 270108608,
+      "function_size": 5,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 0,
+      "analysis": {
+        "rva": 1673152,
+        "abs_addr": 270108608,
+        "size": 5,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": true,
+        "complexity_score": 0
+      }
+    }
+  ],
+  "tier2": [
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 282479,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2189360,
+      "target_abs": 270624816,
+      "function_size": 48,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 1,
+      "found_ret": true,
+      "complexity": 5,
+      "analysis": {
+        "rva": 2189360,
+        "abs_addr": 270624816,
+        "size": 48,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 1,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [
+          {
+            "offset": 10,
+            "abs_addr": 270991444,
+            "section": ".rdata"
+          }
+        ],
+        "is_leaf": true,
+        "complexity_score": 5
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 498858,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2363360,
+      "target_abs": 270798816,
+      "function_size": 17,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 1,
+      "found_ret": true,
+      "complexity": 5,
+      "analysis": {
+        "rva": 2363360,
+        "abs_addr": 270798816,
+        "size": 17,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 1,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [
+          {
+            "offset": 7,
+            "abs_addr": 271638120,
+            "section": ".data"
+          }
+        ],
+        "is_leaf": true,
+        "complexity_score": 5
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 499040,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2363280,
+      "target_abs": 270798736,
+      "function_size": 17,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 1,
+      "found_ret": true,
+      "complexity": 5,
+      "analysis": {
+        "rva": 2363280,
+        "abs_addr": 270798736,
+        "size": 17,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 1,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [
+          {
+            "offset": 7,
+            "abs_addr": 271638120,
+            "section": ".data"
+          }
+        ],
+        "is_leaf": true,
+        "complexity_score": 5
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 499302,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2363328,
+      "target_abs": 270798784,
+      "function_size": 17,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 1,
+      "found_ret": true,
+      "complexity": 5,
+      "analysis": {
+        "rva": 2363328,
+        "abs_addr": 270798784,
+        "size": 17,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 1,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [
+          {
+            "offset": 7,
+            "abs_addr": 271638120,
+            "section": ".data"
+          }
+        ],
+        "is_leaf": true,
+        "complexity_score": 5
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 500134,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2363408,
+      "target_abs": 270798864,
+      "function_size": 16,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 1,
+      "found_ret": true,
+      "complexity": 5,
+      "analysis": {
+        "rva": 2363408,
+        "abs_addr": 270798864,
+        "size": 16,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 1,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [
+          {
+            "offset": 3,
+            "abs_addr": 271638120,
+            "section": ".data"
+          }
+        ],
+        "is_leaf": true,
+        "complexity_score": 5
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 500358,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2363424,
+      "target_abs": 270798880,
+      "function_size": 16,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 1,
+      "found_ret": true,
+      "complexity": 5,
+      "analysis": {
+        "rva": 2363424,
+        "abs_addr": 270798880,
+        "size": 16,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 1,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [
+          {
+            "offset": 3,
+            "abs_addr": 271638120,
+            "section": ".data"
+          }
+        ],
+        "is_leaf": true,
+        "complexity_score": 5
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 501025,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2363392,
+      "target_abs": 270798848,
+      "function_size": 16,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 1,
+      "found_ret": true,
+      "complexity": 5,
+      "analysis": {
+        "rva": 2363392,
+        "abs_addr": 270798848,
+        "size": 16,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 1,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [
+          {
+            "offset": 3,
+            "abs_addr": 271638120,
+            "section": ".data"
+          }
+        ],
+        "is_leaf": true,
+        "complexity_score": 5
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 500616,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2363312,
+      "target_abs": 270798768,
+      "function_size": 33,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 1,
+      "data_refs": 2,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2363312,
+        "abs_addr": 270798768,
+        "size": 33,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 1,
+        "data_refs": 2,
+        "internal_call_targets": [],
+        "external_call_details": [
+          {
+            "offset": 12,
+            "target_abs": -1645161700,
+            "target_module": null
+          }
+        ],
+        "data_ref_details": [
+          {
+            "offset": 3,
+            "abs_addr": 271638120,
+            "section": ".data"
+          },
+          {
+            "offset": 23,
+            "abs_addr": 271638120,
+            "section": ".data"
+          }
+        ],
+        "is_leaf": true,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 244207,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 1797424,
+      "target_abs": 270232880,
+      "function_size": 36,
+      "is_leaf": true,
+      "internal_calls": 0,
+      "external_calls": 0,
+      "data_refs": 3,
+      "found_ret": true,
+      "complexity": 15,
+      "analysis": {
+        "rva": 1797424,
+        "abs_addr": 270232880,
+        "size": 36,
+        "found_ret": true,
+        "internal_calls": 0,
+        "external_calls": 0,
+        "data_refs": 3,
+        "internal_call_targets": [],
+        "external_call_details": [],
+        "data_ref_details": [
+          {
+            "offset": 1,
+            "abs_addr": 272708256,
+            "section": ".data"
+          },
+          {
+            "offset": 14,
+            "abs_addr": 272707624,
+            "section": ".data"
+          },
+          {
+            "offset": 25,
+            "abs_addr": 272708364,
+            "section": ".data"
+          }
+        ],
+        "is_leaf": true,
+        "complexity_score": 15
+      },
+      "additional_sites": [
+        {
+          "src": "D2CLIENT.dll",
+          "rva": 395498
+        }
+      ]
+    }
+  ],
+  "tier3": [
+    {
+      "hook_type": "CALL",
+      "source_dll": "Bnclient.dll",
+      "source_rva": 60086,
+      "target_dll": "BH.dll",
+      "target_rva": 447408,
+      "target_abs": 65786800,
+      "function_size": 23,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 447408,
+        "abs_addr": 65786800,
+        "size": 23,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          446032
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 69117,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5536,
+      "target_abs": 1818695072,
+      "function_size": 20,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5536,
+        "abs_addr": 1818695072,
+        "size": 20,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          109120
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 159643,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5856,
+      "target_abs": 1818695392,
+      "function_size": 18,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5856,
+        "abs_addr": 1818695392,
+        "size": 18,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          113424
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 160407,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 4176,
+      "target_abs": 1818693712,
+      "function_size": 21,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 4176,
+        "abs_addr": 1818693712,
+        "size": 21,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          73216
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 197523,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2353840,
+      "target_abs": 270789296,
+      "function_size": 17,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2353840,
+        "abs_addr": 270789296,
+        "size": 17,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2399488
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 209211,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2353680,
+      "target_abs": 270789136,
+      "function_size": 41,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2353680,
+        "abs_addr": 270789136,
+        "size": 41,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2399296
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 279088,
+      "target_dll": "BH.dll",
+      "target_rva": 447344,
+      "target_abs": 65786736,
+      "function_size": 17,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 447344,
+        "abs_addr": 65786736,
+        "size": 17,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          445088
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 279635,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5344,
+      "target_abs": 1818694880,
+      "function_size": 33,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5344,
+        "abs_addr": 1818694880,
+        "size": 33,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          108544
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      },
+      "additional_sites": [
+        {
+          "src": "D2CLIENT.dll",
+          "rva": 417350
+        }
+      ]
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 327280,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 4622,
+      "target_abs": 1818694158,
+      "function_size": 14,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 4622,
+        "abs_addr": 1818694158,
+        "size": 14,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          92560
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 327440,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 4878,
+      "target_abs": 1818694414,
+      "function_size": 14,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 4878,
+        "abs_addr": 1818694414,
+        "size": 14,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          99232
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 352556,
+      "target_dll": "BH.dll",
+      "target_rva": 581472,
+      "target_abs": 65920864,
+      "function_size": 15,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 581472,
+        "abs_addr": 65920864,
+        "size": 15,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          568096
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 364682,
+      "target_dll": "BH.dll",
+      "target_rva": 581840,
+      "target_abs": 65921232,
+      "function_size": 19,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 581840,
+        "abs_addr": 65921232,
+        "size": 19,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          581760
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 365699,
+      "target_dll": "BH.dll",
+      "target_rva": 581808,
+      "target_abs": 65921200,
+      "function_size": 10,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 581808,
+        "abs_addr": 65921200,
+        "size": 10,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          581728
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 403145,
+      "target_dll": "BH.dll",
+      "target_rva": 447312,
+      "target_abs": 65786704,
+      "function_size": 10,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 447312,
+        "abs_addr": 65786704,
+        "size": 10,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          445040
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 414176,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5600,
+      "target_abs": 1818695136,
+      "function_size": 29,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5600,
+        "abs_addr": 1818695136,
+        "size": 29,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          109920
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 418424,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5377,
+      "target_abs": 1818694913,
+      "function_size": 33,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5377,
+        "abs_addr": 1818694913,
+        "size": 33,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          108544
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 418474,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5664,
+      "target_abs": 1818695200,
+      "function_size": 33,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5664,
+        "abs_addr": 1818695200,
+        "size": 33,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          111200
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 566480,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5808,
+      "target_abs": 1818695344,
+      "function_size": 22,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5808,
+        "abs_addr": 1818695344,
+        "size": 22,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          112560
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 598886,
+      "target_dll": "BH.dll",
+      "target_rva": 581440,
+      "target_abs": 65920832,
+      "function_size": 23,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 581440,
+        "abs_addr": 65920832,
+        "size": 23,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          561104
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 604783,
+      "target_dll": "BH.dll",
+      "target_rva": 581600,
+      "target_abs": 65920992,
+      "function_size": 24,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 581600,
+        "abs_addr": 65920992,
+        "size": 24,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          581088
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 608948,
+      "target_dll": "BH.dll",
+      "target_rva": 581584,
+      "target_abs": 65920976,
+      "function_size": 10,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 581584,
+        "abs_addr": 65920976,
+        "size": 10,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          581088
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 611298,
+      "target_dll": "BH.dll",
+      "target_rva": 581568,
+      "target_abs": 65920960,
+      "function_size": 10,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 581568,
+        "abs_addr": 65920960,
+        "size": 10,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          581152
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 666277,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2353776,
+      "target_abs": 270789232,
+      "function_size": 24,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2353776,
+        "abs_addr": 270789232,
+        "size": 24,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2210640
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 682915,
+      "target_dll": "BH.dll",
+      "target_rva": 581872,
+      "target_abs": 65921264,
+      "function_size": 10,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 581872,
+        "abs_addr": 65921264,
+        "size": 10,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          581632
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 719184,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5410,
+      "target_abs": 1818694946,
+      "function_size": 33,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5410,
+        "abs_addr": 1818694946,
+        "size": 33,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          108544
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 776479,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2359872,
+      "target_abs": 270795328,
+      "function_size": 7,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2359872,
+        "abs_addr": 270795328,
+        "size": 7,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          1796464
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 790170,
+      "target_dll": "BH.dll",
+      "target_rva": 581792,
+      "target_abs": 65921184,
+      "function_size": 8,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 581792,
+        "abs_addr": 65921184,
+        "size": 8,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          581632
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      },
+      "additional_sites": [
+        {
+          "src": "D2CLIENT.dll",
+          "rva": 802126
+        }
+      ]
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 801270,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5760,
+      "target_abs": 1818695296,
+      "function_size": 16,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5760,
+        "abs_addr": 1818695296,
+        "size": 16,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          111776
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 50588,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2356240,
+      "target_abs": 270791696,
+      "function_size": 11,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2356240,
+        "abs_addr": 270791696,
+        "size": 11,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2219888
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      },
+      "additional_sites": [
+        {
+          "src": "D2COMMON.dll",
+          "rva": 106474
+        },
+        {
+          "src": "D2GAME.dll",
+          "rva": 190673
+        }
+      ]
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 78496,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 4896,
+      "target_abs": 1818694432,
+      "function_size": 30,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 4896,
+        "abs_addr": 1818694432,
+        "size": 30,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          99856
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 78656,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 4928,
+      "target_abs": 1818694464,
+      "function_size": 33,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 4928,
+        "abs_addr": 1818694464,
+        "size": 33,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          100752
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 107234,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2361232,
+      "target_abs": 270796688,
+      "function_size": 7,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2361232,
+        "abs_addr": 270796688,
+        "size": 7,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          1862928
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 185033,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2355488,
+      "target_abs": 270790944,
+      "function_size": 7,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2355488,
+        "abs_addr": 270790944,
+        "size": 7,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          1858112
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 239376,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2360880,
+      "target_abs": 270796336,
+      "function_size": 22,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2360880,
+        "abs_addr": 270796336,
+        "size": 22,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          1862544
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 419840,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2360912,
+      "target_abs": 270796368,
+      "function_size": 18,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2360912,
+        "abs_addr": 270796368,
+        "size": 18,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          1862608
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 532256,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 4976,
+      "target_abs": 1818694512,
+      "function_size": 33,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 4976,
+        "abs_addr": 1818694512,
+        "size": 33,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          101728
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 532400,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5024,
+      "target_abs": 1818694560,
+      "function_size": 30,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5024,
+        "abs_addr": 1818694560,
+        "size": 30,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          102704
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 532528,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5056,
+      "target_abs": 1818694592,
+      "function_size": 30,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5056,
+        "abs_addr": 1818694592,
+        "size": 30,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          103632
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2DDraw.dll",
+      "source_rva": 27120,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5984,
+      "target_abs": 1818695520,
+      "function_size": 20,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5984,
+        "abs_addr": 1818695520,
+        "size": 20,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          115088
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2DDraw.dll",
+      "source_rva": 34242,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 5936,
+      "target_abs": 1818695472,
+      "function_size": 40,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 5936,
+        "abs_addr": 1818695472,
+        "size": 40,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          114336
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2DDraw.dll",
+      "source_rva": 34278,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 6064,
+      "target_abs": 1818695600,
+      "function_size": 40,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 6064,
+        "abs_addr": 1818695600,
+        "size": 40,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          116160
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2DDraw.dll",
+      "source_rva": 37991,
+      "target_dll": "SGD2FreeDisplayFix.dll",
+      "target_rva": 7424,
+      "target_abs": 1834556672,
+      "function_size": 14,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 7424,
+        "abs_addr": 1834556672,
+        "size": 14,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          6960
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      },
+      "additional_sites": [
+        {
+          "src": "D2Direct3D.dll",
+          "rva": 65538
+        }
+      ]
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2DDraw.dll",
+      "source_rva": 38050,
+      "target_dll": "SGD2FreeDisplayFix.dll",
+      "target_rva": 10400,
+      "target_abs": 1834559648,
+      "function_size": 23,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 10400,
+        "abs_addr": 1834559648,
+        "size": 23,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          6976
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2Direct3D.dll",
+      "source_rva": 65584,
+      "target_dll": "SGD2FreeDisplayFix.dll",
+      "target_rva": 20864,
+      "target_abs": 1834570112,
+      "function_size": 23,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 20864,
+        "abs_addr": 1834570112,
+        "size": 23,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          6976
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2GAME.dll",
+      "source_rva": 85558,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2353888,
+      "target_abs": 270789344,
+      "function_size": 13,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2353888,
+        "abs_addr": 270789344,
+        "size": 13,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2211328
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2GAME.dll",
+      "source_rva": 132834,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2356256,
+      "target_abs": 270791712,
+      "function_size": 11,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2356256,
+        "abs_addr": 270791712,
+        "size": 11,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2219920
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2GAME.dll",
+      "source_rva": 446782,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2354864,
+      "target_abs": 270790320,
+      "function_size": 9,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2354864,
+        "abs_addr": 270790320,
+        "size": 9,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2211216
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2GAME.dll",
+      "source_rva": 589277,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2360128,
+      "target_abs": 270795584,
+      "function_size": 11,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2360128,
+        "abs_addr": 270795584,
+        "size": 11,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2257984
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2GAME.dll",
+      "source_rva": 601178,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2353808,
+      "target_abs": 270789264,
+      "function_size": 18,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2353808,
+        "abs_addr": 270789264,
+        "size": 18,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          1883584
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2GAME.dll",
+      "source_rva": 774982,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2361216,
+      "target_abs": 270796672,
+      "function_size": 9,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2361216,
+        "abs_addr": 270796672,
+        "size": 9,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2258864
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2GAME.dll",
+      "source_rva": 782830,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2361408,
+      "target_abs": 270796864,
+      "function_size": 16,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2361408,
+        "abs_addr": 270796864,
+        "size": 16,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          2275712
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2GAME.dll",
+      "source_rva": 906540,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2355728,
+      "target_abs": 270791184,
+      "function_size": 9,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 2355728,
+        "abs_addr": 270791184,
+        "size": 9,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          1887408
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2Glide.dll",
+      "source_rva": 31273,
+      "target_dll": "SGD2FreeDisplayFix.dll",
+      "target_rva": 26400,
+      "target_abs": 1834575648,
+      "function_size": 14,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 26400,
+        "abs_addr": 1834575648,
+        "size": 14,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          25632
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2Glide.dll",
+      "source_rva": 31319,
+      "target_dll": "SGD2FreeDisplayFix.dll",
+      "target_rva": 30672,
+      "target_abs": 1834579920,
+      "function_size": 24,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 30672,
+        "abs_addr": 1834579920,
+        "size": 24,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          6976
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2MCPClient.dll",
+      "source_rva": 27095,
+      "target_dll": "BH.dll",
+      "target_rva": 447440,
+      "target_abs": 65786832,
+      "function_size": 20,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 447440,
+        "abs_addr": 65786832,
+        "size": 20,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          446080
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2MULTI.dll",
+      "source_rva": 67488,
+      "target_dll": "BH.dll",
+      "target_rva": 447616,
+      "target_abs": 65787008,
+      "function_size": 38,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 447616,
+        "abs_addr": 65787008,
+        "size": 38,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          446672
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "JMP",
+      "source_dll": "D2MULTI.dll",
+      "source_rva": 67744,
+      "target_dll": "BH.dll",
+      "target_rva": 447568,
+      "target_abs": 65786960,
+      "function_size": 38,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 447568,
+        "abs_addr": 65786960,
+        "size": 38,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          446672
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2Win.dll",
+      "source_rva": 95688,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 6624,
+      "target_abs": 1818696160,
+      "function_size": 49,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 6624,
+        "abs_addr": 1818696160,
+        "size": 49,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          125152
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2gfx.dll",
+      "source_rva": 32720,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 6496,
+      "target_abs": 1818696032,
+      "function_size": 24,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 6496,
+        "abs_addr": 1818696032,
+        "size": 24,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          118528
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2gfx.dll",
+      "source_rva": 33051,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 6400,
+      "target_abs": 1818695936,
+      "function_size": 17,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 6400,
+        "abs_addr": 1818695936,
+        "size": 17,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          120848
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2gfx.dll",
+      "source_rva": 33742,
+      "target_dll": "SGD2FreeRes.dll",
+      "target_rva": 6368,
+      "target_abs": 1818695904,
+      "function_size": 17,
+      "is_leaf": false,
+      "internal_calls": 1,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 10,
+      "analysis": {
+        "rva": 6368,
+        "abs_addr": 1818695904,
+        "size": 17,
+        "found_ret": true,
+        "internal_calls": 1,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          120064
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 10
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 276644,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 1797408,
+      "target_abs": 270232864,
+      "function_size": 15,
+      "is_leaf": false,
+      "internal_calls": 2,
+      "external_calls": 0,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 20,
+      "analysis": {
+        "rva": 1797408,
+        "abs_addr": 270232864,
+        "size": 15,
+        "found_ret": true,
+        "internal_calls": 2,
+        "external_calls": 0,
+        "data_refs": 0,
+        "internal_call_targets": [
+          1797424,
+          2092880
+        ],
+        "external_call_details": [],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 20
+      }
+    },
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2COMMON.dll",
+      "source_rva": 210092,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 2360512,
+      "target_abs": 270795968,
+      "function_size": 31,
+      "is_leaf": false,
+      "internal_calls": 2,
+      "external_calls": 1,
+      "data_refs": 0,
+      "found_ret": true,
+      "complexity": 20,
+      "analysis": {
+        "rva": 2360512,
+        "abs_addr": 270795968,
+        "size": 31,
+        "found_ret": true,
+        "internal_calls": 2,
+        "external_calls": 1,
+        "data_refs": 0,
+        "internal_call_targets": [
+          1862064,
+          2226560
+        ],
+        "external_call_details": [
+          {
+            "offset": 10,
+            "target_abs": -588197486,
+            "target_module": null
+          }
+        ],
+        "data_ref_details": [],
+        "is_leaf": false,
+        "complexity_score": 20
+      }
+    }
+  ],
+  "tier4": [
+    {
+      "hook_type": "CALL",
+      "source_dll": "D2CLIENT.dll",
+      "source_rva": 416205,
+      "target_dll": "ProjectDiablo.dll",
+      "target_rva": 1791840,
+      "target_abs": 270227296,
+      "function_size": 62,
+      "is_leaf": false,
+      "internal_calls": 3,
+      "external_calls": 0,
+      "data_refs": 2,
+      "found_ret": true,
+      "complexity": 40,
+      "analysis": {
+        "rva": 1791840,
+        "abs_addr": 270227296,
+        "size": 62,
+        "found_ret": true,
+        "internal_calls": 3,
+        "external_calls": 0,
+        "data_refs": 2,
+        "internal_call_targets": [
+          1905184,
+          1909168,
+          2247040
+        ],
+        "external_call_details": [],
+        "data_ref_details": [
+          {
+            "offset": 1,
+            "abs_addr": 272708092,
+            "section": ".data"
+          },
+          {
+            "offset": 9,
+            "abs_addr": 272708184,
+            "section": ".data"
+          }
+        ],
+        "is_leaf": false,
+        "complexity_score": 40
+      },
+      "additional_sites": [
+        {
+          "src": "D2CLIENT.dll",
+          "rva": 793375
+        }
+      ]
+    }
+  ]
+}

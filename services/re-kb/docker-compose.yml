@@ -1,0 +1,35 @@
+services:
+  re-kb:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: re-kb:latest
+    container_name: re-kb
+    ports:
+      - "8422:8422"
+    volumes:
+      - ${VAULT_PATH:-/vault}:/vault:ro
+    environment:
+      - DB_HOST=bsim-postgres
+      - DB_PORT=5432
+      - DB_NAME=bsim
+      - DB_USER=ben
+      - DB_PASSWORD=${BSIM_DB_PASSWORD}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - VAULT_PATH=/vault
+      - VAULT_SYNC_INTERVAL=30
+      - LOG_LEVEL=INFO
+    networks:
+      - backend
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8422/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+networks:
+  backend:
+    external: true
+    name: re-universe_backend
