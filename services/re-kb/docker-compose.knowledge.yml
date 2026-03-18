@@ -1,0 +1,135 @@
+# Knowledge Vault Writer - Sidecar for the Obsidian VectorDB
+# Accepts markdown over HTTP and writes to the vault's D2_Research folder.
+#
+# Deploy on the same host as obsidian-vectordb:
+#   docker-compose -f docker-compose.knowledge.yml up -d
+#
+# The vault-writer container mounts the same Notes volume as obsidian-vectordb,
+# so files written here are instantly visible to the search API.
+
+version: '3.8'
+
+services:
+  vault-writer:
+    image: python:3.12-slim
+    container_name: d2-vault-writer
+    ports:
+      - "8421:8421"
+    volumes:
+      # Mount the Obsidian vault Notes directory
+      # Adjust the host path if your vault is elsewhere
+      - ${OBSIDIAN_NOTES_PATH:-/home/user/obsidian/Notes}:/vault/Notes
+    environment:
+      - VAULT_BASE=/vault/Notes/D2_Research
+      - LISTEN_PORT=8421
+      - API_KEY=${VAULT_WRITER_KEY:-}
+    command: >
+      python -c "
+      import json, os, sys, hashlib
+      from datetime import datetime
+      from http.server import HTTPServer, BaseHTTPRequestHandler
+      from pathlib import Path
+      from urllib.parse import urlparse, parse_qs
+
+      VAULT = Path(os.environ.get('VAULT_BASE', '/vault/Notes/D2_Research'))
+      PORT = int(os.environ.get('LISTEN_PORT', '8421'))
+      API_KEY = os.environ.get('API_KEY', '')
+      VAULT.mkdir(parents=True, exist_ok=True)
+
+      class Handler(BaseHTTPRequestHandler):
+          def _auth(self):
+              if not API_KEY:
+                  return True
+              token = self.headers.get('Authorization', '').replace('Bearer ', '')
+              return token == API_KEY
+
+          def _json(self, code, obj):
+              body = json.dumps(obj).encode()
+              self.send_response(code)
+              self.send_header('Content-Type', 'application/json')
+              self.end_headers()
+              self.wfile.write(body)
+
+          def do_GET(self):
+              path = urlparse(self.path).path
+              if path == '/health':
+                  self._json(200, {'status': 'ok', 'vault': str(VAULT), 'files': len(list(VAULT.glob('*.md')))})
+              elif path == '/files':
+                  files = sorted([{'name': f.name, 'size': f.stat().st_size,
+                                   'modified': f.stat().st_mtime} for f in VAULT.glob('*.md')],
+                                 key=lambda x: x['name'])
+                  self._json(200, {'count': len(files), 'files': files})
+              else:
+                  self._json(404, {'error': 'Not found. Use /health, /files, or POST /write'})
+
+          def do_POST(self):
+              if not self._auth():
+                  self._json(401, {'error': 'Unauthorized'})
+                  return
+              path = urlparse(self.path).path
+              length = int(self.headers.get('Content-Length', 0))
+              body = self.rfile.read(length)
+
+              if path == '/write':
+                  try:
+                      data = json.loads(body)
+                      filename = data.get('filename', '')
+                      content = data.get('content', '')
+                      subfolder = data.get('subfolder', '')
+                      if not filename or not content:
+                          self._json(400, {'error': 'filename and content required'})
+                          return
+                      if not filename.endswith('.md'):
+                          filename += '.md'
+                      # Sanitize
+                      filename = filename.replace('/', '_').replace('\\\\', '_')
+                      target_dir = VAULT / subfolder if subfolder else VAULT
+                      target_dir.mkdir(parents=True, exist_ok=True)
+                      dest = target_dir / filename
+                      backup = None
+                      if dest.exists():
+                          bak = dest.with_suffix(f'.{datetime.now().strftime(\"%Y%m%d_%H%M\")}.bak')
+                          dest.rename(bak)
+                          backup = bak.name
+                      dest.write_text(content, encoding='utf-8')
+                      self._json(200, {'status': 'ok', 'path': str(dest.relative_to(VAULT)),
+                                       'size': len(content), 'backup': backup})
+                  except json.JSONDecodeError:
+                      self._json(400, {'error': 'Invalid JSON'})
+              elif path == '/write_batch':
+                  try:
+                      data = json.loads(body)
+                      files = data.get('files', [])
+                      results = []
+                      for f in files:
+                          fn = f.get('filename', '').replace('/', '_').replace('\\\\', '_')
+                          ct = f.get('content', '')
+                          sf = f.get('subfolder', '')
+                          if not fn or not ct:
+                              results.append({'filename': fn, 'status': 'skipped', 'error': 'missing data'})
+                              continue
+                          if not fn.endswith('.md'):
+                              fn += '.md'
+                          td = VAULT / sf if sf else VAULT
+                          td.mkdir(parents=True, exist_ok=True)
+                          dest = td / fn
+                          if dest.exists():
+                              dest.rename(dest.with_suffix(f'.{datetime.now().strftime(\"%Y%m%d_%H%M\")}.bak'))
+                          dest.write_text(ct, encoding='utf-8')
+                          results.append({'filename': fn, 'status': 'ok', 'size': len(ct)})
+                      self._json(200, {'status': 'ok', 'written': len([r for r in results if r['status']=='ok']),
+                                       'results': results})
+                  except json.JSONDecodeError:
+                      self._json(400, {'error': 'Invalid JSON'})
+              else:
+                  self._json(404, {'error': 'Use POST /write or /write_batch'})
+
+      print(f'Vault writer listening on :{PORT}, writing to {VAULT}', flush=True)
+      HTTPServer(('0.0.0.0', PORT), Handler).serve_forever()
+      "
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8421/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

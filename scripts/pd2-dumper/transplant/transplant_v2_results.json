@@ -1,0 +1,72 @@
+[
+  {
+    "dll": "D2CLIENT.dll",
+    "hooks": 44,
+    "patched": 44,
+    "functions_transplanted": 1295,
+    "max_depth": 20,
+    "call_fixups": 4006,
+    "data_fixups": 2498,
+    "data_refs_found": 2911,
+    "data_ranges": 12,
+    "unresolved": 64,
+    "code_section_size": 205321,
+    "data_section_size": 2423984
+  },
+  {
+    "dll": "D2COMMON.dll",
+    "hooks": 12,
+    "patched": 12,
+    "functions_transplanted": 360,
+    "max_depth": 17,
+    "call_fixups": 1002,
+    "data_fixups": 1006,
+    "data_refs_found": 1336,
+    "data_ranges": 7,
+    "unresolved": 0,
+    "code_section_size": 60203,
+    "data_section_size": 2127544
+  },
+  {
+    "dll": "D2GAME.dll",
+    "hooks": 9,
+    "patched": 9,
+    "functions_transplanted": 771,
+    "max_depth": 14,
+    "call_fixups": 3222,
+    "data_fixups": 1491,
+    "data_refs_found": 1368,
+    "data_ranges": 3,
+    "unresolved": 0,
+    "code_section_size": 107643,
+    "data_section_size": 1992400
+  },
+  {
+    "dll": "D2MULTI.dll",
+    "hooks": 2,
+    "patched": 2,
+    "functions_transplanted": 5,
+    "max_depth": 3,
+    "call_fixups": 4,
+    "data_fixups": 5,
+    "data_refs_found": 5,
+    "data_ranges": 5,
+    "unresolved": 0,
+    "code_section_size": 294,
+    "data_section_size": 296440
+  },
+  {
+    "dll": "D2Win.dll",
+    "hooks": 1,
+    "patched": 1,
+    "functions_transplanted": 5,
+    "max_depth": 3,
+    "call_fixups": 5,
+    "data_fixups": 3,
+    "data_refs_found": 5,
+    "data_ranges": 4,
+    "unresolved": 0,
+    "code_section_size": 620,
+    "data_section_size": 135144
+  }
+]
