@@ -504,12 +504,21 @@ DISPLAY_FIX_TARGETS = {
 
 RENDERER_PATCHES: dict[str, list[BytePatch]] = {
     "d2glide.dll": [
-        BytePatch(0xDCDB, "80020000", "00050000", "Surface W mode 0: 640->1280"),
-        BytePatch(0xDCE5, "e0010000", "d0020000", "Surface H mode 0: 480->720"),
-        BytePatch(0xDAFB, "20030000", "00050000", "Width comparison: 800->1280"),
-        BytePatch(0xDCFC, "20030000", "00050000", "Surface W mode 2: 800->1280"),
-        BytePatch(0xDD06, "58020000", "d0020000", "Surface H mode 2: 600->720"),
-        BytePatch(0x7919, "80020000", "00050000", "Width validation: 640->1280"),
+        # NOTE: Surface dimension patches (W/H for modes 0/2, width comparison,
+        # width validation) are intentionally omitted.  Strategy C delegates
+        # actual render-target sizing to D2GL via the custom-size globals
+        # (DAT_102b04ec/DAT_102b04f0).  Patching D2Glide's internal surface
+        # constants causes an access-violation crash (0xCFFFFFFF) because
+        # D2Glide allocates buffers at the patched size while D2GL still
+        # expects the original dimensions until grSstWinOpen runs.
+        #
+        # Strategy C: redirect D2Glide to pass an unrecognized resolution
+        # enum (0xFF) to grSstWinOpen, forcing D2GL into its custom-size
+        # code path instead of matching the hardcoded enum 7/8 cases.
+        # This makes D2GL use DAT_102b04ec/DAT_102b04f0 (custom size globals)
+        # which we pre-set to 1280x720 in the init function patch below.
+        BytePatch(0xDCD1, "07000000", "ff000000", "Enum mode 0: 7->0xFF (force custom path)"),
+        BytePatch(0xDCF2, "08000000", "ff000000", "Enum mode 2: 8->0xFF (force custom path)"),
         # BinkCopyToBuffer dest_height fix for Glide mode:
         # ProcessBinkVideoFrame passes bink->Height (480) as dest_height
         # but the Glide LFB is screen_height (720) tall after D2GL buffer patches.
@@ -527,15 +536,25 @@ RENDERER_PATCHES: dict[str, list[BytePatch]] = {
             "BinkVideo: JMP to cave for dest_height fix",
         ),
     ],
-    # glide3x.dll is D2GL repackaged as a Glide wrapper.
-    # Its grSstWinOpen maps resolution enums to hardcoded sizes.
-    # Patch enum 7 (640x480) and enum 8 (800x600) to output 1280x720
-    # so the Glide surface matches D2Glide.dll's patched resolution.
+    # glide3x.dll is D2GL — an OpenGL wrapper intercepting Glide API calls.
+    # Strategy C: Instead of patching grSstWinOpen's enum case values (which
+    # misses downstream hardcoded sizes like textures and shaders), we use
+    # D2GL's built-in custom-size mechanism:
+    #   1. Pre-set DAT_102b04ec/DAT_102b04f0 to 1280x720 in the global init
+    #      function (FUN_10031c60), so when grSstWinOpen's else-branch checks
+    #      DAT_102b04ec != 0, it reads our dimensions and logs
+    #      "Applying custom size."
+    #   2. D2Glide passes enum 0xFF (patched above), which doesn't match any
+    #      known enum (7/8/0xC), forcing grSstWinOpen into the else-branch.
+    #   3. grSstWinOpen then sets DAT_102b04e4=1280, DAT_102b04e8=720 (game
+    #      size globals), and FUN_10057790 dynamically creates GL render
+    #      targets at the correct 1280x720 dimensions.
     "glide3x.dll": [
-        BytePatch(0xB73B5, "80020000", "00050000", "grSstWinOpen enum7 W: 640->1280"),
-        BytePatch(0xB73BA, "e0010000", "d0020000", "grSstWinOpen enum7 H: 480->720"),
-        BytePatch(0xB73C6, "20030000", "00050000", "grSstWinOpen enum8 W: 800->1280"),
-        BytePatch(0xB73CB, "58020000", "d0020000", "grSstWinOpen enum8 H: 600->720"),
+        # Custom size initialization in FUN_10031c60 (D2GL global init).
+        # Vanilla sets DAT_102b04ec=0, DAT_102b04f0=0 (custom size disabled).
+        # We set them to 1280x720 so grSstWinOpen's else-branch uses them.
+        BytePatch(0x31FE2, "00000000", "00050000", "Custom size W init: 0->1280"),
+        BytePatch(0x31FEC, "00000000", "d0020000", "Custom size H init: 0->720"),
         # grLfbLock/grLfbUnlock LFB software buffer sizing.
         # D2GL allocates a fixed 1280x480@16bpp (0x12C000 bytes, stride 0xA00)
         # buffer for CPU rendering (Bink video). Resize to 1280x720@16bpp
