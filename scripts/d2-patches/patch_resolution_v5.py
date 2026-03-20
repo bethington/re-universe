@@ -37,10 +37,25 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # ═══════════════════════════════════════════════════════════════════════════
 
 BACKUP_SUFFIX = ".orig"
-TARGET_W = 1280
-TARGET_H = 720
-SHIFT_X = (TARGET_W - 640) // 2  # 320
-SHIFT_Y = -((TARGET_H - 480) // 2)  # -120
+
+# Dual-resolution constants
+# Mode 0: widescreen from 640x480 baseline
+MODE0_W = 1068
+MODE0_H = 600
+MODE0_SHIFT_X = (MODE0_W - 640) // 2  # 214
+MODE0_SHIFT_Y = -((MODE0_H - 480) // 2)  # -60
+
+# Mode 2: widescreen from 800x600 baseline
+MODE2_W = 1280
+MODE2_H = 720
+MODE2_SHIFT_X = (MODE2_W - 640) // 2  # 320
+MODE2_SHIFT_Y = -((MODE2_H - 480) // 2)  # -120
+
+# Legacy aliases (max resolution for buffer sizing, .data defaults, etc.)
+TARGET_W = MODE2_W
+TARGET_H = MODE2_H
+SHIFT_X = MODE2_SHIFT_X
+SHIFT_Y = MODE2_SHIFT_Y
 
 TARGET_DLLS = [
     "D2Client.dll",
@@ -445,41 +460,77 @@ class DisplayFixTarget:
 # ── D2Client patches ─────────────────────────────────────────────────────
 
 D2CLIENT_PATCHES = [
+    # Dual-resolution: mode 2 = 1280x720, mode 0 = 1068x600
     BytePatch(0x10E09, "b820030000", "b800050000", "Res mode 2 width: 800->1280"),
     BytePatch(0x10E19, "58020000", "d0020000", "Res mode 2 height: 600->720"),
-    BytePatch(0x10E29, "b880020000", "b800050000", "Res mode 0 width: 640->1280"),
-    BytePatch(0x10E39, "e0010000", "d0020000", "Res mode 0 height: 480->720"),
+    BytePatch(0x10E29, "b880020000", "b82c040000", "Res mode 0 width: 640->1068"),
+    BytePatch(0x10E39, "e0010000", "58020000", "Res mode 0 height: 480->600"),
     BytePatch(0x10E43, "00000000", "01000000", "Res mode 0 ArrangeMode: 0->1"),
     BytePatch(0x10DF5, "3bf00f8489000000", "9090909090909090", "NOP early-exit check"),
-    BytePatch(0x10E02, "7425", "7405", "Force mode 0 into mode 2 code path"),
-    BytePatch(0x45219, "b880020000", "b800050000", "Fallback width: 640->1280"),
-    BytePatch(0x4522A, "e0010000", "d0020000", "Fallback height: 480->720"),
-    BytePatch(0x4523F, "b8010000", "a8020000", "Fallback sec height: 440->680"),
+    # NOTE: Removed "Force mode 0 into mode 2 code path" (0x10E02) — each mode
+    # now takes its own branch for dual-resolution support.
+    BytePatch(0x45219, "b880020000", "b82c040000", "Fallback width: 640->1068"),
+    BytePatch(0x4522A, "e0010000", "58020000", "Fallback height: 480->600"),
+    BytePatch(0x4523F, "b8010000", "30020000", "Fallback sec height: 440->560"),
     BytePatch(0x45332, "b820030000", "b800050000", "Fallback mode 2 width: 800->1280"),
     BytePatch(0x45344, "58020000", "d0020000", "Fallback mode 2 height: 600->720"),
     BytePatch(0x4535D, "30020000", "a8020000", "Fallback mode 2 sec height: 560->680"),
-    BytePatch(0xDBC48, "80020000", "00050000", ".data ScreenSizeX: 640->1280"),
-    BytePatch(0xDBC4C, "e0010000", "d0020000", ".data ScreenSizeY: 480->720"),
+    BytePatch(0xDBC48, "80020000", "00050000", ".data ScreenSizeX: 640->1280 (safe max)"),
+    BytePatch(0xDBC4C, "e0010000", "d0020000", ".data ScreenSizeY: 480->720 (safe max)"),
     # Force 800BorderFrame panel borders to render in any resolution mode
     # RenderGamePanelUI checks GetGameState()==2 before drawing borders
     # NOP the JNZ to always render panel borders (enables 800BorderFrame)
     BytePatch(
         0x2926A, "7528", "9090", "Force panel border rendering (NOP mode 2 check)"
     ),
+    # ── Flush-to-edge panel positioning ──────────────────────────────────
+    # Panels flush to screen edges: left panel at x=0, right at screenWidth-320.
+    # Camera shift when panel opens: fixed ±160 (half panel width) instead
+    # of ±screenWidth/4. Viewport rect: left=0/320, right=screenWidth-320/screenWidth.
+    #
+    # First switch in SetViewportModeAndFadeState — camera shift (DAT_6fbcc418):
+    # Mode 1 (right panel): change from -screenWidth/4 to -160
+    BytePatch(
+        0x3FFAB,
+        "a148bcb86f9983e20303c2c1f802f7d8",
+        "b860ffffff909090909090909090909090",
+        "Camera shift mode 1: -screenW/4 -> -160 (flush-edge)",
+    ),
+    # Mode 2 (left panel): change from +screenWidth/4 to +160
+    BytePatch(
+        0x3FFC2,
+        "a148bcb86f9983e20303c2c1f802",
+        "b8a0000000909090909090909090",
+        "Camera shift mode 2: +screenW/4 -> +160 (flush-edge)",
+    ),
+    # Second switch — viewport rect computation:
+    # Replace screenWidth/4 computation with fixed 320 (panel width)
+    BytePatch(
+        0x3FFEF,
+        "8bc19983e20303c2c1f802",
+        "b840010000909090909090",
+        "Viewport rect: screenW/4 -> 320 (panel width)",
+    ),
+    # Mode 1 (right panel): XOR EAX,EAX instead of NEG EAX (left bound = 0)
+    BytePatch(0x4000B, "f7d8", "33c0", "Viewport mode 1 left: -screenW/4 -> 0"),
+    # Mode 2 (left panel): NOP instead of ADD ECX,EAX (right = screenW, not screenW+320)
+    BytePatch(0x4000F, "03c8", "9090", "Viewport mode 2 right: screenW+shift -> screenW"),
 ]
 
 # ── D2gfx patches ────────────────────────────────────────────────────────
 
 D2GFX_PATCHES = [
-    BytePatch(0x7FEA, "80020000", "00050000", "GetDisplaySize mode 0 W: 640->1280"),
-    BytePatch(0x7FF0, "e0010000", "d0020000", "GetDisplaySize mode 0 H: 480->720"),
+    # Dual-resolution: mode 0 = 1068x600, mode 2 = 1280x720
+    BytePatch(0x7FEA, "80020000", "2c040000", "GetDisplaySize mode 0 W: 640->1068"),
+    BytePatch(0x7FF0, "e0010000", "58020000", "GetDisplaySize mode 0 H: 480->600"),
     BytePatch(0x8001, "20030000", "00050000", "GetDisplaySize mode 2 W: 800->1280"),
     BytePatch(0x8007, "58020000", "d0020000", "GetDisplaySize mode 2 H: 600->720"),
-    BytePatch(0x8142, "20030000", "00050000", "EnumDisplayModes cap 1: 800->1280"),
-    BytePatch(0x83F1, "20030000", "00050000", "EnumDisplayModes cap 2: 800->1280"),
-    BytePatch(0x8748, "20030000", "00050000", "Screen width check: 800->1280"),
-    BytePatch(0x8751, "20030000", "00050000", "Min width fallback: 800->1280"),
-    BytePatch(0x876C, "20030000", "00050000", "Screen width gate: 800->1280"),
+    # Width validation — all >= comparisons, set to min mode width (1068)
+    BytePatch(0x8142, "20030000", "2c040000", "EnumDisplayModes cap 1: 800->1068"),
+    BytePatch(0x83F1, "20030000", "2c040000", "EnumDisplayModes cap 2: 800->1068"),
+    BytePatch(0x8748, "20030000", "2c040000", "Screen width check: 800->1068"),
+    BytePatch(0x8751, "20030000", "2c040000", "Min width fallback: 800->1068"),
+    BytePatch(0x876C, "20030000", "2c040000", "Screen width gate: 800->1068"),
 ]
 
 # ── Display fix targets (renderer DLLs) ──────────────────────────────────
@@ -504,21 +555,25 @@ DISPLAY_FIX_TARGETS = {
 
 RENDERER_PATCHES: dict[str, list[BytePatch]] = {
     "d2glide.dll": [
-        # NOTE: Surface dimension patches (W/H for modes 0/2, width comparison,
-        # width validation) are intentionally omitted.  Strategy C delegates
-        # actual render-target sizing to D2GL via the custom-size globals
-        # (DAT_102b04ec/DAT_102b04f0).  Patching D2Glide's internal surface
-        # constants causes an access-violation crash (0xCFFFFFFF) because
-        # D2Glide allocates buffers at the patched size while D2GL still
-        # expects the original dimensions until grSstWinOpen runs.
+        # Dual-resolution: keep original enum values (7 for mode 0, 8 for mode 2).
+        # D2GL's grSstWinOpen enum cases are patched directly to the target
+        # dimensions (enum 7→1068x600, enum 8→1280x720). No 0xFF hack needed.
         #
-        # Strategy C: redirect D2Glide to pass an unrecognized resolution
-        # enum (0xFF) to grSstWinOpen, forcing D2GL into its custom-size
-        # code path instead of matching the hardcoded enum 7/8 cases.
-        # This makes D2GL use DAT_102b04ec/DAT_102b04f0 (custom size globals)
-        # which we pre-set to 1280x720 in the init function patch below.
-        BytePatch(0xDCD1, "07000000", "ff000000", "Enum mode 0: 7->0xFF (force custom path)"),
-        BytePatch(0xDCF2, "08000000", "ff000000", "Enum mode 2: 8->0xFF (force custom path)"),
+        # D2Glide internal viewport dimensions (DAT_6f865a68 / DAT_6f865b04).
+        # Set in OpenGlideWindow before grSstWinOpen. Used by every D2Glide
+        # rendering function for tile/sprite clipping (RenderIsometricTile,
+        # ClipSpriteToViewport, RenderSpriteWithAlpha, etc.). Must match the
+        # actual D2GL render target size or tiles/sprites are culled.
+        BytePatch(0xDCDB, "80020000", "2c040000", "Viewport width mode 0: 640->1068"),
+        BytePatch(0xDCE5, "e0010000", "58020000", "Viewport height mode 0: 480->600"),
+        BytePatch(0xDCFC, "20030000", "00050000", "Viewport width mode 2: 800->1280"),
+        BytePatch(0xDD06, "58020000", "d0020000", "Viewport height mode 2: 600->720"),
+        # InitializeTextureCaches fallback path: NOP the width/height check
+        # by patching the comparison values to match our mode 2 resolution.
+        # The fallback (DAT_6f867b44==0) checks width==800 && height==600;
+        # if it fails, ALL cache init is skipped causing a crash.
+        BytePatch(0xDAFB, "20030000", "00050000", "TexCache width check: 800->1280"),
+        BytePatch(0xDB0B, "58020000", "d0020000", "TexCache height check: 600->720"),
         # BinkCopyToBuffer dest_height fix for Glide mode:
         # ProcessBinkVideoFrame passes bink->Height (480) as dest_height
         # but the Glide LFB is screen_height (720) tall after D2GL buffer patches.
@@ -550,15 +605,19 @@ RENDERER_PATCHES: dict[str, list[BytePatch]] = {
     #      size globals), and FUN_10057790 dynamically creates GL render
     #      targets at the correct 1280x720 dimensions.
     "glide3x.dll": [
-        # Custom size initialization in FUN_10031c60 (D2GL global init).
-        # Vanilla sets DAT_102b04ec=0, DAT_102b04f0=0 (custom size disabled).
-        # We set them to 1280x720 so grSstWinOpen's else-branch uses them.
-        BytePatch(0x31FE2, "00000000", "00050000", "Custom size W init: 0->1280"),
-        BytePatch(0x31FEC, "00000000", "d0020000", "Custom size H init: 0->720"),
+        # Dual-resolution: patch grSstWinOpen's enum 7 and enum 8 cases directly.
+        # Enum 7 (mode 0): 640x480 -> 1068x600
+        # Enum 8 (mode 2): 800x600 -> 1280x720
+        # No custom-size hack needed — D2GL's native per-enum handling does the work.
+        BytePatch(0xB73B5, "80020000", "2c040000", "grSstWinOpen enum 7 W: 640->1068"),
+        BytePatch(0xB73BA, "e0010000", "58020000", "grSstWinOpen enum 7 H: 480->600"),
+        BytePatch(0xB73C6, "20030000", "00050000", "grSstWinOpen enum 8 W: 800->1280"),
+        BytePatch(0xB73CB, "58020000", "d0020000", "grSstWinOpen enum 8 H: 600->720"),
         # grLfbLock/grLfbUnlock LFB software buffer sizing.
-        # D2GL allocates a fixed 1280x480@16bpp (0x12C000 bytes, stride 0xA00)
-        # buffer for CPU rendering (Bink video). Resize to 1280x720@16bpp
-        # (0x1C2000 bytes). Stride stays at 0xA00 (1280*2) — no change needed.
+        # D2GL allocates a fixed buffer for CPU rendering (Bink video).
+        # Size for max resolution (1280x720@16bpp = 0x1C2000 bytes).
+        # Stride stays at 0xA00 (1280*2) — works for both modes since
+        # 1068 < 1280 stride. Mode 0's 1068x600 fits within the buffer.
         BytePatch(
             0xB3365, "00c01200", "00201c00", "grLfbLock malloc: 0x12C000->0x1C2000"
         ),
@@ -586,12 +645,34 @@ SCREEN_SHIFT_BAILOUT = BytePatch(
 SCREEN_SHIFT_BODY = BytePatch(
     0xC39F6,
     "83f8027516c705a0b9bc6f50000000c705a4b9bc6fc4ffffffeb0c891da0b9bc6f891da4b9bc6f",
-    "891da4b9bc6f83f8029090b840010000a3a0b9bc6f6a8858a3a4b9bc6feb088d436ca3a0b9bc6f",
-    "Screen shift: centered 1280x720 offsets",
+    # Flush-to-edge screen shift: X=0 for both modes (panels at edges).
+    # Y is mode-dependent: mode 2 = -140, mode 0 = -80.
+    # Positions panel backgrounds ~10px from top (matching MPQ item Y shift).
+    # -140 exceeds signed byte range, so mode 2 uses PUSH imm32 (5 bytes).
+    #   MOV [shift_x], EBX       ; 89 1D A0 B9 BC 6F (6) shift_x = 0
+    #   CMP EAX, 2               ; 83 F8 02           (3) check mode
+    #   JNZ mode0                ; 75 07              (2) -> offset 18
+    #   PUSH -140                ; 68 74 FF FF FF     (5) mode 2 shift_y
+    #   JMP common               ; EB 02              (2) -> offset 20
+    # mode0:                     ;                    offset 18
+    #   PUSH -80                 ; 6A B0              (2) mode 0 shift_y
+    # common:                    ;                    offset 20
+    #   POP EAX                  ; 58                 (1)
+    #   MOV [shift_y], EAX       ; A3 A4 B9 BC 6F    (5) addr at offset 22
+    #   NOP * 13                 ; 90 * 13            (13) pad to 39 bytes
+    "891da0b9bc6f83f80275076874ffffffeb026ab058a3a4b9bc6f" + "90" * 13,
+    "Screen shift: flush-to-edge (X=0, Y=-140/-80 per mode)",
 )
 
 SCREEN_SHIFT_RELOC_PAGE = 0xC3000
-SCREEN_SHIFT_RELOC_CHANGES = [(0x9FD, 0x9F8), (0xA13, 0xA0F)]
+# Original reloc entries: 0x9FD, 0xA07, 0xA13, 0xA19 (4 absolute addresses)
+# New layout: shift_x at offset 2 (0x9F8), shift_y at offset 22 (0xA0C).
+SCREEN_SHIFT_RELOC_CHANGES = [
+    (0x9FD, 0x9F8),  # shift_x (offset 2)
+    (0xA07, 0xA0C),  # shift_y (offset 22)
+    (0xA13, 0x9F8),  # duplicate of shift_x
+    (0xA19, 0xA0C),  # duplicate of shift_y
+]
 
 # ── Click-through disablement ────────────────────────────────────────────
 
@@ -610,6 +691,74 @@ CLICK_THROUGH_PATCHES = [
     ),
 ]
 
+# ── Dual-panel viewport (mode 3 skip removal) ──────────────────────────
+# When both panels are open, mode 3 is stored in DAT_6fbcc414. Multiple
+# rendering functions check `if (mode == 3) skip_rendering`. NOP all 5
+# JE instructions that skip rendering when mode==3, so the game world
+# continues to render in the viewport gap between panels.
+DUAL_PANEL_SKIP_NOPS = [
+    # Rendering skips (CMP [DAT_6fbcc414], 3; JE)
+    BytePatch(0x44368, "740a", "9090", "Mode 3 skip: RenderGameFrame (world)"),
+    BytePatch(0x8B0F8, "740c", "9090", "Mode 3 skip: render orchestrator"),
+    BytePatch(0xC01E7, "743c", "9090", "Mode 3 skip: entity rendering"),
+    BytePatch(0xC3A9A, "7405", "9090", "Mode 3 skip: UI pipeline (automap)"),
+    BytePatch(0xC3D5D, "740a", "9090", "Mode 3 skip: UI pipeline (ground items)"),
+    # Mouse/interaction skips (MOV reg, [DAT_6fbcc414]; CMP reg, 3; JE)
+    BytePatch(0x51D1D, "741b", "9090", "Mode 3 skip: mouse input handling"),
+    BytePatch(0x1E685, "0f8449010000", "909090909090", "Mode 3 skip: UI rendering/click"),
+    BytePatch(0x4475E, "0f8493000000", "909090909090", "Mode 3 skip: game frame interaction"),
+]
+
+# Prevent mode 3 from being stored: change all 25 `MOV [DAT_6fbcc414], 3`
+# instructions to write 0 instead. This makes "both panels open" behave
+# like "no panels" for all rendering and interaction checks.
+_MODE3_WRITE_RVAS = [
+    0x1ECED, 0x3B175, 0x3B807, 0x3C1EC, 0x3C501, 0x3C7C8,
+    0x4AE07, 0x4B168, 0x50A4F, 0x50D79, 0x5C309, 0x660E5,
+    0x79453, 0x7F138, 0x7F424, 0x7F6C3, 0x86C0F, 0x86EF6,
+    0x97C14, 0x97E8B, 0x98264, 0x986A1, 0x9ABB8, 0xAAC31,
+    0xC2ABA,
+]
+DUAL_PANEL_MODE3_WRITES = [
+    BytePatch(rva, "c70514c4bc6f03000000", "c70514c4bc6f00000000",
+              f"Mode 3 write->0 at 0x{rva:X}")
+    for rva in _MODE3_WRITE_RVAS
+]
+
+# ── Dual-panel viewport (mode 3 case fix) ───────────────────────────────
+# Additionally patch SetViewportModeAndFadeState's mode 3 case to store
+# mode=0 instead of 3, and keep the viewport rect active.
+# don't zero interaction globals (g_fTargetingEnabled etc.).
+DUAL_PANEL_PATCH = BytePatch(
+    0x40027,
+    # Original mode 3 case (43 bytes):
+    #   MOV EAX, [g_dwViewportHeight]; MOV ESI, [viewport_ctx]; PUSH EDI;
+    #   XOR EDX,EDX; CALL ConfigureViewportClippingRectangle;
+    #   MOV [g_fTargetingEnabled], EDI; MOV [xxx], EDI * 3
+    "a1189eba6f8b35c4c3bc6f5733d2e896a40400893ddcc3bc6f893de0c3bc6f893df8c3bc6f893dfcc3bc6f",
+    # New: overwrite mode→0, set up full viewport, skip zeroing globals
+    #   MOV dword [DAT_6fbcc414], 0    ; C7 05 14 C4 BC 6F 00 00 00 00 (10)
+    #   MOV EAX, [g_dwViewportHeight]  ; A1 18 9E BA 6F (5)
+    #   MOV ESI, [viewport_ctx]        ; 8B 35 C4 C3 BC 6F (6)
+    #   PUSH EDI                       ; 57 (1)
+    #   XOR EDX, EDX                   ; 33 D2 (2)
+    #   CALL ConfigureViewportClipRect ; E8 8C A4 04 00 (5)
+    #   NOP * 14                       ; 90 * 14 (14)
+    "c70514c4bc6f00000000a1189eba6f8b35c4c3bc6f5733d2e88ca40400" + "90" * 14,
+    "Dual-panel viewport: mode 3->0 (keep viewport active)",
+)
+DUAL_PANEL_RELOC_PAGE = 0x40000
+# Original reloc entries: 0x028, 0x02E, 0x03C, 0x042, 0x048, 0x04E
+# New entries: 0x029, 0x032, 0x038. Extras become harmless duplicates.
+DUAL_PANEL_RELOC_CHANGES = [
+    (0x028, 0x029),  # DAT_6fbcc414 addr
+    (0x02E, 0x032),  # g_dwViewportHeight addr
+    (0x03C, 0x038),  # viewport_ctx addr
+    (0x042, 0x029),  # duplicate
+    (0x048, 0x032),  # duplicate
+    (0x04E, 0x038),  # duplicate
+]
+
 # ── Menu background ──────────────────────────────────────────────────────
 
 D2CLIENT_RIGHT_BG_RVA = 0x270F1
@@ -618,11 +767,14 @@ D2CLIENT_RIGHT_BG_ORIG = "5733c0506a"
 D2CLIENT_LEFT_BG_ORIG = "576a056aff"
 D2CLIENT_DRAW_PANEL_RVA = 0xD096
 
-MENU_BG_RIGHT_X0 = 0x280
-MENU_BG_RIGHT_X1 = 0x310
-MENU_BG_RIGHT_X2 = 0x3B9
-MENU_BG_LEFT_X0 = 0xF0
-MENU_BG_LEFT_X1 = 0x1F0
+# Border frame segment X positions for flush-to-edge at 1068x600.
+# Right panel at x=748 (1068-320), left panel at x=0.
+# Offsets from panel start: right = +0/+144/+313, left = +0/+256.
+MENU_BG_RIGHT_X0 = 0x2EC  # 748 (right panel start)
+MENU_BG_RIGHT_X1 = 0x37C  # 892 (748 + 144)
+MENU_BG_RIGHT_X2 = 0x425  # 1061 (748 + 313)
+MENU_BG_LEFT_X0 = -80     # Left border shifted left 80px, right edge at panel edge (~320)
+MENU_BG_LEFT_X1 = 176     # -80 + 256 = 176
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -714,7 +866,9 @@ def apply_screen_shift(ed: PEEditor) -> None:
     # Update reloc entries — the two absolute address references moved
     for old_off, new_off in SCREEN_SHIFT_RELOC_CHANGES:
         ed.modify_reloc_entry(SCREEN_SHIFT_RELOC_PAGE, old_off, new_off)
-    print(f"    OK   Reloc entries updated (X={SHIFT_X}, Y={SHIFT_Y})")
+    print(
+        "    OK   Reloc entries updated (flush-to-edge: shift 0/0)"
+    )
 
 
 def _build_right_bg_stub(stub_rva: int) -> bytearray:
@@ -748,23 +902,23 @@ def _build_left_bg_stub(stub_rva: int) -> bytearray:
     """Build the left menu background helper code."""
     code = bytearray()
     code += bytes.fromhex("576a056aff68fd00000089442448")
-    code += b"\x68" + struct.pack("<I", MENU_BG_LEFT_X0)
+    code += b"\x68" + struct.pack("<i", MENU_BG_LEFT_X0)
     code += bytes.fromhex("8d44241850897c245c897c241c")
     _append_rel_call(code, stub_rva, D2CLIENT_DRAW_PANEL_RVA)
     code += bytes.fromhex("576a056aff6a3f")
-    code += b"\x68" + struct.pack("<I", MENU_BG_LEFT_X1)
+    code += b"\x68" + struct.pack("<i", MENU_BG_LEFT_X1)
     code += bytes.fromhex("8d4c241851c744241c01000000")
     _append_rel_call(code, stub_rva, D2CLIENT_DRAW_PANEL_RVA)
     code += bytes.fromhex("576a056aff68e4010000")
-    code += b"\x68" + struct.pack("<I", MENU_BG_LEFT_X0)
+    code += b"\x68" + struct.pack("<i", MENU_BG_LEFT_X0)
     code += bytes.fromhex("8d54241852c744241c02000000")
     _append_rel_call(code, stub_rva, D2CLIENT_DRAW_PANEL_RVA)
     code += bytes.fromhex("576a056aff6829020000")
-    code += b"\x68" + struct.pack("<I", MENU_BG_LEFT_X0)
+    code += b"\x68" + struct.pack("<i", MENU_BG_LEFT_X0)
     code += bytes.fromhex("8d44241850c744241c03000000")
     _append_rel_call(code, stub_rva, D2CLIENT_DRAW_PANEL_RVA)
     code += bytes.fromhex("576a056aff6829020000")
-    code += b"\x68" + struct.pack("<I", MENU_BG_LEFT_X1)
+    code += b"\x68" + struct.pack("<i", MENU_BG_LEFT_X1)
     code += bytes.fromhex("8d4c241851c744241c04000000")
     _append_rel_call(code, stub_rva, D2CLIENT_DRAW_PANEL_RVA)
     code += bytes.fromhex("5f83c448c3")
@@ -813,6 +967,18 @@ def apply_click_through(ed: PEEditor, patches: list[BytePatch]) -> None:
     apply_patches(ed, patches)
 
 
+def apply_dual_panel_viewport(ed: PEEditor) -> None:
+    """Patch mode 3 (both panels open) to keep viewport active."""
+    p = DUAL_PANEL_PATCH
+    ed.expect_hex(p.rva, p.orig_hex, p.desc)
+    ed.write_at(p.rva, bytes.fromhex(p.new_hex))
+    print(f"    OK   {p.desc}")
+
+    for old_off, new_off in DUAL_PANEL_RELOC_CHANGES:
+        ed.modify_reloc_entry(DUAL_PANEL_RELOC_PAGE, old_off, new_off)
+    print("    OK   Dual-panel reloc entries updated")
+
+
 # ═══════════════════════════════════════════════════════════════════════════
 # Layer 4: Orchestration
 # ═══════════════════════════════════════════════════════════════════════════
@@ -843,6 +1009,9 @@ def patch_d2client(ed: PEEditor) -> None:
     apply_screen_shift(ed)
     apply_menu_backgrounds(ed)
     apply_click_through(ed, CLICK_THROUGH_PATCHES)
+    apply_patches(ed, DUAL_PANEL_SKIP_NOPS)
+    apply_patches(ed, DUAL_PANEL_MODE3_WRITES)
+    apply_dual_panel_viewport(ed)
 
 
 def patch_d2gfx(ed: PEEditor) -> None:
@@ -917,8 +1086,10 @@ def verify_dll(dll_path: str, dll_name: str) -> bool:
         if name_lower == "d2client.dll":
             patches_to_check = (
                 D2CLIENT_PATCHES
-                + [SCREEN_SHIFT_BAILOUT, SCREEN_SHIFT_BODY]
+                + [SCREEN_SHIFT_BAILOUT, SCREEN_SHIFT_BODY, DUAL_PANEL_PATCH]
                 + CLICK_THROUGH_PATCHES
+                + DUAL_PANEL_SKIP_NOPS
+                + DUAL_PANEL_MODE3_WRITES
             )
         elif name_lower == "d2gfx.dll":
             patches_to_check = D2GFX_PATCHES
@@ -1145,8 +1316,19 @@ def _patch_configs(game_dir: str) -> None:
 # Layer 5: MPQ Data Patching (inventory/belt grid positions)
 # ═══════════════════════════════════════════════════════════════════════════
 
-# Offset = (target_width - source_width) / 2  (source is 800x600)
-INVENTORY_X_OFFSET = (TARGET_W - 800) // 2  # 240 for 1280
+# MPQ coordinates shifted to mode 0 flush-to-edge baseline (1068x600).
+# Inventory panel: flush right at x = screenWidth - 320.
+# Belt: centered at screenWidth / 2.
+# Mode 0 needs no runtime shift. Mode 2 needs +212px X and +120px Y at runtime.
+PANEL_WIDTH = 320
+# Inventory: right panel moves from x=400 (vanilla) to x=748 (1068-320)
+INVENTORY_X_OFFSET = (MODE0_W - PANEL_WIDTH) - (800 // 2)  # 748 - 400 = 348
+# Belt: stays centered, shifts by (screenWidth - 800) / 2
+BELT_X_OFFSET = (MODE0_W - 800) // 2  # 134
+# Y shift: move panels up 30px from vanilla baseline to position ~10px from top.
+# Screen shift Y moves panel backgrounds; MPQ Y shift moves items to match.
+INVENTORY_Y_OFFSET = -20
+BELT_Y_OFFSET = 0  # Belt Y stays at original position (bottom HUD centered)
 
 # X-coordinate columns in inventory.txt
 INVENTORY_X_COLUMNS = {
@@ -1174,6 +1356,34 @@ INVENTORY_X_COLUMNS = {
     "feetRight",
     "glovesLeft",
     "glovesRight",
+}
+
+# Y-coordinate columns in inventory.txt
+INVENTORY_Y_COLUMNS = {
+    "invTop",
+    "invBottom",
+    "gridTop",
+    "gridBottom",
+    "rArmTop",
+    "rArmBottom",
+    "torsoTop",
+    "torsoBottom",
+    "lArmTop",
+    "lArmBottom",
+    "headTop",
+    "headBottom",
+    "neckTop",
+    "neckBottom",
+    "rHandTop",
+    "rHandBottom",
+    "lHandTop",
+    "lHandBottom",
+    "beltTop",
+    "beltBottom",
+    "feetTop",
+    "feetBottom",
+    "glovesTop",
+    "glovesBottom",
 }
 
 # X-coordinate columns in Belts.txt (box1left..box16left, box1right..box16right)
@@ -1212,8 +1422,17 @@ def _mpqcli_run(mpqcli: str, *args) -> tuple[bool, str]:
         return False, str(e)
 
 
-def _patch_txt_x_coords(src_path: str, dst_path: str, x_columns: set) -> int:
-    """Read a D2 tab-separated txt, shift X columns by INVENTORY_X_OFFSET, write result."""
+def _patch_txt_x_coords(
+    src_path: str, dst_path: str, x_columns: set, x_offset: int,
+    per_record_panel_detect: bool = True,
+) -> int:
+    """Read a D2 tab-separated txt, shift columns by x_offset, write result.
+
+    If per_record_panel_detect=True (default): uses flush-to-edge positioning
+    based on invLeft value per record. Right panel records (invLeft >= 300)
+    shifted to screenWidth-320. Left panel records shifted to x=0.
+    If per_record_panel_detect=False: applies uniform x_offset to all records.
+    """
     with open(src_path, "rb") as f:
         raw = f.read()
     text = raw.decode("ascii", errors="replace")
@@ -1222,6 +1441,14 @@ def _patch_txt_x_coords(src_path: str, dst_path: str, x_columns: set) -> int:
     headers = lines[0].split("\t")
     x_idx = [i for i, h in enumerate(headers) if h in x_columns]
 
+    # Find invLeft column index for per-record panel detection
+    inv_left_idx = None
+    if per_record_panel_detect:
+        for i, h in enumerate(headers):
+            if h == "invLeft":
+                inv_left_idx = i
+                break
+
     patched = [lines[0]]
     count = 0
     for line in lines[1:]:
@@ -1229,12 +1456,31 @@ def _patch_txt_x_coords(src_path: str, dst_path: str, x_columns: set) -> int:
             patched.append(line)
             continue
         fields = line.split("\t")
+
+        # Determine per-record X offset based on panel side
+        record_offset = x_offset  # default
+        if inv_left_idx is not None and inv_left_idx < len(fields):
+            try:
+                inv_left = int(fields[inv_left_idx])
+                if inv_left < 0 or inv_left == 1:
+                    # Special record (Hireling, LocalStash) — skip shifting
+                    record_offset = 0
+                elif inv_left >= 300:
+                    # Right panel record — shift to flush-right edge
+                    # Target: MODE0_W - PANEL_WIDTH = 748
+                    record_offset = (MODE0_W - PANEL_WIDTH) - inv_left
+                else:
+                    # Left panel record — shift to flush-left edge (x=0)
+                    record_offset = 0 - inv_left
+            except ValueError:
+                record_offset = 0
+
         for i in x_idx:
             if i < len(fields) and fields[i].strip():
                 try:
                     val = int(fields[i])
-                    if val != 0:
-                        fields[i] = str(val + INVENTORY_X_OFFSET)
+                    if val != 0 and record_offset != 0:
+                        fields[i] = str(val + record_offset)
                         count += 1
                 except ValueError:
                     pass
@@ -1251,21 +1497,42 @@ def _patch_bin_x_coords(
     record_size: int,
     header_bytes: int,
     x_offsets: list[int],
+    x_offset: int = INVENTORY_X_OFFSET,
+    inv_left_offset: int | None = None,
 ) -> int:
-    """Patch X-coordinate DWORDs in a D2 compiled .bin data file."""
+    """Patch X-coordinate DWORDs in a D2 compiled .bin data file.
+
+    If inv_left_offset is provided, it's the byte offset of invLeft within each
+    record. This is used for per-record panel detection (right panel vs left
+    panel) with flush-to-edge positioning.
+    """
     with open(src_path, "rb") as f:
         data = bytearray(f.read())
     num_records = (len(data) - header_bytes) // record_size
     count = 0
     for rec in range(num_records):
         base = header_bytes + rec * record_size
+
+        # Determine per-record offset based on panel side
+        record_offset = x_offset
+        if inv_left_offset is not None:
+            inv_left_pos = base + inv_left_offset
+            if inv_left_pos + 4 <= len(data):
+                inv_left = struct.unpack_from("<i", data, inv_left_pos)[0]
+                if inv_left < 0 or inv_left == 1:
+                    record_offset = 0  # special record — skip
+                elif inv_left >= 300:
+                    record_offset = (MODE0_W - PANEL_WIDTH) - inv_left  # right panel
+                else:
+                    record_offset = 0 - inv_left  # left panel (shift to x=0)
+
         for off in x_offsets:
             pos = base + off
             if pos + 4 > len(data):
                 break
             val = struct.unpack_from("<i", data, pos)[0]
-            if val != 0:
-                struct.pack_into("<i", data, pos, val + INVENTORY_X_OFFSET)
+            if val != 0 and record_offset != 0:
+                struct.pack_into("<i", data, pos, val + record_offset)
                 count += 1
     os.makedirs(os.path.dirname(dst_path), exist_ok=True)
     with open(dst_path, "wb") as f:
@@ -1355,7 +1622,7 @@ def _merge_sgd2_mpq(game_dir: str) -> bool:
 def _patch_mpq_data(game_dir: str) -> bool:
     """Patch inventory and belt grid positions in pd2data.mpq using mpqcli."""
     print(f"\n{'=' * 60}")
-    print(f"  Patching MPQ data files (+{INVENTORY_X_OFFSET}px X offset)")
+    print(f"  Patching MPQ data files (inv +{INVENTORY_X_OFFSET}px, belt +{BELT_X_OFFSET}px)")
     print(f"{'=' * 60}")
 
     mpqcli = _find_mpqcli()
@@ -1421,10 +1688,15 @@ def _patch_mpq_data(game_dir: str) -> bool:
         if os.path.isfile(extracted_bin):
             shutil.move(extracted_bin, inv_bin_src)
 
-        # Patch .txt
+        # Patch .txt (X then Y)
         if os.path.isfile(inv_txt_src):
-            n = _patch_txt_x_coords(inv_txt_src, inv_txt_dst, INVENTORY_X_COLUMNS)
+            n = _patch_txt_x_coords(inv_txt_src, inv_txt_dst, INVENTORY_X_COLUMNS, INVENTORY_X_OFFSET)
             print(f"    Shifted {n} X values in inventory.txt")
+            if INVENTORY_Y_OFFSET != 0:
+                # Apply uniform Y shift (no per-record panel detection for Y)
+                ny = _patch_txt_x_coords(inv_txt_dst, inv_txt_dst, INVENTORY_Y_COLUMNS,
+                                         INVENTORY_Y_OFFSET, per_record_panel_detect=False)
+                print(f"    Shifted {ny} Y values in inventory.txt")
             _mpqcli_run(
                 mpqcli, "remove", "data\\global\\excel\\inventory.txt", mpq_path
             )
@@ -1471,8 +1743,29 @@ def _patch_mpq_data(game_dir: str) -> bool:
                 0xE0,
                 0xE4,
             ]
-            n = _patch_bin_x_coords(inv_bin_src, inv_bin_dst, 240, 0, inv_x_offsets)
+            n = _patch_bin_x_coords(inv_bin_src, inv_bin_dst, 240, 0, inv_x_offsets,
+                                    inv_left_offset=0x04)
             print(f"    Shifted {n} X values in inventory.bin")
+            if INVENTORY_Y_OFFSET != 0:
+                # Y offsets: each slot group has (left, right, top, bottom, ...)
+                # Y = X_pair_start + 8 and + 12 for each of the 12 slot groups
+                inv_y_offsets = [
+                    0x0C, 0x10,   # invTop, invBottom
+                    0x20, 0x24,   # gridTop, gridBottom
+                    0x34, 0x38,   # rArmTop, rArmBottom
+                    0x48, 0x4C,   # torsoTop, torsoBottom
+                    0x5C, 0x60,   # lArmTop, lArmBottom
+                    0x74, 0x78,   # headTop, headBottom
+                    0x84, 0x88,   # neckTop, neckBottom
+                    0x98, 0x9C,   # rHandTop, rHandBottom
+                    0xAC, 0xB0,   # lHandTop, lHandBottom
+                    0xC0, 0xC4,   # beltTop, beltBottom
+                    0xD4, 0xD8,   # feetTop, feetBottom
+                    0xE8, 0xEC,   # glovesTop, glovesBottom
+                ]
+                ny = _patch_bin_x_coords(inv_bin_dst, inv_bin_dst, 240, 0,
+                                         inv_y_offsets, x_offset=INVENTORY_Y_OFFSET)
+                print(f"    Shifted {ny} Y values in inventory.bin")
             _mpqcli_run(
                 mpqcli, "remove", "data\\global\\excel\\inventory.bin", mpq_path
             )
@@ -1529,7 +1822,7 @@ def _patch_mpq_data(game_dir: str) -> bool:
 
         # Patch .txt
         if os.path.isfile(belt_txt_src):
-            n = _patch_txt_x_coords(belt_txt_src, belt_txt_dst, BELT_X_COLUMNS)
+            n = _patch_txt_x_coords(belt_txt_src, belt_txt_dst, BELT_X_COLUMNS, BELT_X_OFFSET)
             print(f"    Shifted {n} X values in Belts.txt")
             _mpqcli_run(mpqcli, "remove", "data\\global\\excel\\Belts.txt", mpq_path)
             ok, out = _mpqcli_run(
@@ -1557,7 +1850,7 @@ def _patch_mpq_data(game_dir: str) -> bool:
                 box_base = 8 + box * 16  # boxes start at record offset 8
                 belt_x_offsets.append(box_base + 0)  # left
                 belt_x_offsets.append(box_base + 4)  # right
-            n = _patch_bin_x_coords(belt_bin_src, belt_bin_dst, 264, 4, belt_x_offsets)
+            n = _patch_bin_x_coords(belt_bin_src, belt_bin_dst, 264, 4, belt_x_offsets, BELT_X_OFFSET)
             print(f"    Shifted {n} X values in belts.bin")
             _mpqcli_run(mpqcli, "remove", "data\\global\\excel\\belts.bin", mpq_path)
             ok, out = _mpqcli_run(
@@ -1685,7 +1978,9 @@ def main() -> int:
         if not _merge_sgd2_mpq(args.game_dir):
             success = False
 
-    # Step 6: Patch MPQ data files (inventory + belt grid positions)
+    # Step 6: Shift MPQ data to mode 0 baseline (1068x600)
+    # Mode 0 uses these coordinates as-is. Mode 2 applies +106px X / +120px Y
+    # at runtime via code patches.
     if not args.verify and not args.dll:
         if not _patch_mpq_data(args.game_dir):
             success = False
@@ -1693,9 +1988,9 @@ def main() -> int:
     if not args.verify:
         print(f"\n{'=' * 60}")
         if success:
-            print(f"  All patches applied - {TARGET_W}x{TARGET_H} Glide-only")
+            print(f"  All patches applied - dual-resolution Glide-only")
+            print(f"  Mode 0: {MODE0_W}x{MODE0_H}, Mode 2: {MODE2_W}x{MODE2_H}")
             print(f"  Renderer: Glide/3Dfx forced (D2DDraw/D2Direct3D/D2Gdi disabled)")
-            print(f"  SGD2FreeRes assets merged into pd2data.mpq")
             print(f"  Config files updated (d2gl.json, ddraw.ini)")
         else:
             print("  Some steps failed. Check output above.")
