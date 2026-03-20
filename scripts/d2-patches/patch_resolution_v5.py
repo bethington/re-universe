@@ -62,6 +62,7 @@ TARGET_DLLS = [
     "D2gfx.dll",
     "D2Glide.dll",
     "glide3x.dll",
+    "ProjectDiablo.dll",
 ]
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -483,68 +484,18 @@ D2CLIENT_PATCHES = [
     BytePatch(
         0x2926A, "7528", "9090", "Force panel border rendering (NOP mode 2 check)"
     ),
-    # ── Flush-to-edge panel positioning ──────────────────────────────────
-    # Panels flush to screen edges: left panel at x=0, right at screenWidth-320.
-    # Camera shift when panel opens: fixed ±160 (half panel width) instead
-    # of ±screenWidth/4. Viewport rect: left=0/320, right=screenWidth-320/screenWidth.
-    #
-    # Camera centering fix — TWO patches:
-    # 1. RenderGameFrame: always use full screenWidth for camera X computation
-    #    (applied by apply_camera_fix with reloc entry)
-    # 2. ConfigureViewportClippingRectangle: force rect+4.left = 0 always.
-    #    ProcessUIStateChange and 80+ callers set narrower rect bounds when
-    #    panels open. By zeroing the left param inside the function, all
-    #    callers get left=0 regardless of what they pass.
-    # Force rect+4 to full width in ConfigureViewportClippingRectangle.
-    # Replace the SetRect param setup (14 bytes) to always use:
-    # bottom=original, right=1068 (MODE0_W), top=0, left=0
-    # Original: PUSH EAX; MOV EAX,[ESP+14]; PUSH ECX; PUSH EDX; PUSH EAX; LEA; PUSH; CALL
-    # New:      PUSH EAX; PUSH 1068; PUSH EDX; PUSH EDX; LEA ECX,[ESI+4]; PUSH ECX; CALL EBX
-    BytePatch(0x8A4DD, "508b4424145152508d4e0451ffd3",
-              "50682c04000052528d4e0451ffd3",
-              "Force rect+4 to full width (left=0, right=1068)"),
-    # Isometric viewport offset: skip mode 2/3 overwrites of _DAT_6fbc9958.
-    # Also zero DAT_6fbcc418 (sprite/unit camera shift) which is set by 80+
-    # writers. This is the only place that runs every frame where we can
-    # force it to 0 before rendering.
-    BytePatch(0x3F872,
-              "7516a148bcb86f992bc2d1f82da0000000a35899bc6feb0f83f803750ac7055899bc6f00000000",
-              # MOV [DAT_6fbcc418], 0 (10 bytes) — zero sprite camera shift
-              # JMP continue (2 bytes, EB 1B)
-              # NOP padding (27 bytes)
-              "c70518c4bc6f00000000eb1b" + "90" * 27,
-              "Zero sprite camera shift + skip isometric offset overrides"),
-    # Disable the shift value being sent to D2Gfx: SetPaletteValue is a thunk
-    # to D2Gfx Ordinal_10006 which stores the shift amount. The rendering
-    # pipeline reads it back to offset the isometric camera. Replace with RET.
-    BytePatch(0xD1B0, "ff2514ecb76f", "c39090909090",
-              "Disable SetPaletteValue (camera shift to D2Gfx)"),
-    # Second switch — viewport rect computation:
-    # Replace screenWidth/4 computation with fixed 320 (panel width)
-    BytePatch(
-        0x3FFEF,
-        "8bc19983e20303c2c1f802",
-        "b840010000909090909090",
-        "Viewport rect: screenW/4 -> 320 (panel width)",
-    ),
-    # Mode 1 (right panel): NOP the SUB so right bound stays at full screenW.
-    # XOR EAX,EAX so left = 0 (already patched from NEG EAX).
-    BytePatch(0x40009, "2bc8", "9090", "Viewport mode 1 right: keep full screenW"),
-    BytePatch(0x4000B, "f7d8", "33c0", "Viewport mode 1 left: -screenW/4 -> 0"),
-    # Mode 2 (left panel): XOR EAX,EAX so left = 0 (render under left panel too).
-    # ECX stays at screenW (ADD was already NOPed).
-    BytePatch(0x4000F, "03c8", "33c0", "Viewport mode 2 left: 320 -> 0 (full width)"),
+    # ── Camera shift prevention ────────────────────────────────────────────
+    # TODO: When panels open, the game world camera shifts. All known shift
+    # mechanisms have been investigated but the terrain/ground shift persists.
+    # g_dwData_c418 controls sprite offset (can be NOPed), but terrain uses
+    # a different mechanism — possibly in D2Gfx's tile coordinate system.
+    # Needs runtime debugging to trace the exact terrain shift source.
+    # For now, the vanilla camera shift behavior is left intact.
 ]
 
 # ── D2gfx patches ────────────────────────────────────────────────────────
 
 D2GFX_PATCHES = [
-    # Screen_InitializeViewportCoords: skip mode 1/2 width adjustments.
-    # In vanilla, mode 1 halves the rendering width and mode 2 shifts the
-    # left bound to center. With flush-to-edge panels, we want full-width
-    # rendering for all modes — panels are drawn ON TOP.
-    BytePatch(0x8983, "750b", "eb19",
-              "Skip mode 1/2 viewport width adjustment (full width always)"),
     # Dual-resolution: mode 0 = 1068x600, mode 2 = 1280x720
     BytePatch(0x7FEA, "80020000", "2c040000", "GetDisplaySize mode 0 W: 640->1068"),
     BytePatch(0x7FF0, "e0010000", "58020000", "GetDisplaySize mode 0 H: 480->600"),
@@ -584,14 +535,6 @@ RENDERER_PATCHES: dict[str, list[BytePatch]] = {
         # D2GL's grSstWinOpen enum cases are patched directly to the target
         # dimensions (enum 7→1068x600, enum 8→1280x720). No 0xFF hack needed.
         #
-        # D2Glide tile rendering: skip mode 1/2 viewport width adjustments.
-        # RenderIsometricTile and RenderFloorTileIsometric both reduce the
-        # visible width by width/4 for modes 1/2. With flush-to-edge panels,
-        # we render full width and draw panels ON TOP.
-        BytePatch(0x62C5, "750a", "eb1b",
-                  "RenderIsometricTile: skip mode 1/2 width clip (full width)"),
-        BytePatch(0x6AD6, "750a", "eb1b",
-                  "RenderFloorTileIsometric: skip mode 1/2 width clip (full width)"),
         # D2Glide internal viewport dimensions (DAT_6f865a68 / DAT_6f865b04).
         # Set in OpenGlideWindow before grSstWinOpen. Used by every D2Glide
         # rendering function for tile/sprite clipping (RenderIsometricTile,
@@ -664,6 +607,19 @@ RENDERER_PATCHES: dict[str, list[BytePatch]] = {
             0xB33DE, "8002e001", "0005d002", "grLfbUnlock dims: 640x480->1280x720"
         ),
     ],
+    # PD2 UI button positioning (Lock Equipment & Charm Inventory button).
+    # In PD2_InitStashTabs, the button X is computed as *g_nScreenShiftX + offset.
+    # With our flush-to-edge panels (shiftX=0), the button appears near screen
+    # center instead of near the right panel. Patch the offset to align with
+    # the right panel start (x=748 for mode 0 at 1068px).
+    "projectdiablo.dll": [
+        # Lock button X: screenShiftX + 590 -> screenShiftX + 1018
+        BytePatch(0x1B4F14, "4e020000", "fa030000", "Lock button X: 590->1018"),
+        # Lock button tooltip X: screenShiftX + 606 -> screenShiftX + 1034
+        BytePatch(0x1B4F6F, "5e020000", "0a040000", "Lock tooltip X: 606->1034"),
+        # Lock button hover hotspot left X: shiftX + 590 -> shiftX + 1018
+        BytePatch(0x1B34B2, "4e020000", "fa030000", "Lock hover left X: 590->1018"),
+    ],
 }
 
 # ── Screen shift ─────────────────────────────────────────────────────────
@@ -693,22 +649,26 @@ SCREEN_SHIFT_BODY = BytePatch(
     #   POP EAX                  ; 58                 (1)
     #   MOV [shift_y], EAX       ; A3 A4 B9 BC 6F    (5) addr at offset 22
     #   NOP * 13                 ; 90 * 13            (13) pad to 39 bytes
-    # XOR EAX,EAX; MOV [shift_x], EAX; MOV [shift_y], EAX; NOP*27
-    # Explicitly zeros both shifts (EBX may not be 0 at this point)
-    "31c0a3a0b9bc6fa3a4b9bc6f" + "90" * 27,
-    "Screen shift: all zero (test - no shift at all)",
+    # Flush-to-edge: X=0 (panels at edges), Y=-80 (mode 0 panel alignment).
+    # XOR EAX,EAX sets shift_x=0 explicitly. MOV [shift_y],-80 for vertical.
+    #   XOR EAX, EAX             ; 31 C0 (2)
+    #   A3 A0 B9 BC 6F           ; MOV [shift_x], EAX (5) = 0
+    #   C7 05 A4 B9 BC 6F B0 FF FF FF ; MOV [shift_y], -80 (10)
+    #   NOP * 22                 ; padding (22)
+    "31c0a3a0b9bc6fc705a4b9bc6fb0ffffff" + "90" * 22,
+    "Screen shift: flush-to-edge (X=0, Y=-80)",
 )
 
 SCREEN_SHIFT_RELOC_PAGE = 0xC3000
-# XOR EAX,EAX (2 bytes) + MOV [shift_x], EAX (5 bytes, addr at offset 3)
-# + MOV [shift_y], EAX (5 bytes, addr at offset 8)
-# shift_x addr at RVA 0xC39F9, page offset 0x9F9
-# shift_y addr at RVA 0xC39FE, page offset 0x9FE
+# XOR EAX,EAX (2) + MOV [shift_x], EAX (5, addr at offset 3)
+# + MOV dword [shift_y], -80 (10, addr at offset 9)
+# shift_x at RVA 0xC39F9, page offset 0x9F9
+# shift_y at RVA 0xC39FF, page offset 0x9FF
 SCREEN_SHIFT_RELOC_CHANGES = [
     (0x9FD, 0x9F9),  # shift_x (offset 3)
-    (0xA07, 0x9FE),  # shift_y (offset 8)
+    (0xA07, 0x9FF),  # shift_y (offset 9)
     (0xA13, 0x9F9),  # duplicate of shift_x
-    (0xA19, 0x9FE),  # duplicate of shift_y
+    (0xA19, 0x9FF),  # duplicate of shift_y
 ]
 
 # ── Click-through disablement ────────────────────────────────────────────
@@ -1001,22 +961,9 @@ def apply_dual_panel_viewport(ed: PEEditor) -> None:
     print("    OK   Dual-panel reloc entries updated")
 
 
-def apply_camera_fix(ed: PEEditor) -> None:
-    """Fix camera centering: always use full screen width instead of rect+4 bounds."""
-    rva = 0x44270
-    orig = "8bc52bc7992bc2d1f82bc8"
-    new = "a1149eba6fd1f82bc89090"
-    ed.expect_hex(rva, orig, "Camera X width computation")
-    ed.write_at(rva, bytes.fromhex(new))
-    # Add reloc entry for g_dwScreenWidthAlt address at RVA 0x44271
-    ed.add_reloc_entries([rva + 1])
-    print("    OK   Camera centering: always use full screen width")
-
-
 def patch_d2client(ed: PEEditor) -> None:
     apply_patches(ed, D2CLIENT_PATCHES)
     apply_screen_shift(ed)
-    apply_camera_fix(ed)
     apply_menu_backgrounds(ed)
     apply_click_through(ed, CLICK_THROUGH_PATCHES)
     apply_dual_panel_viewport(ed)
