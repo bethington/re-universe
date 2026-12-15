@@ -8,10 +8,10 @@ Reads:
   - workflows/community_names.json -> ordinal_mappings (community source)
 
 DB config via env vars:
-  KNOWLEDGE_DB_HOST     (default: localhost)
+  KNOWLEDGE_DB_HOST     (default: 10.0.10.30)
   KNOWLEDGE_DB_PORT     (default: 5432)
   KNOWLEDGE_DB_NAME     (default: bsim)
-  KNOWLEDGE_DB_USER     (default: postgres)
+  KNOWLEDGE_DB_USER     (default: ben)
   KNOWLEDGE_DB_PASSWORD (or BSIM_DB_PASSWORD)
 
 Usage:
@@ -54,10 +54,10 @@ def get_db_config():
         print("WARNING: No DB password found in KNOWLEDGE_DB_PASSWORD or BSIM_DB_PASSWORD env vars.")
         print("         Set one of these before running without --dry-run.")
     return {
-        "host": os.environ.get("KNOWLEDGE_DB_HOST", "localhost"),
+        "host": os.environ.get("KNOWLEDGE_DB_HOST", "10.0.10.30"),
         "port": int(os.environ.get("KNOWLEDGE_DB_PORT", "5432")),
         "dbname": os.environ.get("KNOWLEDGE_DB_NAME", "bsim"),
-        "user": os.environ.get("KNOWLEDGE_DB_USER", "postgres"),
+        "user": os.environ.get("KNOWLEDGE_DB_USER", "ben"),
         "password": password or "",
     }
 

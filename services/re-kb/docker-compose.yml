@@ -29,6 +29,34 @@ services:
       retries: 3
       start_period: 15s
 
+  # AI judge worker — drains re_kb.doc_conflict_queue. Idle most of the time
+  # (queue stays empty unless heuristics escalate), so latency / scale here
+  # are not concerns. Reuses the re-kb image (anthropic SDK already pulled
+  # via requirements.txt) and just runs the worker script directly.
+  re-kb-conflict-worker:
+    image: re-kb:latest
+    container_name: re-kb-conflict-worker
+    depends_on:
+      re-kb:
+        condition: service_healthy
+    command:
+      - python
+      - scripts/doc_conflict_worker.py
+      - --archive=http://re-kb:8422
+      - --poll=30
+      - --max=20
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - DOC_CONFLICT_MODEL=claude-haiku-4-5-20251001
+      - LOG_LEVEL=INFO
+    networks:
+      - backend
+    restart: unless-stopped
+    # Override the FastAPI healthcheck inherited from the Dockerfile — the
+    # worker doesn't listen on 8422, so the inherited check would always fail.
+    healthcheck:
+      disable: true
+
 networks:
   backend:
     external: true

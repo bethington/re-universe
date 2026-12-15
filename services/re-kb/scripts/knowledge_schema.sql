@@ -1,9 +1,9 @@
 -- Knowledge DB Schema Extensions for RE Loop
 -- Adds: ordinal_mappings, documented_functions, propagation_log
--- Target: localhost:5432/bsim (existing BSim + pgvector database)
+-- Target: 10.0.10.30:5432/bsim (existing BSim + pgvector database)
 -- Prerequisites: 08-pgvector-and-hierarchy.sql already applied
 --
--- Run with: psql -h localhost -U postgres -d bsim -f scripts/knowledge_schema.sql
+-- Run with: psql -h 10.0.10.30 -U ben -d bsim -f scripts/knowledge_schema.sql
 
 SET search_path TO public;
 

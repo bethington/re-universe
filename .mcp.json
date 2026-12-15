@@ -8,6 +8,10 @@
             "env": {
                 "GHIDRA_SERVER_URL": "http://127.0.0.1:8089/"
             }
+        },
+        "d2-mod-toolkit": {
+            "type": "sse",
+            "url": "http://127.0.0.1:21337/mcp/sse"
         }
     }
 }

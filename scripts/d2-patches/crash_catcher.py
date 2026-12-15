@@ -2,6 +2,7 @@
 crash_catcher.py - Simple debugger to catch the crash address when Game.exe -3dfx crashes.
 Uses Windows Debug API via ctypes to attach as a debugger and capture exception events.
 """
+
 import ctypes
 import ctypes.wintypes as wt
 import subprocess
@@ -37,26 +38,42 @@ CONTEXT_FULL = CONTEXT_i386 | 0x07  # CONTROL | INTEGER | SEGMENTS
 THREAD_GET_CONTEXT = 0x0008
 THREAD_QUERY_INFORMATION = 0x0040
 
+
 # WOW64 context for 32-bit process on 64-bit OS
 class WOW64_CONTEXT(ctypes.Structure):
     _fields_ = [
         ("ContextFlags", wt.DWORD),
-        ("Dr0", wt.DWORD), ("Dr1", wt.DWORD), ("Dr2", wt.DWORD),
-        ("Dr3", wt.DWORD), ("Dr6", wt.DWORD), ("Dr7", wt.DWORD),
+        ("Dr0", wt.DWORD),
+        ("Dr1", wt.DWORD),
+        ("Dr2", wt.DWORD),
+        ("Dr3", wt.DWORD),
+        ("Dr6", wt.DWORD),
+        ("Dr7", wt.DWORD),
         ("FloatSave", ctypes.c_byte * 112),
-        ("SegGs", wt.DWORD), ("SegFs", wt.DWORD),
-        ("SegEs", wt.DWORD), ("SegDs", wt.DWORD),
-        ("Edi", wt.DWORD), ("Esi", wt.DWORD), ("Ebx", wt.DWORD),
-        ("Edx", wt.DWORD), ("Ecx", wt.DWORD), ("Eax", wt.DWORD),
-        ("Ebp", wt.DWORD), ("Eip", wt.DWORD),
-        ("SegCs", wt.DWORD), ("EFlags", wt.DWORD),
-        ("Esp", wt.DWORD), ("SegSs", wt.DWORD),
+        ("SegGs", wt.DWORD),
+        ("SegFs", wt.DWORD),
+        ("SegEs", wt.DWORD),
+        ("SegDs", wt.DWORD),
+        ("Edi", wt.DWORD),
+        ("Esi", wt.DWORD),
+        ("Ebx", wt.DWORD),
+        ("Edx", wt.DWORD),
+        ("Ecx", wt.DWORD),
+        ("Eax", wt.DWORD),
+        ("Ebp", wt.DWORD),
+        ("Eip", wt.DWORD),
+        ("SegCs", wt.DWORD),
+        ("EFlags", wt.DWORD),
+        ("Esp", wt.DWORD),
+        ("SegSs", wt.DWORD),
         ("ExtendedRegisters", ctypes.c_byte * 512),
     ]
+
 
 # Structures
 class EXCEPTION_RECORD(ctypes.Structure):
     pass
+
 
 EXCEPTION_RECORD._fields_ = [
     ("ExceptionCode", wt.DWORD),
@@ -67,11 +84,13 @@ EXCEPTION_RECORD._fields_ = [
     ("ExceptionInformation", ctypes.c_void_p * 15),
 ]
 
+
 class EXCEPTION_DEBUG_INFO(ctypes.Structure):
     _fields_ = [
         ("ExceptionRecord", EXCEPTION_RECORD),
         ("dwFirstChance", wt.DWORD),
     ]
+
 
 class CREATE_PROCESS_DEBUG_INFO(ctypes.Structure):
     _fields_ = [
@@ -87,6 +106,7 @@ class CREATE_PROCESS_DEBUG_INFO(ctypes.Structure):
         ("fUnicode", wt.WORD),
     ]
 
+
 class LOAD_DLL_DEBUG_INFO(ctypes.Structure):
     _fields_ = [
         ("hFile", wt.HANDLE),
@@ -97,10 +117,12 @@ class LOAD_DLL_DEBUG_INFO(ctypes.Structure):
         ("fUnicode", wt.WORD),
     ]
 
+
 class EXIT_PROCESS_DEBUG_INFO(ctypes.Structure):
     _fields_ = [
         ("dwExitCode", wt.DWORD),
     ]
+
 
 class DEBUG_EVENT_UNION(ctypes.Union):
     _fields_ = [
@@ -111,6 +133,7 @@ class DEBUG_EVENT_UNION(ctypes.Union):
         ("padding", ctypes.c_byte * 160),
     ]
 
+
 class DEBUG_EVENT(ctypes.Structure):
     _fields_ = [
         ("dwDebugEventCode", wt.DWORD),
@@ -118,6 +141,7 @@ class DEBUG_EVENT(ctypes.Structure):
         ("dwThreadId", wt.DWORD),
         ("u", DEBUG_EVENT_UNION),
     ]
+
 
 class STARTUPINFOA(ctypes.Structure):
     _fields_ = [
@@ -141,6 +165,7 @@ class STARTUPINFOA(ctypes.Structure):
         ("hStdError", wt.HANDLE),
     ]
 
+
 class PROCESS_INFORMATION(ctypes.Structure):
     _fields_ = [
         ("hProcess", wt.HANDLE),
@@ -149,27 +174,33 @@ class PROCESS_INFORMATION(ctypes.Structure):
         ("dwThreadId", wt.DWORD),
     ]
 
+
 # API functions
 kernel32 = ctypes.windll.kernel32
 psapi = ctypes.windll.psapi
+
 
 def get_module_name_from_handle(hProcess, hFile, base_addr):
     """Try to get module filename from base address."""
     buf = ctypes.create_string_buffer(260)
     result = psapi.GetMappedFileNameA(hProcess, ctypes.c_void_p(base_addr), buf, 260)
     if result > 0:
-        name = buf.value.decode('ascii', errors='replace')
+        name = buf.value.decode("ascii", errors="replace")
         return os.path.basename(name)
     return None
+
 
 def read_process_memory(hProcess, address, size):
     """Read memory from the debugged process."""
     buf = ctypes.create_string_buffer(size)
     bytes_read = ctypes.c_size_t(0)
-    ok = kernel32.ReadProcessMemory(hProcess, ctypes.c_void_p(address), buf, size, ctypes.byref(bytes_read))
+    ok = kernel32.ReadProcessMemory(
+        hProcess, ctypes.c_void_p(address), buf, size, ctypes.byref(bytes_read)
+    )
     if ok and bytes_read.value > 0:
-        return buf.raw[:bytes_read.value]
+        return buf.raw[: bytes_read.value]
     return None
+
 
 def exception_code_name(code):
     names = {
@@ -202,11 +233,13 @@ def main():
 
     success = kernel32.CreateProcessA(
         None,
-        cmd_line.encode('ascii'),
-        None, None, False,
+        cmd_line.encode("ascii"),
+        None,
+        None,
+        False,
         DEBUG_ONLY_THIS_PROCESS,
         None,
-        game_dir.encode('ascii'),
+        game_dir.encode("ascii"),
         ctypes.byref(si),
         ctypes.byref(pi),
     )
@@ -226,7 +259,9 @@ def main():
 
     try:
         while True:
-            if not kernel32.WaitForDebugEvent(ctypes.byref(debug_event), 30000):  # 30s timeout
+            if not kernel32.WaitForDebugEvent(
+                ctypes.byref(debug_event), 30000
+            ):  # 30s timeout
                 print("[!] Timeout waiting for debug event - game may be running fine")
                 break
 
@@ -249,31 +284,44 @@ def main():
                     modules[base] = (name, ld.hFile)
                     # Only print interesting DLLs
                     name_lower = name.lower()
-                    if any(x in name_lower for x in ['d2', 'glide', 'fog', 'storm', 'blink', 'smack']):
-                        print(f"[+] Loaded: {name} at 0x{base:08X}")                    # Verify D2Glide.dll patches when it loads
-                    if name_lower == 'd2glide.dll':
+                    if any(
+                        x in name_lower
+                        for x in ["d2", "glide", "fog", "storm", "blink", "smack"]
+                    ):
+                        print(
+                            f"[+] Loaded: {name} at 0x{base:08X}"
+                        )  # Verify D2Glide.dll patches when it loads
+                    if name_lower == "d2glide.dll":
                         cave_addr = base + 0x8BB0  # RVA 0x8BB0
                         entry_addr = base + 0x903E  # RVA 0x903E
                         height_addr = base + 0x15B04  # RVA of height global
                         # Read code cave
                         cave_bytes = read_process_memory(h_process, cave_addr, 16)
                         if cave_bytes:
-                            print(f"[DBG] Cave  @ 0x{cave_addr:08X}: {cave_bytes.hex(' ')}")
+                            print(
+                                f"[DBG] Cave  @ 0x{cave_addr:08X}: {cave_bytes.hex(' ')}"
+                            )
                         else:
                             print(f"[DBG] Cave  @ 0x{cave_addr:08X}: FAILED TO READ")
                         # Read entry JMP
                         entry_bytes = read_process_memory(h_process, entry_addr, 9)
                         if entry_bytes:
-                            print(f"[DBG] Entry @ 0x{entry_addr:08X}: {entry_bytes.hex(' ')}")
+                            print(
+                                f"[DBG] Entry @ 0x{entry_addr:08X}: {entry_bytes.hex(' ')}"
+                            )
                         else:
                             print(f"[DBG] Entry @ 0x{entry_addr:08X}: FAILED TO READ")
                         # Read height global
                         h_bytes = read_process_memory(h_process, height_addr, 4)
                         if h_bytes:
-                            h_val = struct.unpack('<I', h_bytes)[0]
-                            print(f"[DBG] Height global @ 0x{height_addr:08X}: {h_val} (0x{h_val:X})")
+                            h_val = struct.unpack("<I", h_bytes)[0]
+                            print(
+                                f"[DBG] Height global @ 0x{height_addr:08X}: {h_val} (0x{h_val:X})"
+                            )
                         else:
-                            print(f"[DBG] Height global @ 0x{height_addr:08X}: FAILED TO READ")
+                            print(
+                                f"[DBG] Height global @ 0x{height_addr:08X}: FAILED TO READ"
+                            )
                 if ld.hFile:
                     kernel32.CloseHandle(ld.hFile)
 
@@ -286,11 +334,15 @@ def main():
                 # Skip initial breakpoint and thread name exceptions
                 if code == EXCEPTION_BREAKPOINT and exception_count == 0:
                     exception_count += 1
-                    kernel32.ContinueDebugEvent(debug_event.dwProcessId, debug_event.dwThreadId, DBG_CONTINUE)
+                    kernel32.ContinueDebugEvent(
+                        debug_event.dwProcessId, debug_event.dwThreadId, DBG_CONTINUE
+                    )
                     continue
 
                 if code == 0x406D1388:  # SET_THREAD_NAME
-                    kernel32.ContinueDebugEvent(debug_event.dwProcessId, debug_event.dwThreadId, DBG_CONTINUE)
+                    kernel32.ContinueDebugEvent(
+                        debug_event.dwProcessId, debug_event.dwThreadId, DBG_CONTINUE
+                    )
                     continue
 
                 # Find which module this address belongs to
@@ -315,7 +367,11 @@ def main():
                     if nparams >= 2:
                         rw = exc.ExceptionRecord.ExceptionInformation[0]
                         target = exc.ExceptionRecord.ExceptionInformation[1]
-                        rw_str = "READ" if ctypes.cast(rw, ctypes.c_void_p).value == 0 else "WRITE"
+                        rw_str = (
+                            "READ"
+                            if ctypes.cast(rw, ctypes.c_void_p).value == 0
+                            else "WRITE"
+                        )
                         target_val = ctypes.cast(target, ctypes.c_void_p).value or 0
                         print(f"     Type:    {rw_str} at 0x{target_val:08X}")
 
@@ -328,45 +384,62 @@ def main():
                     ctx.ContextFlags = CONTEXT_FULL
                     hThread = kernel32.OpenThread(
                         THREAD_GET_CONTEXT | THREAD_QUERY_INFORMATION,
-                        False, debug_event.dwThreadId
+                        False,
+                        debug_event.dwThreadId,
                     )
                     if hThread:
                         ok = kernel32.Wow64GetThreadContext(hThread, ctypes.byref(ctx))
                         if ok:
                             print(f"[DBG] Registers at crash:")
-                            print(f"      EAX=0x{ctx.Eax:08X} EBX=0x{ctx.Ebx:08X} ECX=0x{ctx.Ecx:08X} EDX=0x{ctx.Edx:08X}")
-                            print(f"      ESI=0x{ctx.Esi:08X} EDI=0x{ctx.Edi:08X} EBP=0x{ctx.Ebp:08X} ESP=0x{ctx.Esp:08X}")
+                            print(
+                                f"      EAX=0x{ctx.Eax:08X} EBX=0x{ctx.Ebx:08X} ECX=0x{ctx.Ecx:08X} EDX=0x{ctx.Edx:08X}"
+                            )
+                            print(
+                                f"      ESI=0x{ctx.Esi:08X} EDI=0x{ctx.Edi:08X} EBP=0x{ctx.Ebp:08X} ESP=0x{ctx.Esp:08X}"
+                            )
                             print(f"      EIP=0x{ctx.Eip:08X}")
                             # Dump stack — 256 bytes (64 dwords) to capture call params
                             stack = read_process_memory(h_process, ctx.Esp, 256)
                             if stack:
                                 print(f"[DBG] Stack dump (ESP=0x{ctx.Esp:08X}):")
                                 for i in range(0, min(len(stack), 256), 4):
-                                    val = struct.unpack('<I', stack[i:i+4])[0]
+                                    val = struct.unpack("<I", stack[i : i + 4])[0]
                                     # Annotate if it looks like a module address
                                     note = ""
                                     for b, (mn, _) in modules.items():
                                         if b <= val < b + 0x200000:
                                             note = f"  <- {mn}+0x{val-b:X}"
                                             break
-                                    if val == 600: note = "  <- 600 (screen height?)"
-                                    elif val == 480: note = "  <- 480 (bink height?)"
-                                    elif val == 1068: note = "  <- 1068 (screen width?)"
-                                    elif val == 640: note = "  <- 640 (orig width?)"
-                                    elif val == 2136: note = "  <- 2136 (stride 1068*2?)"
-                                    elif val == 1280: note = "  <- 1280 (stride 640*2?)"
-                                    print(f"      [ESP+0x{i:02X}] = 0x{val:08X} ({val}){note}")
+                                    if val == 600:
+                                        note = "  <- 600 (screen height?)"
+                                    elif val == 480:
+                                        note = "  <- 480 (bink height?)"
+                                    elif val == 1068:
+                                        note = "  <- 1068 (screen width?)"
+                                    elif val == 640:
+                                        note = "  <- 640 (orig width?)"
+                                    elif val == 2136:
+                                        note = "  <- 2136 (stride 1068*2?)"
+                                    elif val == 1280:
+                                        note = "  <- 1280 (stride 640*2?)"
+                                    print(
+                                        f"      [ESP+0x{i:02X}] = 0x{val:08X} ({val}){note}"
+                                    )
                         else:
-                            print(f"[DBG] Wow64GetThreadContext failed: {ctypes.GetLastError()}")
+                            print(
+                                f"[DBG] Wow64GetThreadContext failed: {ctypes.GetLastError()}"
+                            )
                         kernel32.CloseHandle(hThread)
 
                 if first_chance:
-                    first_chance_exceptions.append((code, addr, module_name, module_offset))
+                    first_chance_exceptions.append(
+                        (code, addr, module_name, module_offset)
+                    )
                     # On first ACCESS_VIOLATION, read D2Glide globals
                     if code == EXCEPTION_ACCESS_VIOLATION:
                         d2glide_base = None
                         for b, (mn, _) in modules.items():
-                            if mn.lower() == 'd2glide.dll':
+                            if mn.lower() == "d2glide.dll":
                                 d2glide_base = b
                                 break
                         if d2glide_base:
@@ -375,12 +448,20 @@ def main():
                             h_bytes = read_process_memory(h_process, h_addr, 4)
                             w_bytes = read_process_memory(h_process, w_addr, 4)
                             if h_bytes:
-                                print(f"[DBG] Screen height @ crash: {struct.unpack('<I', h_bytes)[0]}")
+                                print(
+                                    f"[DBG] Screen height @ crash: {struct.unpack('<I', h_bytes)[0]}"
+                                )
                             if w_bytes:
-                                print(f"[DBG] Screen width  @ crash: {struct.unpack('<I', w_bytes)[0]}")
+                                print(
+                                    f"[DBG] Screen width  @ crash: {struct.unpack('<I', w_bytes)[0]}"
+                                )
                             # Read cave and entry to verify patches are in memory
-                            cave_bytes = read_process_memory(h_process, d2glide_base + 0x8BB0, 16)
-                            entry_bytes = read_process_memory(h_process, d2glide_base + 0x903E, 9)
+                            cave_bytes = read_process_memory(
+                                h_process, d2glide_base + 0x8BB0, 16
+                            )
+                            entry_bytes = read_process_memory(
+                                h_process, d2glide_base + 0x903E, 9
+                            )
                             if cave_bytes:
                                 print(f"[DBG] Cave  in memory: {cave_bytes.hex(' ')}")
                             if entry_bytes:
@@ -401,14 +482,22 @@ def main():
 
             elif event_code == EXIT_PROCESS_DEBUG_EVENT:
                 exit_code = debug_event.u.ExitProcess.dwExitCode
-                print(f"\n[*] Process exited with code: 0x{exit_code:08X} ({exit_code})")
+                print(
+                    f"\n[*] Process exited with code: 0x{exit_code:08X} ({exit_code})"
+                )
                 if first_chance_exceptions:
-                    print(f"\n[*] First-chance exceptions seen ({len(first_chance_exceptions)}):")
+                    print(
+                        f"\n[*] First-chance exceptions seen ({len(first_chance_exceptions)}):"
+                    )
                     for code, addr, mname, offset in first_chance_exceptions:
-                        print(f"    {exception_code_name(code)} at {mname}+0x{offset:X} (0x{addr:08X})")
+                        print(
+                            f"    {exception_code_name(code)} at {mname}+0x{offset:X} (0x{addr:08X})"
+                        )
                 break
 
-            kernel32.ContinueDebugEvent(debug_event.dwProcessId, debug_event.dwThreadId, continue_status)
+            kernel32.ContinueDebugEvent(
+                debug_event.dwProcessId, debug_event.dwThreadId, continue_status
+            )
 
     finally:
         kernel32.CloseHandle(pi.hThread)

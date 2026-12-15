@@ -97,6 +97,7 @@ def _include_routers() -> None:
         ("app.routes.functions", "/v1/functions", ["functions"]),
         ("app.routes.search", "/v1/search", ["search"]),
         ("app.routes.graph", "/v1/graph", ["graph"]),
+        ("app.routes.doc_archive", "/v1/doc_archive", ["doc_archive"]),
     ]
     import importlib
     for module_path, prefix, tags in router_specs:

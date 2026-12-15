@@ -1,0 +1,1590 @@
+{
+  "process": "Game.exe",
+  "pid": 197044,
+  "timestamp": "2026-03-11T04:11:33.893845+00:00",
+  "export_map": {
+    "modules_scanned": 24,
+    "total_exports": 9811,
+    "forwarded_exports": 0
+  },
+  "modules": [
+    {
+      "name": "Game.exe",
+      "base_address": "0x00400000",
+      "size": 69632,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 121,
+        "resolved": 121,
+        "unresolved": 0,
+        "dlls_processed": 9,
+        "int_preserved": 9,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 69,
+            "resolved": 69,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "ADVAPI32.dll": {
+            "total": 15,
+            "resolved": 15,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 12,
+            "resolved": 12,
+            "unresolved": 0
+          },
+          "D2Win.dll": {
+            "total": 8,
+            "resolved": 8,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "D2MCPClient.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 7,
+            "resolved": 7,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\Game.exe"
+    },
+    {
+      "name": "Storm.dll",
+      "base_address": "0x6FBF0000",
+      "size": 393216,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 230,
+        "resolved": 230,
+        "unresolved": 0,
+        "dlls_processed": 6,
+        "int_preserved": 6,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 116,
+            "resolved": 116,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 74,
+            "resolved": 74,
+            "unresolved": 0
+          },
+          "GDI32.dll": {
+            "total": 29,
+            "resolved": 29,
+            "unresolved": 0
+          },
+          "ADVAPI32.dll": {
+            "total": 7,
+            "resolved": 7,
+            "unresolved": 0
+          },
+          "comdlg32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "PD2_EXT.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\Storm.dll"
+    },
+    {
+      "name": "D2sound.dll",
+      "base_address": "0x6F9B0000",
+      "size": 102400,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 100,
+        "resolved": 100,
+        "unresolved": 0,
+        "dlls_processed": 7,
+        "int_preserved": 7,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 72,
+            "resolved": 72,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "VERSION.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "DSOUND.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 13,
+            "resolved": 13,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 10,
+            "resolved": 10,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2sound.dll"
+    },
+    {
+      "name": "Fog.dll",
+      "base_address": "0x6FF50000",
+      "size": 376832,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 165,
+        "resolved": 165,
+        "unresolved": 0,
+        "dlls_processed": 5,
+        "int_preserved": 5,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 105,
+            "resolved": 105,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          },
+          "ADVAPI32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "WSOCK32.dll": {
+            "total": 24,
+            "resolved": 24,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 32,
+            "resolved": 32,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\Fog.dll"
+    },
+    {
+      "name": "D2Win.dll",
+      "base_address": "0x6F8E0000",
+      "size": 847872,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 220,
+        "resolved": 220,
+        "unresolved": 0,
+        "dlls_processed": 9,
+        "int_preserved": 9,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 71,
+            "resolved": 71,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 25,
+            "resolved": 25,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 18,
+            "resolved": 18,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 27,
+            "resolved": 27,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 8,
+            "resolved": 8,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 14,
+            "resolved": 14,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 16,
+            "resolved": 16,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 38,
+            "resolved": 38,
+            "unresolved": 0
+          },
+          "ijl11.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2Win.dll"
+    },
+    {
+      "name": "D2MCPClient.dll",
+      "base_address": "0x6FA20000",
+      "size": 81920,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 81,
+        "resolved": 81,
+        "unresolved": 0,
+        "dlls_processed": 3,
+        "int_preserved": 3,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 63,
+            "resolved": 63,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 16,
+            "resolved": 16,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2MCPClient.dll"
+    },
+    {
+      "name": "D2gfx.dll",
+      "base_address": "0x6FA80000",
+      "size": 135168,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 103,
+        "resolved": 103,
+        "unresolved": 0,
+        "dlls_processed": 6,
+        "int_preserved": 6,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 66,
+            "resolved": 66,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 24,
+            "resolved": 24,
+            "unresolved": 0
+          },
+          "GDI32.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "SHELL32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 4,
+            "resolved": 4,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2gfx.dll"
+    },
+    {
+      "name": "D2CMP.dll",
+      "base_address": "0x6FE10000",
+      "size": 1081344,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 106,
+        "resolved": 106,
+        "unresolved": 0,
+        "dlls_processed": 4,
+        "int_preserved": 4,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 73,
+            "resolved": 73,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 13,
+            "resolved": 13,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 19,
+            "resolved": 19,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2CMP.dll"
+    },
+    {
+      "name": "ijl11.dll",
+      "base_address": "0x60000000",
+      "size": 188416,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 67,
+        "resolved": 67,
+        "unresolved": 0,
+        "dlls_processed": 4,
+        "int_preserved": 4,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 57,
+            "resolved": 57,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 4,
+            "resolved": 4,
+            "unresolved": 0
+          },
+          "VERSION.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          },
+          "ADVAPI32.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\ijl11.dll"
+    },
+    {
+      "name": "PD2_EXT.dll",
+      "base_address": "0x6E200000",
+      "size": 106496,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 1,
+        "resolved": 1,
+        "unresolved": 0,
+        "dlls_processed": 1,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "nvgpucomp32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          }
+        }
+      },
+      "scan_stats": {
+        "pointers_scanned": 21644,
+        "pointers_resolved": 1,
+        "synthetic_dlls": 1,
+        "synthetic_imports": 1,
+        "per_dll": {
+          "nvgpucomp32.dll": 1
+        }
+      },
+      "output_path": "output\\PD2_EXT.dll"
+    },
+    {
+      "name": "D2Lang.dll",
+      "base_address": "0x00A90000",
+      "size": 81920,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 88,
+        "resolved": 88,
+        "unresolved": 0,
+        "dlls_processed": 4,
+        "int_preserved": 4,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 66,
+            "resolved": 66,
+            "unresolved": 0
+          },
+          "ADVAPI32.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 9,
+            "resolved": 9,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 10,
+            "resolved": 10,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2Lang.dll"
+    },
+    {
+      "name": "ProjectDiablo.dll",
+      "base_address": "0x10000000",
+      "size": 4554752,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 98,
+        "resolved": 98,
+        "unresolved": 0,
+        "dlls_processed": 10,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "Fog.dll": {
+            "total": 13,
+            "resolved": 13,
+            "unresolved": 0
+          },
+          "D2COMMON.dll": {
+            "total": 55,
+            "resolved": 55,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 9,
+            "resolved": 9,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 4,
+            "resolved": 4,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          },
+          "D2Win.dll": {
+            "total": 4,
+            "resolved": 4,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 5,
+            "resolved": 5,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          },
+          "D2MCPClient.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2Net.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          }
+        }
+      },
+      "scan_stats": {
+        "pointers_scanned": 1135446,
+        "pointers_resolved": 129,
+        "synthetic_dlls": 10,
+        "synthetic_imports": 98,
+        "per_dll": {
+          "Fog.dll": 13,
+          "D2COMMON.dll": 55,
+          "D2sound.dll": 9,
+          "Storm.dll": 4,
+          "D2gfx.dll": 3,
+          "D2Win.dll": 4,
+          "D2CMP.dll": 5,
+          "D2Lang.dll": 3,
+          "D2MCPClient.dll": 1,
+          "D2Net.dll": 1
+        }
+      },
+      "output_path": "output\\ProjectDiablo.dll"
+    },
+    {
+      "name": "D2COMMON.dll",
+      "base_address": "0x6FD50000",
+      "size": 692224,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 143,
+        "resolved": 143,
+        "unresolved": 0,
+        "dlls_processed": 6,
+        "int_preserved": 6,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 73,
+            "resolved": 73,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 8,
+            "resolved": 8,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 41,
+            "resolved": 41,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 11,
+            "resolved": 11,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 8,
+            "resolved": 8,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2COMMON.dll"
+    },
+    {
+      "name": "D2GAME.dll",
+      "base_address": "0x03290000",
+      "size": 1187840,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 849,
+        "resolved": 849,
+        "unresolved": 0,
+        "dlls_processed": 9,
+        "int_preserved": 9,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 75,
+            "resolved": 75,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          },
+          "WINMM.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 10,
+            "resolved": 10,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 30,
+            "resolved": 30,
+            "unresolved": 0
+          },
+          "D2Net.dll": {
+            "total": 11,
+            "resolved": 11,
+            "unresolved": 0
+          },
+          "D2Common.dll": {
+            "total": 716,
+            "resolved": 716,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2GAME.dll"
+    },
+    {
+      "name": "D2Net.dll",
+      "base_address": "0x03240000",
+      "size": 53248,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 113,
+        "resolved": 113,
+        "unresolved": 0,
+        "dlls_processed": 4,
+        "int_preserved": 4,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 62,
+            "resolved": 62,
+            "unresolved": 0
+          },
+          "WSOCK32.dll": {
+            "total": 12,
+            "resolved": 12,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 37,
+            "resolved": 37,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2Net.dll"
+    },
+    {
+      "name": "D2CLIENT.dll",
+      "base_address": "0x6FAB0000",
+      "size": 1265664,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 1083,
+        "resolved": 1083,
+        "unresolved": 0,
+        "dlls_processed": 16,
+        "int_preserved": 16,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 84,
+            "resolved": 84,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 27,
+            "resolved": 27,
+            "unresolved": 0
+          },
+          "ADVAPI32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "WINMM.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "IMM32.dll": {
+            "total": 11,
+            "resolved": 11,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 50,
+            "resolved": 50,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 56,
+            "resolved": 56,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 36,
+            "resolved": 36,
+            "unresolved": 0
+          },
+          "D2Common.dll": {
+            "total": 625,
+            "resolved": 625,
+            "unresolved": 0
+          },
+          "D2Game.dll": {
+            "total": 13,
+            "resolved": 13,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 58,
+            "resolved": 58,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 27,
+            "resolved": 27,
+            "unresolved": 0
+          },
+          "D2MCPClient.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2Net.dll": {
+            "total": 12,
+            "resolved": 12,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 43,
+            "resolved": 43,
+            "unresolved": 0
+          },
+          "D2Win.dll": {
+            "total": 38,
+            "resolved": 38,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2CLIENT.dll"
+    },
+    {
+      "name": "D2MULTI.dll",
+      "base_address": "0x6F9D0000",
+      "size": 258048,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 228,
+        "resolved": 228,
+        "unresolved": 0,
+        "dlls_processed": 9,
+        "int_preserved": 9,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 70,
+            "resolved": 70,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 4,
+            "resolved": 4,
+            "unresolved": 0
+          },
+          "ADVAPI32.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 9,
+            "resolved": 9,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 15,
+            "resolved": 15,
+            "unresolved": 0
+          },
+          "D2Win.dll": {
+            "total": 77,
+            "resolved": 77,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 5,
+            "resolved": 5,
+            "unresolved": 0
+          },
+          "D2MCPClient.dll": {
+            "total": 28,
+            "resolved": 28,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 17,
+            "resolved": 17,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2MULTI.dll"
+    },
+    {
+      "name": "D2LAUNCH.dll",
+      "base_address": "0x6FA40000",
+      "size": 184320,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 270,
+        "resolved": 270,
+        "unresolved": 0,
+        "dlls_processed": 11,
+        "int_preserved": 11,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 74,
+            "resolved": 74,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 19,
+            "resolved": 19,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 27,
+            "resolved": 27,
+            "unresolved": 0
+          },
+          "D2Win.dll": {
+            "total": 81,
+            "resolved": 81,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 11,
+            "resolved": 11,
+            "unresolved": 0
+          },
+          "D2Net.dll": {
+            "total": 4,
+            "resolved": 4,
+            "unresolved": 0
+          },
+          "D2MCPClient.dll": {
+            "total": 21,
+            "resolved": 21,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 21,
+            "resolved": 21,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "Bnclient.dll": {
+            "total": 4,
+            "resolved": 4,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2LAUNCH.dll"
+    },
+    {
+      "name": "Bnclient.dll",
+      "base_address": "0x6FF20000",
+      "size": 147456,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 172,
+        "resolved": 172,
+        "unresolved": 0,
+        "dlls_processed": 6,
+        "int_preserved": 6,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 88,
+            "resolved": 88,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "WSOCK32.dll": {
+            "total": 12,
+            "resolved": 12,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 49,
+            "resolved": 49,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 20,
+            "resolved": 20,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\Bnclient.dll"
+    },
+    {
+      "name": "D2Gdi.dll",
+      "base_address": "0x6F870000",
+      "size": 57344,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 104,
+        "resolved": 104,
+        "unresolved": 0,
+        "dlls_processed": 8,
+        "int_preserved": 8,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 57,
+            "resolved": 57,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          },
+          "GDI32.dll": {
+            "total": 16,
+            "resolved": 16,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 4,
+            "resolved": 4,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 11,
+            "resolved": 11,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "smackw32.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2Gdi.dll"
+    },
+    {
+      "name": "smackw32.dll",
+      "base_address": "0x034F0000",
+      "size": 106496,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 0,
+        "resolved": 0,
+        "unresolved": 0,
+        "dlls_processed": 0,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {}
+      },
+      "scan_stats": {
+        "pointers_scanned": 22807,
+        "pointers_resolved": 0,
+        "synthetic_dlls": 0,
+        "synthetic_imports": 0,
+        "per_dll": {}
+      },
+      "output_path": "output\\smackw32.dll"
+    },
+    {
+      "name": "D2DDraw.dll",
+      "base_address": "0x6F8C0000",
+      "size": 77824,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 120,
+        "resolved": 120,
+        "unresolved": 0,
+        "dlls_processed": 10,
+        "int_preserved": 10,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 59,
+            "resolved": 59,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          },
+          "GDI32.dll": {
+            "total": 11,
+            "resolved": 11,
+            "unresolved": 0
+          },
+          "DDRAW.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 7,
+            "resolved": 7,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 9,
+            "resolved": 9,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 11,
+            "resolved": 11,
+            "unresolved": 0
+          },
+          "smackw32.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          },
+          "binkw32.dll": {
+            "total": 9,
+            "resolved": 9,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2DDraw.dll"
+    },
+    {
+      "name": "DDRAW.dll",
+      "base_address": "0x6BA10000",
+      "size": 303104,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 1,
+        "resolved": 1,
+        "unresolved": 0,
+        "dlls_processed": 1,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "nvgpucomp32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          }
+        }
+      },
+      "scan_stats": {
+        "pointers_scanned": 70244,
+        "pointers_resolved": 1,
+        "synthetic_dlls": 1,
+        "synthetic_imports": 1,
+        "per_dll": {
+          "nvgpucomp32.dll": 1
+        }
+      },
+      "output_path": "output\\DDRAW.dll"
+    },
+    {
+      "name": "binkw32.dll",
+      "base_address": "0x03590000",
+      "size": 266240,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 0,
+        "resolved": 0,
+        "unresolved": 0,
+        "dlls_processed": 0,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {}
+      },
+      "scan_stats": {
+        "pointers_scanned": 63972,
+        "pointers_resolved": 0,
+        "synthetic_dlls": 0,
+        "synthetic_imports": 0,
+        "per_dll": {}
+      },
+      "output_path": "output\\binkw32.dll"
+    },
+    {
+      "name": "D2Direct3D.dll",
+      "base_address": "0x6F880000",
+      "size": 221184,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 120,
+        "resolved": 120,
+        "unresolved": 0,
+        "dlls_processed": 10,
+        "int_preserved": 10,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 59,
+            "resolved": 59,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 7,
+            "resolved": 7,
+            "unresolved": 0
+          },
+          "GDI32.dll": {
+            "total": 11,
+            "resolved": 11,
+            "unresolved": 0
+          },
+          "DDRAW.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 7,
+            "resolved": 7,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 9,
+            "resolved": 9,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 10,
+            "resolved": 10,
+            "unresolved": 0
+          },
+          "smackw32.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          },
+          "binkw32.dll": {
+            "total": 9,
+            "resolved": 9,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2Direct3D.dll"
+    },
+    {
+      "name": "D2Glide.dll",
+      "base_address": "0x6F850000",
+      "size": 106496,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 148,
+        "resolved": 148,
+        "unresolved": 0,
+        "dlls_processed": 10,
+        "int_preserved": 10,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "KERNEL32.dll": {
+            "total": 59,
+            "resolved": 59,
+            "unresolved": 0
+          },
+          "USER32.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          },
+          "GDI32.dll": {
+            "total": 11,
+            "resolved": 11,
+            "unresolved": 0
+          },
+          "Storm.dll": {
+            "total": 5,
+            "resolved": 5,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 7,
+            "resolved": 7,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 10,
+            "resolved": 10,
+            "unresolved": 0
+          },
+          "smackw32.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          },
+          "binkw32.dll": {
+            "total": 8,
+            "resolved": 8,
+            "unresolved": 0
+          },
+          "glide3x.dll": {
+            "total": 35,
+            "resolved": 35,
+            "unresolved": 0
+          }
+        }
+      },
+      "output_path": "output\\D2Glide.dll"
+    },
+    {
+      "name": "glide3x.dll",
+      "base_address": "0x6B360000",
+      "size": 3026944,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 34,
+        "resolved": 34,
+        "unresolved": 0,
+        "dlls_processed": 7,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "nvgpucomp32.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "Fog.dll": {
+            "total": 4,
+            "resolved": 4,
+            "unresolved": 0
+          },
+          "D2sound.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 13,
+            "resolved": 13,
+            "unresolved": 0
+          },
+          "D2Win.dll": {
+            "total": 10,
+            "resolved": 10,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2COMMON.dll": {
+            "total": 3,
+            "resolved": 3,
+            "unresolved": 0
+          }
+        }
+      },
+      "scan_stats": {
+        "pointers_scanned": 750291,
+        "pointers_resolved": 34,
+        "synthetic_dlls": 7,
+        "synthetic_imports": 34,
+        "per_dll": {
+          "nvgpucomp32.dll": 2,
+          "Fog.dll": 4,
+          "D2sound.dll": 1,
+          "D2gfx.dll": 13,
+          "D2Win.dll": 10,
+          "D2Lang.dll": 1,
+          "D2COMMON.dll": 3
+        }
+      },
+      "output_path": "output\\glide3x.dll"
+    },
+    {
+      "name": "BH.dll",
+      "base_address": "0x03AA0000",
+      "size": 1277952,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 10,
+        "resolved": 10,
+        "unresolved": 0,
+        "dlls_processed": 4,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "D2COMMON.dll": {
+            "total": 6,
+            "resolved": 6,
+            "unresolved": 0
+          },
+          "D2Lang.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "D2Net.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          }
+        }
+      },
+      "scan_stats": {
+        "pointers_scanned": 314745,
+        "pointers_resolved": 14,
+        "synthetic_dlls": 4,
+        "synthetic_imports": 10,
+        "per_dll": {
+          "D2COMMON.dll": 6,
+          "D2Lang.dll": 2,
+          "D2Net.dll": 1,
+          "D2gfx.dll": 1
+        }
+      },
+      "output_path": "output\\BH.dll"
+    },
+    {
+      "name": "SGD2FreeDisplayFix.dll",
+      "base_address": "0x6C5E0000",
+      "size": 233472,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 0,
+        "resolved": 0,
+        "unresolved": 0,
+        "dlls_processed": 0,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {}
+      },
+      "scan_stats": {
+        "pointers_scanned": 54875,
+        "pointers_resolved": 0,
+        "synthetic_dlls": 0,
+        "synthetic_imports": 0,
+        "per_dll": {}
+      },
+      "output_path": "output\\SGD2FreeDisplayFix.dll"
+    },
+    {
+      "name": "SGD2FreeRes.dll",
+      "base_address": "0x6B1D0000",
+      "size": 327680,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 6,
+        "resolved": 6,
+        "unresolved": 0,
+        "dlls_processed": 5,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {
+          "nvgpucomp32.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2gfx.dll": {
+            "total": 2,
+            "resolved": 2,
+            "unresolved": 0
+          },
+          "D2COMMON.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2Win.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          },
+          "D2CMP.dll": {
+            "total": 1,
+            "resolved": 1,
+            "unresolved": 0
+          }
+        }
+      },
+      "scan_stats": {
+        "pointers_scanned": 78859,
+        "pointers_resolved": 6,
+        "synthetic_dlls": 5,
+        "synthetic_imports": 6,
+        "per_dll": {
+          "nvgpucomp32.dll": 1,
+          "D2gfx.dll": 2,
+          "D2COMMON.dll": 1,
+          "D2Win.dll": 1,
+          "D2CMP.dll": 1
+        }
+      },
+      "output_path": "output\\SGD2FreeRes.dll"
+    },
+    {
+      "name": "ddraw.dll",
+      "base_address": "0x6AF60000",
+      "size": 966656,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": {
+        "total_imports": 0,
+        "resolved": 0,
+        "unresolved": 0,
+        "dlls_processed": 0,
+        "int_preserved": 0,
+        "int_rebuilt": 0,
+        "per_dll": {}
+      },
+      "scan_stats": {
+        "pointers_scanned": 236955,
+        "pointers_resolved": 0,
+        "synthetic_dlls": 0,
+        "synthetic_imports": 0,
+        "per_dll": {}
+      },
+      "output_path": "output\\ddraw.dll"
+    }
+  ]
+}

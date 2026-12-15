@@ -16,6 +16,10 @@ COPY app/ ./app/
 # Copy migrations into app/migrations/ (already present in app/, but ensure latest)
 COPY app/migrations/ ./app/migrations/
 
+# Copy worker scripts (doc_conflict_worker, etc.) — re-kb-conflict-worker
+# uses the same image and runs python scripts/doc_conflict_worker.py
+COPY scripts/ ./scripts/
+
 EXPOSE 8422
 
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 --start-period=15s \
