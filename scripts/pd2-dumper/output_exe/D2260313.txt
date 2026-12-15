@@ -1,0 +1,804 @@
+---------------------------------------------------------------
+BEN-PC Realm startup at 2026-03-13 06:54:10.275
+---------------------------------------------------------------
+06:54:10.275  ------------------------------------------------------
+06:54:10.275  2026-03-13 06:54:10
+06:54:10.275  Diablo II running under Windows .Net (Version 6.002)
+06:54:10.275  Vendor:  Intel
+06:54:10.275  Version: Pentium III (no brand) (Type 0, Family 6, Model E, Stepping C, Brand 0)
+06:54:10.276  Speed: Approx. 3599 MHz
+06:54:10.276  Total Physical Memory: 2048.00MB
+06:54:10.276  Application Path: C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe
+06:54:10.294  Local IP: 172.19.64.1
+06:54:10.294  Computer name: BEN-PC
+06:54:10.294  ------------------------------------------------------
+06:54:10.294  
+06:54:10.298  imagehlp.dll loaded for better stack crawls.
+06:54:10.298  
+06:54:10.298  
+06:54:10.298  ------------------------------------------------------
+06:54:10.299  PROGRAM:       Diablo II v1.13
+06:54:10.299  COMPUTER NAME: BEN-PC
+06:54:10.299  USER NAME:     benam
+06:54:10.299  TIME:          2026-03-13 06:54:10.298
+06:54:10.299  
+06:54:10.299  ***** UNHANDLED EXCEPTION: ACCESS_VIOLATION (c0000005)
+06:54:10.299  Fault address:  6E061080 01:00000080 C:\WINDOWS\SYSTEM32\DCIMAN32.dll
+06:54:10.299  eax:00000001 ebx:00358000 ecx:5c6e0000 edx:00001000 esi:6ff67ea7
+06:54:10.299  edi:769d6b30 ebp:0019f908 esp:0019f8f4 eip:6e061080 flg:00010202
+06:54:10.299  cs:0023 ds:002b es:002b ss:002b fs:0053 gs:002b
+06:54:10.299  --------------------------------------
+06:54:10.299  Thread 83848 ***
+06:54:10.299  ----------
+06:54:10.299  User defined symbols path: C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe;C:\WINDOWS
+06:54:10.299  Enumerate modules...
+06:54:10.300  
+Enumerate modules...
+06:54:10.315      Base:00400000h  Size:  12000h  Name:Game.exe         Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\Game.exe
+06:54:10.315      Base:00910000h  Size:  1A000h  Name:PD2_EXT.dll      Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\PD2_EXT.dll
+06:54:10.315      Base:02360000h  Size: 138000h  Name:BH.dll           Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\BH.dll
+06:54:10.315      Base:024A0000h  Size:  14000h  Name:D2Lang.dll       Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2Lang.dll
+06:54:10.315      Base:025D0000h  Size:   D000h  Name:D2Net.dll        Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2Net.dll
+06:54:10.315      Base:028D0000h  Size:  1A000h  Name:smackw32.dll     Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\smackw32.dll
+06:54:10.315      Base:02960000h  Size:  41000h  Name:binkw32.dll      Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\binkw32.dll
+06:54:10.315      Base:02F80000h  Size:  39000h  Name:SGD2FreeDisplay  Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\SGD2FreeDisplayFix.dll
+06:54:10.315      Base:02FC0000h  Size:  50000h  Name:SGD2FreeRes.dll  Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\SGD2FreeRes.dll
+06:54:10.315      Base:03060000h  Size: 122000h  Name:D2GAME.dll       Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2GAME.dll
+06:54:10.315      Base:039D0000h  Size: 2E3000h  Name:glide3x.dll      Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\glide3x.dll
+06:54:10.315      Base:10000000h  Size: 458000h  Name:ProjectDiablo.d  Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\ProjectDiablo.dll
+06:54:10.315      Base:60000000h  Size:  2E000h  Name:ijl11.dll        Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\ijl11.dll
+06:54:10.315      Base:694B0000h  Size:  DD000h  Name:CoreMessaging.d  Path:C:\WINDOWS\SYSTEM32\CoreMessaging.dll
+06:54:10.315      Base:695B0000h  Size:  A5000h  Name:TextShaping.dll  Path:C:\WINDOWS\SYSTEM32\TextShaping.dll
+06:54:10.315      Base:6B2F0000h  Size: 170000h  Name:inputhost.dll    Path:C:\WINDOWS\SYSTEM32\inputhost.dll
+06:54:10.315      Base:6B470000h  Size:  E4000h  Name:OPENGL32.dll     Path:C:\WINDOWS\SYSTEM32\OPENGL32.dll
+06:54:10.315      Base:6B560000h  Size:  EC000h  Name:DDRAW.dll        Path:C:\WINDOWS\SYSTEM32\DDRAW.dll
+06:54:10.315      Base:6B650000h  Size: 270000h  Name:libcrypto-1_1.d  Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\libcrypto-1_1.dll
+06:54:10.315      Base:6B8C0000h  Size: 105000h  Name:dxgi.dll         Path:C:\WINDOWS\SYSTEM32\dxgi.dll
+06:54:10.315      Base:6BA10000h  Size:  42000h  Name:GLU32.dll        Path:C:\WINDOWS\SYSTEM32\GLU32.dll
+06:54:10.315      Base:6C620000h  Size:  24000h  Name:winmmbase.dll    Path:C:\WINDOWS\SYSTEM32\winmmbase.dll
+06:54:10.315      Base:6C650000h  Size:  9A000h  Name:ResampleDmo.DLL  Path:C:\WINDOWS\SYSTEM32\ResampleDmo.DLL
+06:54:10.315      Base:6C6F0000h  Size:  15000h  Name:VCRUNTIME140.dl  Path:C:\WINDOWS\SYSTEM32\VCRUNTIME140.dll
+06:54:10.315      Base:6C710000h  Size:  16000h  Name:XINPUT1_4.dll    Path:C:\WINDOWS\SYSTEM32\XINPUT1_4.dll
+06:54:10.315      Base:6C730000h  Size:  6D000h  Name:MSVCP140.dll     Path:C:\WINDOWS\SYSTEM32\MSVCP140.dll
+06:54:10.315      Base:6C7A0000h  Size: 291000h  Name:AcLayers.DLL     Path:C:\WINDOWS\SYSTEM32\AcLayers.DLL
+06:54:10.315      Base:6D5A0000h  Size:  76000h  Name:DSOUND.dll       Path:C:\WINDOWS\SYSTEM32\DSOUND.dll
+06:54:10.315      Base:6E020000h  Size:  36000h  Name:dxcore.dll       Path:C:\WINDOWS\SYSTEM32\dxcore.dll
+06:54:10.315      Base:6E060000h  Size:   7000h  Name:DCIMAN32.dll     Path:C:\WINDOWS\SYSTEM32\DCIMAN32.dll
+06:54:10.315      Base:6E190000h  Size:   9000h  Name:msdmo.dll        Path:C:\WINDOWS\SYSTEM32\msdmo.dll
+06:54:10.315      Base:6E200000h  Size:   B000h  Name:HID.DLL          Path:C:\WINDOWS\SYSTEM32\HID.DLL
+06:54:10.315      Base:6E2D0000h  Size:   E000h  Name:UMPDC.dll        Path:C:\WINDOWS\SYSTEM32\UMPDC.dll
+06:54:10.315      Base:6E2F0000h  Size:  55000h  Name:powrprof.dll     Path:C:\WINDOWS\SYSTEM32\powrprof.dll
+06:54:10.315      Base:6E970000h  Size:   8000h  Name:rasadhlp.dll     Path:C:\Windows\System32\rasadhlp.dll
+06:54:10.315      Base:6ED10000h  Size:  24000h  Name:DEVOBJ.dll       Path:C:\WINDOWS\SYSTEM32\DEVOBJ.dll
+06:54:10.315      Base:6F6D0000h  Size:  E2000h  Name:DNSAPI.dll       Path:C:\WINDOWS\SYSTEM32\DNSAPI.dll
+06:54:10.315      Base:6F850000h  Size:  1A000h  Name:D2Glide.dll      Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2Glide.dll
+06:54:10.315      Base:6F870000h  Size:   E000h  Name:D2Gdi.dll        Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2Gdi.dll
+06:54:10.315      Base:6F880000h  Size:  36000h  Name:D2Direct3D.dll   Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2Direct3D.dll
+06:54:10.315      Base:6F8C0000h  Size:  13000h  Name:D2DDraw.dll      Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2DDraw.dll
+06:54:10.315      Base:6F8E0000h  Size:  CF000h  Name:D2Win.dll        Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2Win.dll
+06:54:10.315      Base:6F9B0000h  Size:  19000h  Name:D2sound.dll      Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2sound.dll
+06:54:10.315      Base:6F9D0000h  Size:  3F000h  Name:D2MULTI.dll      Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2MULTI.dll
+06:54:10.315      Base:6FA20000h  Size:  14000h  Name:D2MCPClient.dll  Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2MCPClient.dll
+06:54:10.315      Base:6FA40000h  Size:  2D000h  Name:D2LAUNCH.dll     Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2LAUNCH.dll
+06:54:10.315      Base:6FA80000h  Size:  21000h  Name:D2gfx.dll        Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2gfx.dll
+06:54:10.315      Base:6FAB0000h  Size: 135000h  Name:D2CLIENT.dll     Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2CLIENT.dll
+06:54:10.315      Base:6FBF0000h  Size:  60000h  Name:Storm.dll        Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\Storm.dll
+06:54:10.315      Base:6FD50000h  Size:  A9000h  Name:D2COMMON.dll     Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2COMMON.dll
+06:54:10.315      Base:6FE10000h  Size: 108000h  Name:D2CMP.dll        Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\D2CMP.dll
+06:54:10.315      Base:6FF20000h  Size:  24000h  Name:Bnclient.dll     Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\Bnclient.dll
+06:54:10.315      Base:6FF50000h  Size:  5C000h  Name:Fog.dll          Path:C:\Users\benam\source\docker\re-universe\scripts\pd2-dumper\output_exe\Fog.dll
+06:54:10.315      Base:70C40000h  Size:  29000h  Name:ntmarta.dll      Path:C:\WINDOWS\SYSTEM32\ntmarta.dll
+06:54:10.315      Base:73160000h  Size:  91000h  Name:COMCTL32.dll     Path:C:\WINDOWS\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.26100.5074_none_cf989b7a8eac3574\COMCTL32.dll
+06:54:10.315      Base:734C0000h  Size: 1E0000h  Name:dbghelp.dll      Path:C:\WINDOWS\SYSTEM32\dbghelp.dll
+06:54:10.315      Base:73730000h  Size:   A000h  Name:CRYPTBASE.DLL    Path:C:\WINDOWS\SYSTEM32\CRYPTBASE.DLL
+06:54:10.315      Base:73990000h  Size:  15000h  Name:kernel.appcore.  Path:C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+06:54:10.315      Base:739F0000h  Size:  33000h  Name:WINMM.dll        Path:C:\WINDOWS\SYSTEM32\WINMM.dll
+06:54:10.315      Base:73B70000h  Size:  1C000h  Name:bcrypt.dll       Path:C:\WINDOWS\SYSTEM32\bcrypt.dll
+06:54:10.315      Base:73B90000h  Size:   8000h  Name:WSOCK32.dll      Path:C:\WINDOWS\SYSTEM32\WSOCK32.dll
+06:54:10.315      Base:742B0000h  Size:  27000h  Name:IPHLPAPI.DLL     Path:C:\WINDOWS\SYSTEM32\IPHLPAPI.DLL
+06:54:10.315      Base:74370000h  Size:  7F000h  Name:uxtheme.dll      Path:C:\WINDOWS\system32\uxtheme.dll
+06:54:10.315      Base:74400000h  Size:  43000h  Name:cfgmgr32.dll     Path:C:\WINDOWS\SYSTEM32\cfgmgr32.dll
+06:54:10.315      Base:744E0000h  Size:  2B000h  Name:SspiCli.dll      Path:C:\WINDOWS\SYSTEM32\SspiCli.dll
+06:54:10.315      Base:74D50000h  Size:   8000h  Name:VERSION.dll      Path:C:\WINDOWS\SYSTEM32\VERSION.dll
+06:54:10.315      Base:74D60000h  Size:  AE000h  Name:apphelp.dll      Path:C:\WINDOWS\SYSTEM32\apphelp.dll
+06:54:10.315      Base:75380000h  Size:  BC000h  Name:RPCRT4.dll       Path:C:\WINDOWS\System32\RPCRT4.dll
+06:54:10.315      Base:754B0000h  Size:  52000h  Name:SHLWAPI.dll      Path:C:\WINDOWS\System32\SHLWAPI.dll
+06:54:10.315      Base:75510000h  Size: 1CF000h  Name:USER32.dll       Path:C:\WINDOWS\System32\USER32.dll
+06:54:10.315      Base:75850000h  Size:  C7000h  Name:msvcrt.dll       Path:C:\WINDOWS\System32\msvcrt.dll
+06:54:10.315      Base:75920000h  Size:   7000h  Name:NSI.dll          Path:C:\WINDOWS\System32\NSI.dll
+06:54:10.315      Base:75930000h  Size: 62A000h  Name:SHELL32.dll      Path:C:\WINDOWS\System32\SHELL32.dll
+06:54:10.315      Base:75F60000h  Size: 110000h  Name:ucrtbase.dll     Path:C:\WINDOWS\System32\ucrtbase.dll
+06:54:10.315      Base:760F0000h  Size: 292000h  Name:combase.dll      Path:C:\WINDOWS\System32\combase.dll
+06:54:10.315      Base:76390000h  Size:  85000h  Name:msvcp_win.dll    Path:C:\WINDOWS\System32\msvcp_win.dll
+06:54:10.315      Base:76420000h  Size:  1A000h  Name:win32u.dll       Path:C:\WINDOWS\System32\win32u.dll
+06:54:10.315      Base:76440000h  Size:  74000h  Name:bcryptPrimitive  Path:C:\WINDOWS\System32\bcryptPrimitives.dll
+06:54:10.315      Base:764C0000h  Size:  FB000h  Name:wintypes.dll     Path:C:\WINDOWS\System32\wintypes.dll
+06:54:10.315      Base:765E0000h  Size:  23000h  Name:GDI32.dll        Path:C:\WINDOWS\System32\GDI32.dll
+06:54:10.315      Base:76610000h  Size:  B6000h  Name:comdlg32.dll     Path:C:\WINDOWS\System32\comdlg32.dll
+06:54:10.315      Base:766D0000h  Size:   6000h  Name:psapi.dll        Path:C:\WINDOWS\System32\psapi.dll
+06:54:10.315      Base:76740000h  Size:  83000h  Name:sechost.dll      Path:C:\WINDOWS\System32\sechost.dll
+06:54:10.315      Base:768E0000h  Size:  D0000h  Name:shcore.dll       Path:C:\WINDOWS\System32\shcore.dll
+06:54:10.315      Base:769C0000h  Size:  F0000h  Name:KERNEL32.DLL     Path:C:\WINDOWS\System32\KERNEL32.DLL
+06:54:10.315      Base:76AC0000h  Size:  7F000h  Name:ADVAPI32.dll     Path:C:\WINDOWS\System32\ADVAPI32.dll
+06:54:10.315      Base:76B50000h  Size:  61000h  Name:WS2_32.dll       Path:C:\WINDOWS\System32\WS2_32.dll
+06:54:10.315      Base:76BC0000h  Size: 2CF000h  Name:KERNELBASE.dll   Path:C:\WINDOWS\System32\KERNELBASE.dll
+06:54:10.315      Base:76EA0000h  Size: 11A000h  Name:MSCTF.dll        Path:C:\WINDOWS\System32\MSCTF.dll
+06:54:10.315      Base:771D0000h  Size:  25000h  Name:IMM32.DLL        Path:C:\WINDOWS\System32\IMM32.DLL
+06:54:10.315      Base:77200000h  Size:  9E000h  Name:OLEAUT32.dll     Path:C:\WINDOWS\System32\OLEAUT32.dll
+06:54:10.315      Base:77330000h  Size:  EC000h  Name:gdi32full.dll    Path:C:\WINDOWS\System32\gdi32full.dll
+06:54:10.315      Base:77430000h  Size: 1BF000h  Name:ntdll.dll        Path:C:\WINDOWS\SYSTEM32\ntdll.dll
+06:54:10.315  
+06:54:10.315  Load symbols...
+06:54:10.470  
+06:54:10.470  Annotated stack dump
+
+                     // EIP = 0x6FF60EAF - Fog.dll - Ordinal10035+00DF
+
+              0019DBA8: 0CF41900 39380000 00000000 00000000  .ô..98..........
+              0019DBB8: 00000000 00000000 00000000 00000000  ................
+              0019DBC8: 00000000 00000000 FEFFFFFF 00000000  ........þÿÿÿ....
+              0019DBD8: 00000000 00DC1900 6B454C77           .....Ü..kELw
+
+                           // 0x774C456B - ntdll.dll - RtlNumberOfSetBitsUlongPtr+0AAB
+
+              0019DBE4: 58025000 99314877                    X.P..1Hw
+
+                           // 0x77483199 - ntdll.dll - RtlLeaveCriticalSection+00B9
+
+              0019DBEC: 00005000 01000000 10020000 42000000  ..P.........B...
+              0019DBFC: 42000000 FEFFFFFF 00000000 2CDC1900  B...þÿÿÿ....,Ü..
+              0019DC0C: 6B454C77                             kELw
+
+                           // 0x774C456B - ntdll.dll - RtlNumberOfSetBitsUlongPtr+0AAB
+
+              0019DC10: 58025000 99314877                    X.P..1Hw
+
+                           // 0x77483199 - ntdll.dll - RtlLeaveCriticalSection+00B9
+
+              0019DC18: 00005000 00000000 204FD003 4C006400  ..P..... OÐ.L.d.
+              0019DC28: 72004700 64DD1900 DC124877           r.G.dÝ..Ü.Hw
+
+                           // 0x774812DC - ntdll.dll - RtlReleaseSRWLockShared+16EC
+
+              0019DC34: 58025000 87124877                    X.P...Hw
+
+                           // 0x77481287 - ntdll.dll - RtlReleaseSRWLockShared+1697
+
+              0019DC3C: 852ED3FD 204FD003 00005000 00000000  ..Óý OÐ...P.....
+              0019DC4C: 02000002 00000000 15020017 00000000  ................
+              0019DC5C: 02000002 88DE1900 AF0EF66F           .....Þ..¯.öo
+
+                           // 0x6FF60EAF - Fog.dll - Ordinal10035+00DF
+
+              0019DC68: 00000000 7A00007A A8DB1900 2F00002F  ....z..z¨Û../../
+              0019DC78: 00000000 2D000000 1AFEFFFF 2F000000  ....-....þÿÿ/...
+              0019DC88: F7FFFFFF 284FD003 00000000 6F000000  ÷ÿÿÿ(OÐ.....o...
+              0019DC98: 5CFEFFFF B5FFFFFF E44C5000 00005000  \þÿÿµÿÿÿäLP...P.
+              0019DCA8: 00000000 00005000 42000000 A0025000  ......P.B... .P.
+              0019DCB8: 80000000 204FD003 C0005000 01000000  .... OÐ.À.P.....
+              0019DCC8: 00000000 7A000000 01000000 00000000  ....z...........
+              0019DCD8: 00000000 00000000 00000000 00007A00  ..............z.
+              0019DCE8: 02000000 02000000 00000000 7A000000  ............z...
+              0019DCF8: 00000000 71000000 2F000000 2F000000  ....q.../.../...
+              0019DD08: 00000101 7A00007A 03000000 2F000000  ....z..z..../...
+              0019DD18: 284FD003 71000000 71000000 00004E00  (OÐ.q...q.....N.
+              0019DD28: 00B40177 7F000000 284F7A00 71000000  .´.w...(Oz.q...
+              0019DD38: 71000000 71000000 02000001 11000000  q...q...........
+              0019DD48: 70025000 C0005000 03000000 D8DD1900  p.P.À.P.....ØÝ..
+              0019DD58: 701C4B77                             p.Kw
+
+                           // 0x774B1C70 - ntdll.dll - wcstombs+0070
+
+              0019DD5C: 792C9E8A FEFFFFFF B4DD1900 92214C77  y,..þÿÿÿ´Ý...!Lw
+
+                           // 0x774C2192 - ntdll.dll - RtlGetSystemTimeAndBias+1BB2
+
+              0019DD6C: 00000000 9E214C77                    .....!Lw
+
+                           // 0x774C219E - ntdll.dll - RtlGetSystemTimeAndBias+1BBE
+
+              0019DD74: 284FD003 00005000 00000000 C0685677  (OÐ...P.....ÀhVw
+
+                           // 0x775668C0 - ntdll.dll - NlsAnsiCodePage+0024
+
+              0019DD84: C8DF1900 03010000 CCDD1900 284FD003  Èß......ÌÝ..(OÐ.
+              0019DD94: 40000000 ECDD1900 3E5C4977           @...ìÝ..>\Iw
+
+                           // 0x77495C3E - ntdll.dll - RtlUnicodeStringToAnsiString+006E
+
+              0019DDA0: C8DF1900 284FD003 CCDD1900 00005000  Èß..(OÐ.ÌÝ....P.
+              0019DDB0: 675C4977                             g\Iw
+
+                           // 0x77495C67 - ntdll.dll - RtlUnicodeStringToAnsiString+0097
+
+              0019DDB4: E8DD1900 9AED4677                    èÝ...íFw
+
+                           // 0x7746ED9A - ntdll.dll - RtlFreeHeap+00CA
+
+              0019DDBC: 00000000 092ED3FD 04010000 10C9D276  ......Óý.....ÉÒv
+
+                           // 0x76D2C910 - KERNELBASE.dll - invalid_parameter+0240
+
+              0019DDCC: 00000000 C0DD1900 B4DD1900 30DE1900  ....ÀÝ..´Ý..0Þ..
+              0019DDDC: 701C4B77                             p.Kw
+
+                           // 0x774B1C70 - ntdll.dll - wcstombs+0070
+
+              0019DDE0: 292F9E8A FEFFFFFF 40DE1900 F6A1D176  )/..þÿÿÿ@Þ..ö¡Ñv
+
+                           // 0x76D1A1F6 - KERNELBASE.dll - GetModuleFileNameA+00E6
+
+              0019DDF0: 00005000 00000000 284FD003 CEA1D176  ..P.....(OÐ.Î¡Ñv
+
+                           // 0x76D1A1CE - KERNELBASE.dll - GetModuleFileNameA+00BE
+
+              0019DE00: E085F76F                             à.÷o
+
+                           // 0x6FF785E0 - Fog.dll - gdwInvBitMasks+1DC8
+
+              0019DE04: 9A87F600 FCCD1900 04010000 54F21900  ..ö.üÍ......Tò..
+              0019DE14: 043EF56F                             .>õo
+
+                           // 0x6FF53E04 - Fog.dll - unknown+1DC8
+
+              0019DE18: E068F76F                             àh÷o
+
+                           // 0x6FF768E0 - Fog.dll - gdwInvBitMasks+00C8
+
+              0019DE1C: FFFFFFFF BCF31900 F990F66F           ÿÿÿÿ¼ó..ù.öo
+
+                           // 0x6FF690F9 - Fog.dll - Ordinal10030+0059
+
+              0019DE28: EC68F76F                             ìh÷o
+
+                           // 0x6FF768EC - Fog.dll - gdwInvBitMasks+00D4
+
+              0019DE2C: 01000000 B085F76F                    ....°.÷o
+
+                           // 0x6FF785B0 - Fog.dll - gdwInvBitMasks+1D98
+
+              0019DE34: 9A87F600 2CCE1900 A512F66F           ..ö.,Î..¥.öo
+
+                           // 0x6FF612A5 - Fog.dll - Ordinal10052+0145
+
+              0019DE40: 54F21900 043EF56F                    Tò...>õo
+
+                           // 0x6FF53E04 - Fog.dll - unknown+0145
+
+              0019DE48: E068F76F                             àh÷o
+
+                           // 0x6FF768E0 - Fog.dll - gdwInvBitMasks+00C8
+
+              0019DE4C: FFFFFFFF BCF31900 F990F66F           ÿÿÿÿ¼ó..ù.öo
+
+                           // 0x6FF690F9 - Fog.dll - Ordinal10030+0059
+
+              0019DE58: EC68F76F                             ìh÷o
+
+                           // 0x6FF768EC - Fog.dll - gdwInvBitMasks+00D4
+
+              0019DE5C: 01000000 01000000 B085F76F           ........°.÷o
+
+                           // 0x6FF785B0 - Fog.dll - gdwInvBitMasks+1D98
+
+              0019DE68: 78DE1900 E112F66F                    xÞ..á.öo
+
+                           // 0x6FF612E1 - Fog.dll - Ordinal10052+0181
+
+              0019DE70: EC68F76F                             ìh÷o
+
+                           // 0x6FF768EC - Fog.dll - gdwInvBitMasks+00D4
+
+              0019DE74: B085F76F                             °.÷o
+
+                           // 0x6FF785B0 - Fog.dll - gdwInvBitMasks+1D98
+
+              0019DE78: AF0EF66F                             ¯.öo
+
+                           // 0x6FF60EAF - Fog.dll - Ordinal10035+00DF
+
+              0019DE7C: 88DE1900 A8DB1900 78040000 BCF31900  .Þ..¨Û..x...¼ó..
+              0019DE8C: EB12F66F                             ë.öo
+
+                           // 0x6FF612EB - Fog.dll - Ordinal10052+018B
+
+              0019DE90: 00000000 00000000 64F21900 01000000  ........dò......
+              0019DEA0: 01000000 80000000 AF18D46D 00000000  ........¯.Ôm....
+              0019DEB0: 3492FB75                             4.ûu
+
+                           // 0x75FB9234 - ucrtbase.dll - execute_onexit_table+0154
+
+              0019DEB4: 00000000 5191FB75                    ....Q.ûu
+
+                           // 0x75FB9151 - ucrtbase.dll - execute_onexit_table+0071
+
+              0019DEBC: 00000000 1291FB75                    ......ûu
+
+                           // 0x75FB9112 - ucrtbase.dll - execute_onexit_table+0032
+
+              0019DEC4: 00000000 41434345 53535F56 494F4C41  ....ACCESS_VIOLA
+              0019DED4: 54494F4E 00000000 00000000 00000000  TION............
+              0019DEE4: 00000000 00000000 00000000 00000000  ................
+              0019DEF4: 00000000 00000000 00000000 00000000  ................
+              0019DF04: 00000000 00000000 00000000 00000000  ................
+              0019DF14: 00000000 00000000 00000000 00000000  ................
+              0019DF24: 00000000 00000000 00000000 00000000  ................
+              0019DF34: 00000000 00000000 00000000 00000000  ................
+              0019DF44: 00000000 00000000 00000000 00000000  ................
+              0019DF54: 00000000 00000000 00000000 00000000  ................
+              0019DF64: 00000000 00000000 00000000 00000000  ................
+              0019DF74: 00000000 00000000 00000000 00000000  ................
+              0019DF84: 00000000 00000000 00000000 00000000  ................
+              0019DF94: 00000000 00000000 00000000 00000000  ................
+              0019DFA4: 00000000 00000000 00000000 00000000  ................
+              0019DFB4: 00000000 00000000 00000000 00000000  ................
+              0019DFC4: 00000000 433A5C57 494E444F 57535C53  ....C:\WINDOWS\S
+              0019DFD4: 59535445 4D33325C 4443494D 414E3332  YSTEM32\DCIMAN32
+              0019DFE4: 2E646C6C                             .dll
+
+                           // 0x6C6C642E - ResampleDmo.DLL - DllGetClassObject+4D0CE
+
+              0019DFE8: 00294E77                             .)Nw
+
+                           // 0x774E2900 - ntdll.dll - RtlIsCurrentThreadAttachExempt+23B0
+
+              0019DFEC: 3CE31900 28E11900 DC124877           <ã..(á..Ü.Hw
+
+                           // 0x774812DC - ntdll.dll - RtlReleaseSRWLockShared+16EC
+
+              0019DFF8: FEFFFFFF 00000000 C912D3FD 28E01900  þÿÿÿ....É.Óý(à..
+              0019E008: 6B454C77                             kELw
+
+                           // 0x774C456B - ntdll.dll - RtlNumberOfSetBitsUlongPtr+0AAB
+
+              0019E00C: 58025000 02000000 B8194377           X.P.....¸.Cw
+
+                           // 0x774319B8 - ntdll.dll - unknown+0AAB
+
+              0019E018: 7F294E77                             )Nw
+
+                           // 0x774E297F - ntdll.dll - RtlIsCurrentThreadAttachExempt+242F
+
+              0019E01C: 6CE31900 02000002 00000000 60E11900  lã..........`á..
+              0019E02C: DC124877                             Ü.Hw
+
+                           // 0x774812DC - ntdll.dll - RtlReleaseSRWLockShared+16EC
+
+              0019E030: 58025000 87124877                    X.P...Hw
+
+                           // 0x77481287 - ntdll.dll - RtlReleaseSRWLockShared+1697
+
+              0019E038: 8112D3FD C001D203 00005000 00000000  ..ÓýÀ.Ò...P.....
+              0019E048: 64000000 09002200 D8305D00 2D000000  d.....".Ø0].-...
+              0019E058: 02000002 90F9FFFF 18080010           .....ùÿÿ....
+
+                           // 0x10000818 - ProjectDiablo.dll - unknown+1697
+
+              0019E064: F4FFFFFF 0C03000F 08BFE376           ôÿÿÿ.....¿ãv
+
+                           // 0x76E3BF08 - KERNELBASE.dll - WakeConditionVariable+1A2B
+
+              0019E070: A80100A9 2F000000 2E00002E 74BAE376  ¨..©/.......tºãv
+
+                           // 0x76E3BA74 - KERNELBASE.dll - WakeConditionVariable+1597
+
+              0019E080: D8054977                             Ø.Iw
+
+                           // 0x774905D8 - ntdll.dll - SbSelectProcedure+0108
+
+              0019E084: 90E11900 00000000 30000000 DE010000  .á......0...Þ...
+              0019E094: C8F9FFFF 9CFEFFFF EEFFFFFF 74BAE376  Èùÿÿ.þÿÿîÿÿÿtºãv
+
+                           // 0x76E3BA74 - KERNELBASE.dll - WakeConditionVariable+1597
+
+              0019E0A4: 00000000 00005000 1C000000 E45C5000  ......P.....ä\P.
+              0019E0B4: FF070000 E000D203 40942C03 01000000  ÿ...à.Ò.@.,.....
+              0019E0C4: 80000000 8C020000 01000000 00000000  ................
+              0019E0D4: FFFFFFFF B4E11900 00000000 A1119E8A  ÿÿÿÿ´á......¡...
+              0019E0E4: 02000000 02000000 00000000 FEFFFFFF  ............þÿÿÿ
+              0019E0F4: 00000000 4881FC73 20E11900 6B454C77  ....H.üs á..kELw
+
+                           // 0x774C456B - ntdll.dll - RtlNumberOfSetBitsUlongPtr+0AAB
+
+              0019E104: 08450676                             .E.v
+
+                           // 0x76064508 - ucrtbase.dll - mbcasemap+01B4
+
+              0019E108: 99314877                             .1Hw
+
+                           // 0x77483199 - ntdll.dll - RtlLeaveCriticalSection+00B9
+
+              0019E10C: 4881FC73 00000000 00000000 4881FC73  H.üs........H.üs
+              0019E11C: 4CE11900 5CE11900 8B91FB75           Lá..\á....ûu
+
+                           // 0x75FB918B - ucrtbase.dll - execute_onexit_table+00AB
+
+              0019E128: 08450676                             .E.v
+
+                           // 0x76064508 - ucrtbase.dll - mbcasemap+01B4
+
+              0019E12C: 6291FB75                             b.ûu
+
+                           // 0x75FB9162 - ucrtbase.dll - execute_onexit_table+0082
+
+              0019E130: 92723793 4881FC73 E090FB75           .r7.H.üsà.ûu
+
+                           // 0x75FB90E0 - ucrtbase.dll - execute_onexit_table+0000
+
+              0019E13C: 00000000 00000000 30E11900 03000000  ........0á......
+              0019E14C: 8CE11900 38865677                    .á..8.Vw
+
+                           // 0x77568638 - ntdll.dll - NlsAnsiCodePage+1D9C
+
+              0019E154: 00000000 28415000 B4BF3500 80E11900  ....(AP.´¿5..á..
+              0019E164: FD444C77                             ýDLw
+
+                           // 0x774C44FD - ntdll.dll - RtlNumberOfSetBitsUlongPtr+0A3D
+
+              0019E168: 13000000 00000000 00000000 3881FC73  ............8.üs
+              0019E178: 00000000 13000000 90E11900 C17BD076  .........á..Á{Ðv
+
+                           // 0x76D07BC1 - KERNELBASE.dll - FlsSetValue+0011
+
+              0019E188: 03000000 00000000 D4E11900 3BF7FB75  ........Ôá..;÷ûu
+
+                           // 0x75FBF73B - ucrtbase.dll - wcslen+0ADB
+
+              0019E198: 03000000 00000000 66C7FD75           ........fÇýu
+
+                           // 0x75FDC766 - ucrtbase.dll - o__initialize_onexit_table+03E6
+
+              0019E1A4: 4CC7FD75                             LÇýu
+
+                           // 0x75FDC74C - ucrtbase.dll - o__initialize_onexit_table+03CC
+
+              0019E1A8: 1A723793 00000000 01000000 00000000  .r7.............
+              0019E1B8: 00000000 A8E11900 0080FC73 04E21900  ....¨á....üs.â..
+              0019E1C8: 3FD2F873 00000000 00000000 80D0F873  ?Òøs.........Ðøs
+              0019E1D8: 00000000 8DCCF873 66CCF873 C8CFEF8B  .....ÌøsfÌøsÈÏï.
+              0019E1E8: 00000000 01000000 00000000 00792B03  .............y+.
+              0019E1F8: 01000000 E4E11900 20E21900 50E21900  ....äá.. â..Pâ..
+              0019E208: 50D4F873 1C6A0AF8 FEFFFFFF 20E21900  PÔøs.j.øþÿÿÿ â..
+              0019E218: D0CAF873 01000000 60E21900 5ECDF873  ÐÊøs....`â..^Íøs
+              0019E228: 0000F773 00000000 00000000 BCCFEF8B  ..÷s........¼Ïï.
+              0019E238: E0CDF873 88E21900 00000000 01000000  àÍøs.â..........
+              0019E248: 34E21900 88E21900 F0E21900 50D4F873  4â...â..ðâ..PÔøs
+              0019E258: 346A0AF8 FEFFFFFF 74E21900 FECDF873  4j.øþÿÿÿtâ..þÍøs
+              0019E268: 0000F773 00000000 00000000 94E21900  ..÷s.........â..
+              0019E278: F68F4A77                             ö.Jw
+
+                           // 0x774A8FF6 - ntdll.dll - RtlIpv6AddressToStringA+0166
+
+              0019E27C: 0000F773 00000000 00000000 00000000  ..÷s............
+              0019E28C: E0CDF873 0000F773 B8E21900 44E31900  àÍøs..÷s¸â..Dã..
+              0019E29C: 00000000 1CB04677                    .....°Fw
+
+                           // 0x7746B01C - ntdll.dll - RtlDeactivateActivationContextUnsafeFast+009C
+
+              0019E2A4: 00000000 00000000 E0CDF873 0000F773  ........àÍøs..÷s
+              0019E2B4: E0CDF801 00E31900 1CB14677           àÍø..ã...±Fw
+
+                           // 0x7746B11C - ntdll.dll - RtlDeactivateActivationContextUnsafeFast+019C
+
+              0019E2C0: FEFFFFFF 00000000 E110D3FD F0E21900  þÿÿÿ....á.Óýðâ..
+              0019E2D0: 6B454C77                             kELw
+
+                           // 0x774C456B - ntdll.dll - RtlNumberOfSetBitsUlongPtr+0AAB
+
+              0019E2D4: A0FA5000 99314877                     úP..1Hw
+
+                           // 0x77483199 - ntdll.dll - RtlLeaveCriticalSection+00B9
+
+              0019E2DC: 17000000 FFFFFFFF 78F65000 00000000  ....ÿÿÿÿxöP.....
+              0019E2EC: 00000000 FEFFFFFF 9E214C77           ....þÿÿÿ.!Lw
+
+                           // 0x774C219E - ntdll.dll - RtlGetSystemTimeAndBias+1BBE
+
+              0019E2F8: D8FCCE03 00005000 D8E31900 68B3D003  ØüÎ...P.Øã..h³Ð.
+              0019E308: 00005000 70D2D003 64000000 1A018900  ..P.pÒÐ.d.......
+              0019E318: 507E2B03 2E000000 00000000 50F5CE03  P~+.........PõÎ.
+              0019E328: D8FCCE03 407E2B03 00005000 05000500  ØüÎ.@~+...P.....
+              0019E338: 6CE31900 9AED4677                    lã...íFw
+
+                           // 0x7746ED9A - ntdll.dll - RtlFreeHeap+00CA
+
+              0019E340: 20000000 BCE31900 01000000 40612B03   ...¼ã......@a+.
+              0019E350: 1C000100 01000000 63DE4B77           ........cÞKw
+
+                           // 0x774BDE63 - ntdll.dll - RtlRcuSynchronize+0723
+
+              0019E35C: 7CE31900 21784977                    |ã..!xIw
+
+                           // 0x77497821 - ntdll.dll - RtlMultiByteToUnicodeN+0021
+
+              0019E364: C0685677                             ÀhVw
+
+                           // 0x775668C0 - ntdll.dll - NlsAnsiCodePage+0024
+
+              0019E368: A8E31900 02000000 00000000 D8984477  ¨ã..........Ø.Dw
+
+                           // 0x774498D8 - ntdll.dll - fltused+13BEB
+
+              0019E378: 01000000 ACE31900 DD774977           ....¬ã..ÝwIw
+
+                           // 0x774977DD - ntdll.dll - RtlAnsiCharToUnicodeChar+008D
+
+              0019E384: A8E31900 02000000 00000000 D8984477  ¨ã..........Ø.Dw
+
+                           // 0x774498D8 - ntdll.dll - fltused+13BEB
+
+              0019E394: 01000000 01000000 D8984477           ........Ø.Dw
+
+                           // 0x774498D8 - ntdll.dll - fltused+13BEB
+
+              0019E3A0: 20000000 D8984477                     ...Ø.Dw
+
+                           // 0x774498D8 - ntdll.dll - fltused+13BEB
+
+06:54:11.303  
+06:54:11.303  Stack Crawl:
+06:54:11.303  Address  Frame    Module       Return    Stack
+06:54:11.303  6ff60eaf 0019de88 Fog.dll      Fog!Ordinal10035+00DF [omap] 
+06:54:11.303  6ff612eb 0019f3bc Fog.dll      Fog!Ordinal10052+018B [omap] 
+06:54:11.303  Stack walk error: 0
+06:54:11.303  2 frames dumped
+06:54:11.378  Stack bytes:
+06:54:11.378  0019F8F4: AC119100 F0D59D76 1CF91900 40000000  ¬...ðÕ.v.ù..@...
+              0019F904: 290CB821 40FE1900 E2824000 F0D59D76  ).¸!@þ..â.@.ðÕ.v
+              0019F914: 00000000 00000000 A2C95000 4452B276  ........¢ÉP.DR²v
+              0019F924: 58F91900 F881B376 B03CC470 780F2703  Xù..ø.³v°<Äpx.'.
+              0019F934: 6079C470 40F91900 03000000 C012C570  `yÄp@ù......À.Åp
+              0019F944: A043C470 A041C470 B03CC470 A048C470   CÄp AÄp°<Äp HÄp
+              0019F954: 6079C470 FEFFFFFF 00000000 00000000  `yÄpþÿÿÿ........
+              0019F964: 88F91900 6B454C77 80AFDE74 99314877  .ù..kELw.¯Þt.1Hw
+              0019F974: 78F65000 00000000 88C05000 76000000  xöP......ÀP.v...
+              0019F984: C0FA1900 C0FA1900 F3C2D874 80AFDE74  Àú..Àú..óÂØt.¯Þt
+              0019F994: 4395EA7E 40905100 30C0D874 00B03500  C.ê~@.Q.0ÀØt.°5.
+              0019F9A4: 0C000400 D0322703 1C175200 AE760000  ....Ð2'...R.®v..
+              0019F9B4: F4F91900 822B4777 08000000 20000000  ôù...+Gw.... ...
+              0019F9C4: C4016300 00000000 00006300 01000000  Ä.c.......c.....
+              0019F9D4: 77000000 20000000 08175200 00006300  w... .....R...c.
+              0019F9E4: 00000000 C4016300 84116300 80116300  ....Ä.c...c...c.
+              0019F9F4: 44FA1900 D7234777 0C000000 00000000  Dú..×#Gw........
+              0019FA04: 00005000 40905100 00000000 E8076300  ..P.@.Q.....è.c.
+              0019FA14: 50000000 A1740000 18000000 C4FA1900  P...¡t......Äú..
+              0019FA24: 32C3D874 01000000 2F0E4777 00000000  2ÃØt..../.Gw....
+              0019FA34: 00006300 9E214C77 30175200 00005000  ..c..!Lw0.R...P.
+              0019FA44: 00000080 260B4C77 0C000000 B70C4C77  ....&.Lw....·.Lw
+              0019FA54: 64000000 0B000000 E0322703 00000000  d.......à2'.....
+              0019FA64: 00000000 08175200 30175200 D0322703  ......R.0.R.Ð2'.
+              0019FA74: 00005000 0C000000 B0FA1900 9AED4677  ..P.....°ú...íFw
+              0019FA84: 00000000 5109D3FD 8000F975 28415000  ....Q.Óý..ùu(AP.
+              0019FA94: B4BF3500 B8FA1900 FD444C77 13000000  ´¿5.¸ú..ýDLw....
+              0019FAA4: 00000000 8000F975 30175200 00000080  ......ùu0.R.....
+              0019FAB4: 13000000 C8FA1900 C17BD076 03000000  ....Èú..Á{Ðv....
+              0019FAC4: 00000000 0CFB1900 3BF7FB75 03000000  .....û..;÷ûu....
+              0019FAD4: 00000000 1B00F975 E4FFF875 C2683793  ......ùuäÿøuÂh7.
+              0019FAE4: 00000000 30175200 04000080 E8076300  ....0.R.....è.c.
+              0019FAF4: 00000000 64FF1900 64FF1900 E092FF75  ....dÿ..dÿ..à.ÿu
+              0019FB04: BE972BE5 FEFFFFFF 18FB1900 149CC470  ¾.+åþÿÿÿ.û....Äp
+              0019FB14: 30175200 2CFB1900 063CC470 30175200  0.R.,û...<Äp0.R.
+              0019FB24: 0C000000 E03BC470 C0FB1900 4141C470  ....à;ÄpÀû..AAÄp
+              0019FB34: 30175200 04000080 FFFFFFFF 6041C470  0.R.....ÿÿÿÿ`AÄp
+              0019FB44: 8908D3FD 30175200 E0FB1900 FFFFFFFF  ..Óý0.R.àû..ÿÿÿÿ
+              0019FB54: 00000000 00000000 00000000 00000000  ................
+              0019FB64: 10224777 A8322703 80116300 00000000  ."Gw¨2'...c.....
+              0019FB74: A8322703 C4FB1900 D5364777 9E214C77  ¨2'.Äû..Õ6Gw.!Lw
+              0019FB84: 188D5F00 00005000 00000000 203CC470  .._...P..... <Äp
+              0019FB94: 603CC470 00000000 64000000 88116300  `<Äp....d.....c.
+              0019FBA4: 80116300 06000000 00000000 608C5F00  ..c.........`._.
+              0019FBB4: 188D5F00 A8322703 00005000 DCFB1900  .._.¨2'...P.Üû..
+              0019FBC4: F8FB1900 9AED4677 00000000 1908D3FD  øû...íFw......Óý
+              0019FBD4: 01000000 188D5F00 00000000 D0FB1900  ......_.....Ðû..
+              0019FBE4: 36094777 64FF1900 701C4B77 292F9E8A  6.Gwdÿ..p.Kw)/..
+              0019FBF4: FEFFFFFF 10FC1900 6BFD4977 00005000  þÿÿÿ.ü..kýIw..P.
+              0019FC04: 00000000 188D5F00 0000AC76 74FF1900  ......_...¬vtÿ..
+              0019FC14: 3C824000 188D5F00 F0D59D76 00000000  <.@..._.ðÕ.v....
+              0019FC24: 00803500 00000000 0001002F 188D5F00  ..5......../.._.
+              0019FC34: 01000000 202CAE76 E029AE76 FFFFFFFF  .... ,®và)®vÿÿÿÿ
+              0019FC44: 02000002 01000000 01001400 FEFF1FF0  ............þÿ.ð
+              0019FC54: 01010000 00000001 00000000 00000001  ................
+              0019FC64: 0C000000 70025000 03000000 99314877  ....p.P......1Hw
+              0019FC74: F8FC1900 701C4B77 792C9E8A FEFFFFFF  øü..p.Kwy,..þÿÿÿ
+              0019FC84: D4FC1900 92214C77 00000000 9E214C77  Ôü...!Lw.....!Lw
+              0019FC94: 00EA5100 00005000 00EA5100 05000600  .êQ...P..êQ.....
+              0019FCA4: B8322703 04000000 00000000 608C5F00  ¸2'.........`._.
+              0019FCB4: E88C5F00 A8322703 00005000 00EA5100  è._.¨2'...P..êQ.
+              0019FCC4: 00EA5100 9AED4677 00005000 190FD3FD  .êQ..íFw..P...Óý
+              0019FCD4: 08FD1900 9AED4677 00000000 E90ED3FD  .ý...íFw....é.Óý
+              0019FCE4: 00000000 00000000 00EA5100 E0FC1900  .........êQ.àü..
+              0019FCF4: FEFFFFFF DCFD1900 701C4B77 292F9E8A  þÿÿÿÜý..p.Kw)/..
+              0019FD04: FEFFFFFF 34FD1900 63CF3A75 00005000  þÿÿÿ4ý..cÏ:u..P.
+              0019FD14: 00000000 00EA5100 A0CE3A75 00EA5100  .....êQ. Î:u.êQ.
+              0019FD24: 30EB5100 00EA5100 34EB5100 20F62B03  0ëQ..êQ.4ëQ. ö+.
+              0019FD34: 64FD1900 76312E31 33000000 00D93A75  dý..v1.13....Ù:u
+              0019FD44: 00EA5100 7C103B75 E00D3B75 00EA5100  .êQ.|.;uà.;u.êQ.
+              0019FD54: 08175200 01000000 20EB5100 84FD1900  ..R..... ëQ..ý..
+              0019FD64: 84FD1900 8CD83A75 D0FD1900 00EA5100  .ý...Ø:uÐý...êQ.
+              0019FD74: 30D83A75 00EA5100 F0D13A75 94FD1900  0Ø:u.êQ.ðÑ:u.ý..
+              0019FD84: 98FD1900 77D63A75 00000000 05000000  .ý..wÖ:u........
+              0019FD94: 00000000 ECFD1900 8DA47776 05000000  ....ìý...¤wv....
+              0019FDA4: 1AED7138 00000000 00000000 00000000  .íq8............
+              0019FDB4: 1CB04000 00803500 08000000 F4FD1900  .°@...5.....ôý..
+              0019FDC4: 05000000 00000000 00000000 00000000  ................
+              0019FDD4: A4FD1900 6B454C77 64FF1900 30D07676  ¤ý..kELwdÿ..0Ðvv
+              0019FDE4: 6612134E FEFFFFFF 1CFE1900 5A197676  f..Nþÿÿÿ.þ..Z.vv
+              0019FDF4: 1CFE1900 B7A27776 05000000 F0D59D76  .þ..·¢wv....ðÕ.v
+              0019FE04: 00000000 00803500 08000000 00000000  ......5.........
+              0019FE14: 00000000 00000000 74FF1900 CD844000  ........tÿ..Í.@.
+              0019FE24: 00000000 00000000 3F000F00 F0D59D76  ........?...ðÕ.v
+              0019FE34: 6C2F4000 00000000 00803500 74FF1900  l/@.......5.tÿ..
+              0019FE44: 80854000 14A34000 A2C95000 B2134000  ..@..£@.¢ÉP.².@.
+              0019FE54: 00004000 00000000 A2C95000 01000000  ..@.....¢ÉP.....
+              0019FE64: 94000000 06000000 02000000 F0230000  ............ð#..
+              0019FE74: 02000000 00000000 00000000 00000000  ................
+              0019FE84: 00000000 00000000 00000000 00000000  ................
+              0019FE94: 00000000 00000000 00000000 00000000  ................
+              0019FEA4: 00000000 00000000 00000000 00000000  ................
+              0019FEB4: 00000000 00000000 00000000 00000000  ................
+              0019FEC4: 00000000 00000000 00000000 00000000  ................
+              0019FED4: 00000000 00000000 00000000 00000000  ................
+              0019FEE4: 00000000 00000000 00000000 00000000  ................
+              0019FEF4: 46124000 2E124000 2E124000 00803500  F.@...@...@...5.
+              0019FF04: 44000000 00BE5100 10825200 68265300  D....¾Q...R.h&S.
+              0019FF14: 00000000 00000000 00000000 00000000  ................
+              0019FF24: 00000000 00000000 00000000 01040000  ................
+              0019FF34: 01000000 00000000 00000000 01000200  ................
+              0019FF44: 00000000 00000000 00000000 050000C0  ...............À
+              0019FF54: A2C95000 00000000 64FE1900 ACF21900  ¢ÉP.....dþ..¬ò..
+              0019FF64: CCFF1900 6C2F4000 30924000 00000000  Ìÿ..l/@.0.@.....
+              0019FF74: 84FF1900 495D9D76 00803500 305D9D76  .ÿ..I].v..5.0].v
+              0019FF84: DCFF1900 DBD64977 00803500 3D0CD3FD  Üÿ..ÛÖIw..5.=.Óý
+              0019FF94: 00000000 00000000 00803500 00000000  ..........5.....
+              0019FFA4: 00000000 00000000 00000000 00000000  ................
+              0019FFB4: 00000000 00000000 00000000 00000000  ................
+              0019FFC4: 90FF1900 00000000 E4FF1900 701C4B77  .ÿ......äÿ..p.Kw
+              0019FFD4: 61159E8A 00000000 ECFF1900 61D64977  a.......ìÿ..aÖIw
+              0019FFE4: FFFFFFFF 8C464E77 00000000 00000000  ÿÿÿÿ.FNw........
+              0019FFF4: 2E124000 00803500 00000000 41637478  ..@...5.....Actx
+              001A0004: 20000000 01000000 2C330000 DC000000   .......,3..Ü...
+              001A0014: 00000000 20000000 00000000 14000000  .... ...........
+              001A0024: 01000000 07000000 34000000 7C010000  ........4...|...
+              001A0034: 01000000 00000000 00000000 00000000  ................
+              001A0044: 00000000 00000000 02000000 4EEF261A  ............Nï&.
+              001A0054: 98020000 44000000 E0020000 54020000  ....D...à...T...
+              001A0064: 00000000 BA7132F3 34050000 4A000000  ....ºq2ó4...J...
+              001A0074: 80050000 48030000 00000000 5B49592D  ....H.......[IY-
+              001A0084: C8080000 32000000 FC080000 00030000  È...2...ü.......
+              001A0094: 00000000 CDEACE32 FC0B0000 42000000  ....ÍêÎ2ü...B...
+              001A00A4: 400C0000 36030000 00000000 C85F5038  @...6.......È_P8
+              001A00B4: 780F0000 5E000000 D80F0000 68030000  x...^...Ø...h...
+              001A00C4: 00000000 440528B1 40130000 56000000  ....D.(±@...V...
+              001A00D4: 98130000 98030000 10000000 09000000  ................
+              001A00E4: EC000000 02000000 01000000 7C010000  ì...........|...
+              001A00F4: EC150000 01000000 02000000 68170000  ì...........h...
+              001A0104: A0070000 01000000 03000000 081F0000   ...............
+              001A0114: 8C0E0000 01000000 04000000 942D0000  .............-..
+              001A0124: 14030000 02000000 05000000 A8300000  ............¨0..
+              001A0134: 98000000 02000000 06000000 40310000  ............@1..
+              001A0144: CC000000 02000000 07000000 0C320000  Ì............2..
+              001A0154: F0000000 01000000 09000000 FC320000  ð...........ü2..
+              001A0164: 28000000 02000000 0B000000 24330000  (...........$3..
+              001A0174: 08000000 01000000 53734864 2C000000  ........SsHd,...
+              001A0184: 01000000 01000000 01000000 06000000  ................
+              001A0194: 8C000000 01000000 B4150000 2C000000  ........´...,...
+              001A01A4: 5E000000 5E000000 00000000 00000000  ^...^...........
+              001A01B4: 00000000 00000000 00000000 00000000  ................
+              001A01C4: 00000000 00000000 00000000 02000000  ................
+              001A01D4: 24000000 38000000 00000000 43003A00  $...8.......C.:.
+              001A01E4: 5C005700 49004E00 44004F00 57005300  \.W.I.N.D.O.W.S.
+              001A01F4: 5C005700 69006E00 53007800 73005C00  \.W.i.n.S.x.s.\.
+              001A0204: 00000000 4EEF261A 1C010000 44000000  ....Nï&.....D...
+              001A0214: 64010000 54020000 01000000 BA7132F3  d...T.......ºq2ó
+              001A0224: B8030000 4A000000 04040000 48030000  ¸...J.......H...
+              001A0234: 02000000 5B49592D 4C070000 32000000  ....[IY-L...2...
+              001A0244: 80070000 00030000 03000000 CDEACE32  ............ÍêÎ2
+              001A0254: 800A0000 42000000 C40A0000 36030000  ....B...Ä...6...
+              001A0264: 04000000 C85F5038 FC0D0000 5E000000  ....È_P8ü...^...
+              001A0274: 5C0E0000 68030000 05000000 440528B1  \...h.......D.(±
+              001A0284: C4110000 56000000 1C120000 98030000  Ä...V...........
+              001A0294: 06000000 4D006900 63007200 6F007300  ....M.i.c.r.o.s.
+              001A02A4: 6F006600 74002E00 57006900 6E006400  o.f.t...W.i.n.d.
+              001A02B4: 6F007700 73002E00 53007900 73007400  o.w.s...S.y.s.t.
+              001A02C4: 65006D00 43006F00 6D007000 61007400  e.m.C.o.m.p.a.t.
+              001A02D4: 69006200 6C006500 00000000 6C000000  i.b.l.e.....l...
+              001A02E4: 01000000 06010000 D0010000 02000000  ........Ð.......
+              001A02F4: 2C000000 D6020000 12A68B42 0584DA01  ,...Ö....¦.B..Ú.
+              001A0304: 01000000 00000000 00000000 00000000  ................
+              001A0314: 00000000 00000000 00000000 01000000  ................
+              001A0324: 00000000 00000000 00000000 B2000000  ............²...
+              001A0334: 04030000 00000000 00000000 00000000  ................
+              001A0344: 00000000 00000000 4D006900 63007200  ........M.i.c.r.
+              001A0354: 6F007300 6F006600 74002E00 57006900  o.s.o.f.t...W.i.
+              001A0364: 6E006400 6F007700 73002E00 53007900  n.d.o.w.s...S.y.
+              001A0374: 73007400 65006D00 43006F00 6D007000  s.t.e.m.C.o.m.p.
+              001A0384: 61007400 69006200 6C006500 2C007000  a.t.i.b.l.e.,.p.
+              001A0394: 72006F00 63006500 73007300 6F007200  r.o.c.e.s.s.o.r.
+              001A03A4: 41007200 63006800 69007400 65006300  A.r.c.h.i.t.e.c.
+              001A03B4: 74007500 72006500 3D002200 78003800  t.u.r.e.=.".x.8.
+              001A03C4: 36002200 2C007000 75006200 6C006900  6.".,.p.u.b.l.i.
+              001A03D4: 63004B00 65007900 54006F00 6B006500  c.K.e.y.T.o.k.e.
+              001A03E4: 6E003D00 22003600 35003900 35006200  n.=.".6.5.9.5.b.
+              001A03F4: 36003400 31003400 34006300 63006600  6.4.1.4.4.c.c.f.
+              001A0404: 31006400 66002200 2C007400 79007000  1.d.f.".,.t.y.p.
+              001A0414: 65003D00 22007700 69006E00 33003200  e.=.".w.i.n.3.2.
+              001A0424: 22002C00 76006500 72007300 69006F00  ".,.v.e.r.s.i.o.
+              001A0434: 6E003D00 22003600 2E003000 2E003200  n.=.".6...0...2.
+              001A0444: 36003100 30003000 2E003100 22005300  6.1.0.0...1.".S.
+              001A0454: 79007300 74006500 6D002000 44006500  y.s.t.e.m. .D.e.
+              001A0464: 66006100 75006C00 74002000 43006F00  f.a.u.l.t. .C.o.
+              001A0474: 6E007400 65007800 74000000 78003800  n.t.e.x.t...x.8.
+              001A0484: 36005F00 6D006900 63007200 6F007300  6._.m.i.c.r.o.s.
+              001A0494: 6F006600 74002E00 77006900 6E006400  o.f.t...w.i.n.d.
+              001A04A4: 6F007700 73002E00 73007900 73007400  o.w.s...s.y.s.t.
+              001A04B4: 65006D00 63006F00 6D007000 61007400  e.m.c.o.m.p.a.t.
+              001A04C4: 69006200 6C006500 5F003600 35003900  i.b.l.e._.6.5.9.
+              001A04D4: 35006200 36003400 31003400 34006300  5.b.6.4.1.4.4.c.
+              001A04E4: 63006600 31006400 66005F00 36002E00  c.f.1.d.f._.6...
+              001A04F4: 30002E00 32003600 31003000 30002E00  0...2.6.1.0.0...
+              001A0504: 31005F00 6E006F00 6E006500 5F003400  1._.n.o.n.e._.4.
+              001A0514: 62003700 36006200 39003900 34006500  b.7.6.b.9.9.4.e.
+              001A0524: 30006500 37003700 37003800 33000000  0.e.7.7.7.8.3...
+              001A0534: 4D006900 63007200 6F007300 6F006600  M.i.c.r.o.s.o.f.
+              001A0544: 74002E00 57006900 6E006400 6F007700  t...W.i.n.d.o.w.
+              001A0554: 73002E00 49007300 6F006C00 61007400  s...I.s.o.l.a.t.
+              001A0564: 69006F00 6E004100 75007400 6F006D00  i.o.n.A.u.t.o.m.
+              001A0574: 61007400 69006F00 6E000000 6C000000  a.t.i.o.n...l...
+              001A0584: 00000000 12010000 70040000 02000000  ........p.......
+              001A0594: 08010000 82050000 AF1B67AE F621DC01  ........¯.g®ö!Ü.
+              001A05A4: 01000000 00000000 00000000 00000000  ................
+              001A05B4: 00000000 00000000 00000000 01000000  ................
+              001A05C4: 00000000 00000000 00000000 BE000000  ............¾...
+              001A05D4: 8C060000 00000000 00000000 00000000  ................
+              001A05E4: 00000000 00000000 4D006900 63007200  ........M.i.c.r.
+              001A05F4: 6F007300 6F006600 74002E00 57006900  o.s.o.f.t...W.i.
+              001A0604: 6E006400 6F007700 73002E00 49007300  n.d.o.w.s...I.s.
+              001A0614: 6F006C00 61007400 69006F00 6E004100  o.l.a.t.i.o.n.A.
+              001A0624: 75007400 6F006D00 61007400 69006F00  u.t.o.m.a.t.i.o.
+              001A0634: 6E002C00 70007200 6F006300 65007300  n.,.p.r.o.c.e.s.
+              001A0644: 73006F00 72004100 72006300 68006900  s.o.r.A.r.c.h.i.
+              001A0654: 74006500 63007400 75007200 65003D00  t.e.c.t.u.r.e.=.
+              001A0664: 22007800 38003600 22002C00 70007500  ".x.8.6.".,.p.u.
+              001A0674: 62006C00 69006300 4B006500 79005400  b.l.i.c.K.e.y.T.
+              001A0684: 6F006B00 65006E00 3D002200 36003500  o.k.e.n.=.".6.5.
+              001A0694: 39003500 62003600 34003100 34003400  9.5.b.6.4.1.4.4.
+              001A06A4: 63006300 66003100 64006600 22002C00  c.c.f.1.d.f.".,.
+              001A06B4: 74007900 70006500 3D002200 77006900  t.y.p.e.=.".w.i.
+              001A06C4: 6E003300 32002200 2C007600 65007200  n.3.2.".,.v.e.r.
+              001A06D4: 73006900 6F006E00 3D002200 31002E00  s.i.o.n.=.".1...
+              001A06E4: 30002E00 32003600 31003000 30002E00  0...2.6.1.0.0...
+              001A06F4: 35003000 37003400 22004300 3A005C00  5.0.7.4.".C.:.\.
+              001A0704: 57004900 4E004400 4F005700 53005C00  W.I.N.D.O.W.S.\.
+              001A0714: 57006900 6E005300 78005300 5C006D00  W.i.n.S.x.S.\.m.
+              001A0724: 61006E00 69006600 65007300 74007300  a.n.i.f.e.s.t.s.
+              001A0734: 5C007800 38003600 5F006D00 69006300  \.x.8.6._.m.i.c.
+              001A0744: 72006F00 73006F00 66007400 2E007700  r.o.s.o.f.t...w.
+              001A0754: 69006E00 64006F00 77007300 2E006900  i.n.d.o.w.s...i.
+              001A0764: 73006F00 6C006100 74006900 6F006E00  s.o.l.a.t.i.o.n.
+              001A0774: 61007500 74006F00 6D006100 74006900  a.u.t.o.m.a.t.i.
+              001A0784: 6F006E00 5F003600 35003900 35006200  o.n._.6.5.9.5.b.
+              001A0794: 36003400 31003400 34006300 63006600  6.4.1.4.4.c.c.f.
+              001A07A4: 31006400 66005F00 31002E00 30002E00  1.d.f._.1...0...
+              001A07B4: 32003600 31003000 30002E00 35003000  2.6.1.0.0...5.0.
+              001A07C4: 37003400 5F006E00 6F006E00 65005F00  7.4._.n.o.n.e._.
+              001A07D4: 33003700 34003600 35003500 64003000  3.7.4.6.5.5.d.0.
+              001A07E4: 32003500 66003500 35006200 36006400  2.5.f.5.5.b.6.d.
+              001A07F4: 2E006D00 61006E00 69006600 65007300  ..m.a.n.i.f.e.s.
+              001A0804: 74000000 78003800 36005F00 6D006900  t...x.8.6._.m.i.
+              001A0814: 63007200 6F007300 6F006600 74002E00  c.r.o.s.o.f.t...
+              001A0824: 77006900 6E006400 6F007700 73002E00  w.i.n.d.o.w.s...
+              001A0834: 69007300 6F006C00 61007400 69006F00  i.s.o.l.a.t.i.o.
+              001A0844: 6E006100 75007400 6F006D00 61007400  n.a.u.t.o.m.a.t.
+              001A0854: 69006F00 6E005F00 36003500 39003500  i.o.n._.6.5.9.5.
+              001A0864: 62003600 34003100 34003400 63006300  b.6.4.1.4.4.c.c.
+              001A0874: 66003100 64006600 5F003100 2E003000  f.1.d.f._.1...0.
+              001A0884: 2E003200 36003100 30003000 2E003500  ..2.6.1.0.0...5.
+              001A0894: 30003700 34005F00 6E006F00 6E006500  0.7.4._.n.o.n.e.
+              001A08A4: 5F003300 37003400 36003500 35006400  _.3.7.4.6.5.5.d.
+              001A08B4: 30003200 35006600 35003500 62003600  0.2.5.f.5.5.b.6.
+              001A08C4: 64000000 4D006900 63007200 6F007300  d...M.i.c.r.o.s.
+              001A08D4: 6F006600 74002E00 57006900 6E006400  o.f.t...W.i.n.d.
+              001A08E4: 6F007700 73002E00 47006400 69005000  o.w.s...G.d.i.P.
+06:54:11.378  Code bytes:
+06:54:11.378  6E061080: 00000000 00000000 00000000 00000000  ................
+              6E061090: 00000000 00000000 00000000 00000000  ................

@@ -5,10 +5,10 @@ import re
 import sys
 
 DB_CONFIG = {
-    "host": os.getenv("KNOWLEDGE_DB_HOST", "localhost"),
+    "host": os.getenv("KNOWLEDGE_DB_HOST", "10.0.10.30"),
     "port": int(os.getenv("KNOWLEDGE_DB_PORT", "5432")),
     "dbname": os.getenv("KNOWLEDGE_DB_NAME", "bsim"),
-    "user": os.getenv("KNOWLEDGE_DB_USER", "postgres"),
+    "user": os.getenv("KNOWLEDGE_DB_USER", "ben"),
     "password": os.getenv("KNOWLEDGE_DB_PASSWORD", os.getenv("BSIM_DB_PASSWORD", "")),
     "connect_timeout": 5,
 }

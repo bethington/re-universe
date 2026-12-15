@@ -1,0 +1,322 @@
+{
+  "process": "Game.exe",
+  "pid": 208504,
+  "timestamp": "2026-03-11T04:42:32.895927+00:00",
+  "export_map": {
+    "modules_scanned": 24,
+    "total_exports": 9811,
+    "forwarded_exports": 0
+  },
+  "modules": [
+    {
+      "name": "Game.exe",
+      "base_address": "0x00400000",
+      "size": 69632,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\Game.exe"
+    },
+    {
+      "name": "D2Win.dll",
+      "base_address": "0x6F8E0000",
+      "size": 847872,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2Win.dll"
+    },
+    {
+      "name": "D2sound.dll",
+      "base_address": "0x6F9B0000",
+      "size": 102400,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2sound.dll"
+    },
+    {
+      "name": "Fog.dll",
+      "base_address": "0x6FF50000",
+      "size": 376832,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\Fog.dll"
+    },
+    {
+      "name": "D2gfx.dll",
+      "base_address": "0x6FA80000",
+      "size": 135168,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2gfx.dll"
+    },
+    {
+      "name": "D2MCPClient.dll",
+      "base_address": "0x6FA20000",
+      "size": 81920,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2MCPClient.dll"
+    },
+    {
+      "name": "Storm.dll",
+      "base_address": "0x6FBF0000",
+      "size": 393216,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\Storm.dll"
+    },
+    {
+      "name": "ijl11.dll",
+      "base_address": "0x60000000",
+      "size": 188416,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\ijl11.dll"
+    },
+    {
+      "name": "D2CMP.dll",
+      "base_address": "0x6FE10000",
+      "size": 1081344,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2CMP.dll"
+    },
+    {
+      "name": "PD2_EXT.dll",
+      "base_address": "0x6E060000",
+      "size": 106496,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\PD2_EXT.dll"
+    },
+    {
+      "name": "D2Lang.dll",
+      "base_address": "0x00970000",
+      "size": 81920,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2Lang.dll"
+    },
+    {
+      "name": "ProjectDiablo.dll",
+      "base_address": "0x10000000",
+      "size": 4554752,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\ProjectDiablo.dll"
+    },
+    {
+      "name": "D2COMMON.dll",
+      "base_address": "0x6FD50000",
+      "size": 692224,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2COMMON.dll"
+    },
+    {
+      "name": "D2GAME.dll",
+      "base_address": "0x03580000",
+      "size": 1187840,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2GAME.dll"
+    },
+    {
+      "name": "D2Net.dll",
+      "base_address": "0x03460000",
+      "size": 53248,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2Net.dll"
+    },
+    {
+      "name": "D2CLIENT.dll",
+      "base_address": "0x6FAB0000",
+      "size": 1265664,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2CLIENT.dll"
+    },
+    {
+      "name": "D2MULTI.dll",
+      "base_address": "0x6F9D0000",
+      "size": 258048,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2MULTI.dll"
+    },
+    {
+      "name": "D2LAUNCH.dll",
+      "base_address": "0x6FA40000",
+      "size": 184320,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2LAUNCH.dll"
+    },
+    {
+      "name": "Bnclient.dll",
+      "base_address": "0x6FF20000",
+      "size": 147456,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\Bnclient.dll"
+    },
+    {
+      "name": "D2Gdi.dll",
+      "base_address": "0x6F870000",
+      "size": 57344,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2Gdi.dll"
+    },
+    {
+      "name": "smackw32.dll",
+      "base_address": "0x03750000",
+      "size": 106496,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\smackw32.dll"
+    },
+    {
+      "name": "D2DDraw.dll",
+      "base_address": "0x6F8C0000",
+      "size": 77824,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2DDraw.dll"
+    },
+    {
+      "name": "DDRAW.dll",
+      "base_address": "0x6D5D0000",
+      "size": 303104,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\DDRAW.dll"
+    },
+    {
+      "name": "binkw32.dll",
+      "base_address": "0x037E0000",
+      "size": 266240,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\binkw32.dll"
+    },
+    {
+      "name": "D2Direct3D.dll",
+      "base_address": "0x6F880000",
+      "size": 221184,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2Direct3D.dll"
+    },
+    {
+      "name": "D2Glide.dll",
+      "base_address": "0x6F850000",
+      "size": 106496,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\D2Glide.dll"
+    },
+    {
+      "name": "glide3x.dll",
+      "base_address": "0x6B5D0000",
+      "size": 3026944,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\glide3x.dll"
+    },
+    {
+      "name": "BH.dll",
+      "base_address": "0x03E50000",
+      "size": 1277952,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\BH.dll"
+    },
+    {
+      "name": "SGD2FreeDisplayFix.dll",
+      "base_address": "0x6D590000",
+      "size": 233472,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\SGD2FreeDisplayFix.dll"
+    },
+    {
+      "name": "SGD2FreeRes.dll",
+      "base_address": "0x6C670000",
+      "size": 327680,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\SGD2FreeRes.dll"
+    },
+    {
+      "name": "ddraw.dll",
+      "base_address": "0x6B360000",
+      "size": 966656,
+      "category": "game",
+      "dumped": true,
+      "iat_stats": null,
+      "mode": "executable",
+      "output_path": "output_exe\\ddraw.dll"
+    }
+  ]
+}

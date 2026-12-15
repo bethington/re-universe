@@ -602,11 +602,19 @@ RENDERER_PATCHES: dict[str, list[BytePatch]] = {
         # D2GL allocates a fixed 1280x480@16bpp (0x12C000 bytes, stride 0xA00)
         # buffer for CPU rendering (Bink video). Resize to 1068x600@16bpp
         # (0x138F00 bytes, stride 0x858) so centered video doesn't overflow.
-        BytePatch(0xB3365, "00c01200", "008f1300", "grLfbLock malloc: 0x12C000->0x138F00"),
+        BytePatch(
+            0xB3365, "00c01200", "008f1300", "grLfbLock malloc: 0x12C000->0x138F00"
+        ),
         BytePatch(0xB3378, "000a0000", "58080000", "grLfbLock stride: 0xA00->0x858"),
-        BytePatch(0xB338F, "00c01200", "008f1300", "grLfbLock memset: 0x12C000->0x138F00"),
-        BytePatch(0xB33D7, "00c01200", "008f1300", "grLfbUnlock memcpy: 0x12C000->0x138F00"),
-        BytePatch(0xB33DE, "8002e001", "2c045802", "grLfbUnlock dims: 640x480->1068x600"),
+        BytePatch(
+            0xB338F, "00c01200", "008f1300", "grLfbLock memset: 0x12C000->0x138F00"
+        ),
+        BytePatch(
+            0xB33D7, "00c01200", "008f1300", "grLfbUnlock memcpy: 0x12C000->0x138F00"
+        ),
+        BytePatch(
+            0xB33DE, "8002e001", "2c045802", "grLfbUnlock dims: 640x480->1068x600"
+        ),
     ],
 }
 
