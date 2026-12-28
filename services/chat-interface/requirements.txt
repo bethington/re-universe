@@ -26,7 +26,7 @@ passlib[bcrypt]==1.7.4
 python-socketio==5.11.0
 
 # Monitoring and logging
-structlog==23.2.0
+structlog==26.1.0
 python-json-logger==2.0.7
 
 # Rate limiting
