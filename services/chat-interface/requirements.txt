@@ -11,7 +11,7 @@ httpx==0.25.2
 
 # Database support
 psycopg2-binary==2.9.7
-asyncpg==0.29.0
+asyncpg==0.32.0
 alembic==1.13.1
 
 # Configuration and validation
