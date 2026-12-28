@@ -6,7 +6,7 @@ uvicorn[standard]==0.24.0
 # GitHub API client
 PyGithub==2.1.1
 requests==2.31.0
-httpx==0.25.2
+httpx==0.29.0
 
 # Database support
 psycopg2-binary==2.9.7
