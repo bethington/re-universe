@@ -27,7 +27,7 @@ pydantic-settings==2.1.0
 
 # Task scheduling and background processing
 celery==5.3.4
-redis==5.0.1
+redis==8.2.1
 apscheduler==3.10.4
 
 # Rate limiting and caching
