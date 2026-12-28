@@ -13,7 +13,7 @@ anthropic==0.18.1
 # Database and caching
 psycopg2-binary==2.9.13
 asyncpg==0.29.0
-redis==5.0.1
+redis==8.2.1
 
 # Configuration and utilities
 pydantic==2.5.0
