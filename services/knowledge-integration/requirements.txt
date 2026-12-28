@@ -15,4 +15,4 @@ apscheduler==3.10.4
 structlog==24.4.0
 
 # HTTP client
-httpx==0.28.1
+httpx==0.29.0
