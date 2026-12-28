@@ -6,7 +6,7 @@ pydantic-settings==2.6.1
 
 # Database
 asyncpg==0.30.0
-redis==5.2.1
+redis==8.2.1
 
 # Scheduling
 apscheduler==3.10.4
