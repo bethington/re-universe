@@ -30,7 +30,7 @@ structlog==23.2.0
 python-json-logger==2.0.7
 
 # Rate limiting
-slowapi==0.1.9
+slowapi==0.1.10
 
 # Date utilities
 python-dateutil==2.8.2
