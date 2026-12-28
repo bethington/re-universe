@@ -1,7 +1,7 @@
 # AI Orchestration Service Dependencies
 # Core web framework
 fastapi==0.104.1
-uvicorn[standard]==0.24.0
+uvicorn[standard]==0.58.0
 
 # HTTP client for AI APIs
 httpx==0.25.2
