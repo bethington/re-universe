@@ -76,7 +76,7 @@ Functions are matched **by name**, so results are only as good as the names in y
 | 0.72 | Same calling convention only |
 | 0.65 | Same name only |
 
-Names that Ghidra makes up from an address, such as `FUN_6fd51000`, are not matched between different files. A name used more than once in a file is not matched either.
+Names that Ghidra makes up from an address or an export number, such as `FUN_6fd51000` or `Ordinal_10042`, are not matched between different files. Diablo II's export numbers changed between versions, so the same number is usually a different function. A name used more than once in a file is not matched either.
 
 Click an address to compare two versions side by side: instructions, basic blocks, complexity, calls, stack frame, strings and globals. Those numbers come from Ghidra's analysis.
 
