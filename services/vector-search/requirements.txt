@@ -16,7 +16,7 @@ numpy==1.24.3
 # sentence-transformers==2.2.2  # Commented out for faster builds
 
 # Caching and performance
-redis==5.0.1
+redis==8.2.1
 httpx==0.25.2
 
 # Monitoring and logging
