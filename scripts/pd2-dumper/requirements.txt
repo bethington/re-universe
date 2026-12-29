@@ -1,2 +1,2 @@
 pefile>=2024.8.26
-psutil>=5.9.0
+psutil>=7.2.2
