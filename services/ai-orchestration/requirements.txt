@@ -4,7 +4,7 @@ fastapi==0.104.1
 uvicorn[standard]==0.24.0
 
 # HTTP client for AI APIs
-httpx==0.25.2
+httpx==0.29.0
 aiohttp==3.9.5
 
 # AI client libraries
