@@ -26,6 +26,23 @@ with sync_playwright() as p:
         expect(table).to_contain_text("OpenChest")
         expect(table).to_contain_text("scalar_deleting_destructor")
 
+        # Search, clear the search, and try each switch
+        search = page.locator("#funcSearchInput")
+        search.fill("openchest")
+        expect(table.locator("tr")).to_have_count(1)
+        search.fill("0x10002500")
+        expect(table).to_contain_text("scalar_deleting_destructor")
+        search.fill("")
+        expect(table.locator("tr")).to_have_count(4)
+        for switch in page.locator(".exports-toggle").all():
+            switch.click()
+            switch.click()
+        expect(table.locator("tr")).to_have_count(4)
+
+        page.locator("#namedOnlyToggle").click()
+        expect(table.locator("tr")).to_have_count(4)
+        page.locator("#namedOnlyToggle").click()
+
         # Compare OpenChest in 1.13c with 1.00
         row = table.locator("tr", has_text="OpenChest")
         row.locator("td.addr-cell", has_text="0x10001000").first.click()
@@ -33,6 +50,10 @@ with sync_playwright() as p:
         expect(panel).to_contain_text("Instructions")
         expect(panel).to_contain_text("chest is locked")
         expect(panel).to_contain_text("0x10008000")
+        header = page.locator("#compareHeaderInfo")
+        expect(header).to_contain_text("95%")
+        expect(header.locator(".source")).to_contain_text("1.13c")
+        expect(header.locator(".target")).to_contain_text("1.00")
         row_text = panel.locator(".compare-row", has_text="Instructions").inner_text().split()
         assert "44" in row_text and "40" in row_text, row_text
 
