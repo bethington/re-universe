@@ -68,7 +68,7 @@ jobs:
     
     - name: Upload test artifacts
       if: failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: windows-test-logs
         path: |
@@ -127,7 +127,7 @@ jobs:
     
     - name: Upload test artifacts
       if: failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: linux-test-logs
         path: |
@@ -160,7 +160,7 @@ jobs:
     
     - name: Upload scan results as artifact (fallback)
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: security-scan-results
         path: 'trivy-results.sarif'
@@ -185,7 +185,7 @@ jobs:
     
     - name: Upload integration test artifacts
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: integration-test-results
         path: |
