@@ -23,9 +23,12 @@ import java.util.regex.Pattern;
 @Service
 public class VersionComparisonService {
 
-    /** Names Ghidra makes up from an address. Equal names in two builds only mean equal addresses. */
+    /**
+     * Names Ghidra makes up from an address or an export number. Equal names in two builds only
+     * mean equal numbers, and Diablo II's export numbers moved between versions.
+     */
     private static final Pattern AUTO_NAME =
-        Pattern.compile("^(thunk_)?(FUN|LAB|SUB|sub)_[0-9A-Fa-f]+$");
+        Pattern.compile("^(thunk_)?((FUN|LAB|SUB|sub)_[0-9A-Fa-f]+|Ordinal_[0-9]+)$");
 
     private record Build(String version, long exeId, String md5) { }
 

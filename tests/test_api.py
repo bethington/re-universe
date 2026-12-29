@@ -40,7 +40,8 @@ check("addresses", functions["OpenChest"]["addresses"],
 check("counts", functions["OpenChest"]["instruction_counts"],
       {"1.00": 40, "1.09": 40, "1.09b": 40, "1.13c": 44})
 check("removed function", list(functions["OldOnly"]["addresses"]), ["1.00"])
-check("made-up names are not matched", list(functions["FUN_10001300"]["addresses"]), ["1.00"])
+for name in ("FUN_10001300", "Ordinal_10042"):
+    check(f"{name} is not matched", list(functions[name]["addresses"]), ["1.00"])
 
 middle = get("/functions/cross-version/1.09/Sample.dll")[1]["functions"]
 check("identical file scores 1", middle["FUN_10001300"]["similarities"], {"1.09": 1.0, "1.09b": 1.0})

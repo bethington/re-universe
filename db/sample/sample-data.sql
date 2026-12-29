@@ -22,6 +22,8 @@ INSERT INTO desctable (id, id_exe, name_func, addr) VALUES
     (102, 1, 'RollGold',         x'10001100'::int),
     (103, 1, 'OldOnly',          x'10001200'::int),
     (104, 1, 'FUN_10001300',     x'10001300'::int),
+    (105, 1, 'Ordinal_10042',    x'10001500'::int),
+    (207, 2, 'Ordinal_10042',    x'10001500'::int),
     (201, 2, 'OpenChest',        x'10001000'::int),
     (202, 2, 'RollGold',         x'10001180'::int),
     (204, 2, 'FUN_10001300',     x'10001300'::int),
