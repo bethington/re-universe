@@ -1,1 +1,0 @@
-scripts/testing/integration-test.sh

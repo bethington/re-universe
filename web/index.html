@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BSim Analysis Portal</title>
+    <title>Diablo II Version Comparison</title>
     <style>
         :root {
             /* Dark theme base - inspired by D2's dark UI */
@@ -2254,7 +2254,7 @@
             font-weight: 600 !important;
         }
 
-        /* BSim similarity-based color coding */
+        /* Signature match colors */
         .exports-table .addr-cell.similarity-identical {
             color: #0066ff !important;
             font-weight: 700 !important;
@@ -3902,11 +3902,9 @@
 
 <body>
     <div class="header">
-        <h1>BSim Analysis Portal</h1>
+        <h1>Diablo II Version Comparison</h1>
         <nav class="header-nav">
-            <a href="https://chat.d2docs.xebyte.com" target="_blank" class="nav-link" title="AI Chat Assistant">💬 Chat</a>
-            <a href="https://monitor.d2docs.xebyte.com" target="_blank" class="nav-link" title="System Monitoring">📊 Monitor</a>
-            <a href="https://api.xebyte.com/api/health" target="_blank" class="nav-link" title="API Status">🔗 API</a>
+            <a href="https://github.com/bethington/re-universe" target="_blank" rel="noopener" class="nav-link">GitHub</a>
         </nav>
         <div class="header-search">
             <input type="text" id="hashSearch" placeholder="Search by hash..."
@@ -3951,22 +3949,6 @@
                     </div>
                 </div>
 
-                <!-- Tab Navigation -->
-                <div class="tab-navigation">
-                    <button class="tab-button active" data-tab="comparison" onclick="switchTab('comparison')">
-                        <span class="tab-icon">⚖️</span>Comparison
-                    </button>
-                    <button class="tab-button" data-tab="assembly" onclick="switchTab('assembly')">
-                        <span class="tab-icon">🔧</span>Assembly
-                    </button>
-                    <button class="tab-button" data-tab="documentation" onclick="switchTab('documentation')">
-                        <span class="tab-icon">📝</span>AI Documentation
-                    </button>
-                    <button class="tab-button" data-tab="community" onclick="switchTab('community')">
-                        <span class="tab-icon">🌐</span>Community
-                    </button>
-                </div>
-
                 <!-- Tab Content Areas -->
                 <div id="comparisonTab" class="tab-content active">
                     <div class="tab-panel" id="comparisonPanel">
@@ -3980,41 +3962,6 @@
                     </div>
                 </div>
 
-                <div id="assemblyTab" class="tab-content">
-                    <div class="tab-panel" id="assemblyPanel">
-                        <div class="details-empty">
-                            <div class="details-empty-icon">🔧</div>
-                            <div class="details-empty-text">
-                                Select a function to view static analysis<br><br>
-                                Assembly code, control flow, and live correlation
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="documentationTab" class="tab-content">
-                    <div class="tab-panel" id="documentationPanel">
-                        <div class="details-empty">
-                            <div class="details-empty-icon">📝</div>
-                            <div class="details-empty-text">
-                                Select a function to view AI documentation<br><br>
-                                Comprehensive AI-generated analysis and documentation
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="communityTab" class="tab-content">
-                    <div class="tab-panel" id="communityPanel">
-                        <div class="details-empty">
-                            <div class="details-empty-icon">🌐</div>
-                            <div class="details-empty-text">
-                                Select a function to view community insights<br><br>
-                                Community knowledge, forum discussions, and discoveries
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <!-- Panel 4: Compare Functions -->
@@ -4060,9 +4007,7 @@
     <!-- API Data Loading -->
     <script>
         // API Configuration - Environment-based endpoint selection
-        const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-            ? 'http://localhost:8081/api'  // Local development
-            : 'https://api.xebyte.com/api'; // Production deployment
+        const API_BASE_URL = '/api';
 
         // Global data variables (previously loaded from static files)
         let FILE_CATEGORIES = {};
@@ -4097,77 +4042,11 @@
             'Other': { color: '#FFFFFF', short: 'OT' }
         };
 
-        // API loading functions
-        async function loadAPIData() {
-            try {
-                console.log('Starting API data load...');
-                showLoadingToast('Loading BSim data from API...');
-
-                // Load core data in parallel
-                console.log('Fetching data from API endpoints...');
-                const [categoriesRes, versionsRes, historyRes, diffsRes, exportsRes, textRes, functionsIndexRes] = await Promise.all([
-                    fetch(`${API_BASE_URL}/categories`).catch(() => ({ ok: false, error: 'categories' })),
-                    fetch(`${API_BASE_URL}/versions`).catch(() => ({ ok: false, error: 'versions' })),
-                    fetch(`${API_BASE_URL}/file-history`).catch(() => ({ ok: false, error: 'file-history' })),
-                    fetch(`${API_BASE_URL}/diffs`).catch(() => ({ ok: false, error: 'diffs' })),
-                    fetch(`${API_BASE_URL}/exports`).catch(() => ({ ok: false, error: 'exports' })),
-                    fetch(`${API_BASE_URL}/text-content`).catch(() => ({ ok: false, error: 'text-content' })),
-                    fetch(`${API_BASE_URL}/functions/index`).catch(() => ({ ok: false, error: 'functions/index' }))
-                ]);
-
-                // Process responses
-                console.log('Processing API responses...');
-                console.log('Versions response status:', versionsRes.ok);
-                if (categoriesRes.ok) FILE_CATEGORIES = await categoriesRes.json();
-                if (versionsRes.ok) {
-                    const rawVersions = await versionsRes.json();
-                    console.log('Raw versions data:', rawVersions.length, 'items');
-                    // Transform game_versions table response for compatibility
-                    VERSIONS_DATA = rawVersions.map(v => ({
-                        folder_name: `${v.versionFamily}/${v.versionString}`,
-                        game_type: v.versionFamily,
-                        version: v.versionString,
-                        file_count: 0, // Will be populated from binaries API
-                        change_count: 0, // Will be populated from binaries API
-                        is_lod: v.versionFamily === 'LoD',
-                        raw_pe_version: v.versionString,
-                        total_size_readable: 'Unknown',
-                        nocd_status: 'unknown',
-                        description: v.description,
-                        created_at: v.createdAt,
-                        id: v.id
-                    }));
-                }
-                if (historyRes.ok) FILE_HISTORY_DATA = await historyRes.json();
-                if (diffsRes.ok) DIFFS_DATA = await diffsRes.json();
-                if (exportsRes.ok) EXPORTS_DATA = await exportsRes.json();
-                if (textRes.ok) TEXT_CONTENT_DATA = await textRes.json();
-                if (functionsIndexRes.ok) FUNCTION_INDEX_V2 = await functionsIndexRes.json();
-
-                console.log('API Data loaded successfully!');
-                console.log('- Categories:', Object.keys(FILE_CATEGORIES).length);
-                console.log('- Versions:', VERSIONS_DATA.length);
-                console.log('- Functions:', Object.keys(FUNCTION_INDEX_V2.files || {}).length);
-
-                hideLoadingToast();
-                return true;
-
-            } catch (error) {
-                console.error('Failed to load API data:', error);
-                hideLoadingToast();
-                showErrorToast('Failed to connect to BSim API. Please check the API connection.');
-
-                // No fallback data - return false to indicate failure
-                console.log('No fallback data - API connection required');
-                return false;
-            }
-        }
-
-        // Modified loadFunctionData to use BSim-enhanced API
+        // Load one file, compared with the selected version
         async function loadFunctionData(filename, forceGroup = false) {
             if (!filename) return null;
 
-            // Get the currently selected version for BSim baseline
+            // Get the selected version, which the others are compared with
             const currentSelectedVersion = selectedVersion ? selectedVersion.split('/')[1] || selectedVersion : '1.00';
 
             // Check if already loaded for this version
@@ -4178,38 +4057,12 @@
             }
 
             try {
-                showLoadingToast(`Loading BSim analysis for ${filename} (baseline: ${currentSelectedVersion})...`);
+                showLoadingToast(`Loading ${filename} (compared with ${currentSelectedVersion})...`);
 
-                // Try the new BSim-enhanced endpoint first
-                let response;
-                let apiData;
-                let usedBSim = false;
-
-                try {
-                    // Enhanced API call with optional detailed data
-                    const includeDetails = forceGroup ? '&include_details=true' : '';
-                    response = await fetch(`${API_BASE_URL}/functions/cross-version/${currentSelectedVersion}/${filename}?threshold=0.6${includeDetails}`);
-                    if (response.ok) {
-                        apiData = await response.json();
-                        usedBSim = true;
-                        console.log(`BSim analysis loaded for ${filename} with baseline ${currentSelectedVersion}${includeDetails ? ' (with details)' : ''}`);
-                    }
-                } catch (bsimError) {
-                    console.log(`BSim endpoint failed, falling back to original endpoint:`, bsimError.message);
-                }
-
-                // Fallback to original endpoint if BSim fails
-                if (!usedBSim) {
-                    response = await fetch(`${API_BASE_URL}/functions/cross-version/${filename}`);
-                    if (!response.ok) {
-                        throw new Error(`Failed to load function data for ${filename}`);
-                    }
-                    apiData = await response.json();
-                    console.log(`Fallback to name-based matching for ${filename}`);
-                }
-
-                if (apiData.error) {
-                    throw new Error(apiData.error);
+                const response = await fetch(`${API_BASE_URL}/functions/cross-version/${encodeURIComponent(currentSelectedVersion)}/${encodeURIComponent(filename)}`);
+                const apiData = await response.json();
+                if (!response.ok) {
+                    throw new Error(apiData.error || `Failed to load function data for ${filename}`);
                 }
 
                 // Transform API response to match expected format for renderFunctionsTable
@@ -4219,7 +4072,6 @@
                     filename: filename,
                     versionMd5s: apiData.versionMd5s || {},
                     isExe: apiData.isExe || false,
-                    usedBSim: usedBSim,
                     baselineVersion: apiData.baselineVersion || currentSelectedVersion
                 };
 
@@ -4231,20 +4083,19 @@
                             category: funcData.category || 'Game',
                             addresses: funcData.addresses || {},
                             similarities: funcData.similarities || {},  // Add similarity scores
-                            // Enhanced data fields for comparison
-                            sizes: funcData.sizes || {},
-                            instructions: funcData.instructions || {},
-                            callees: funcData.callees || {},
-                            callers: funcData.callers || {},
-                            strings: funcData.strings || {},
-                            constants: funcData.constants || {},
-                            globals: funcData.globals || {},
-                            tags: funcData.tags || {},
-                            mnemonic_hashes: funcData.mnemonic_hashes || {},
-                            rvas: funcData.rvas || {},
-                            candidates: funcData.candidates || {},
-                            // Track if detailed data is loaded
-                            _detailsLoaded: !!funcData.sizes
+                            signature: funcData.signature || '',
+                            // Counts for every version
+                            instruction_counts: funcData.instruction_counts || {},
+                            basic_block_counts: funcData.basic_block_counts || {},
+                            cyclomatic_complexity: funcData.cyclomatic_complexity || {},
+                            callee_counts: funcData.callee_counts || {},
+                            caller_counts: funcData.caller_counts || {},
+                            stack_frame_sizes: funcData.stack_frame_sizes || {},
+                            param_counts: funcData.param_counts || {},
+                            string_counts: funcData.string_counts || {},
+                            // Loaded when a comparison is opened
+                            strings: {},
+                            globals: {}
                         };
                     }
                 }
@@ -4264,91 +4115,22 @@
             }
         }
 
-        // Load detailed function data for comparison
-        async function loadDetailedFunctionData(canonicalId, filename, targetVersion, sourceVersion) {
-            if (!canonicalId || !filename) return null;
-
-            try {
-                // Try to fetch detailed data from a more comprehensive endpoint
-                const response = await fetch(`${API_BASE_URL}/functions/details/${canonicalId}?include=sizes,instructions,callees,callers,strings,constants,globals,tags,hashes,rvas,candidates`);
-
-                if (!response.ok) {
-                    console.log(`Detailed endpoint not available for ${canonicalId}, using fallback`);
-                    return await generateMockDetailedData(canonicalId, targetVersion, sourceVersion);
-                }
-
-                const detailData = await response.json();
-
-                // Update the function data in currentFuncData if available
-                if (currentFuncData?.functions?.[canonicalId]) {
-                    Object.assign(currentFuncData.functions[canonicalId], {
-                        sizes: detailData.sizes || {},
-                        instructions: detailData.instructions || {},
-                        callees: detailData.callees || {},
-                        callers: detailData.callers || {},
-                        strings: detailData.strings || {},
-                        constants: detailData.constants || {},
-                        globals: detailData.globals || {},
-                        tags: detailData.tags || {},
-                        mnemonic_hashes: detailData.mnemonic_hashes || {},
-                        rvas: detailData.rvas || {},
-                        candidates: detailData.candidates || {},
-                        _detailsLoaded: true
-                    });
-                }
-
-                return detailData;
-
-            } catch (error) {
-                console.error(`Error loading detailed data for ${canonicalId}:`, error);
-                return await generateMockDetailedData(canonicalId, targetVersion, sourceVersion);
-            }
+        // Load the strings and globals a function uses in the two versions being compared
+        async function loadDetailedFunctionData(funcData, filename, versions) {
+            await Promise.all(versions.map(async version => {
+                const address = funcData.addresses?.[version];
+                if (!address || funcData.strings[version]) return;
+                const response = await fetch(`${API_BASE_URL}/functions/details/${encodeURIComponent(version)}/${encodeURIComponent(filename)}/${address}`);
+                if (!response.ok) throw new Error(`Details request failed (${response.status})`);
+                const details = await response.json();
+                funcData.globals[version] = details.globals;
+                funcData.strings[version] = details.strings;
+            }));
         }
 
-        // Generate mock detailed data for demonstration purposes
-        async function generateMockDetailedData(canonicalId, targetVersion, sourceVersion) {
-            const versions = currentFuncData?.versions || [sourceVersion, targetVersion];
-
-            const mockData = {
-                sizes: {},
-                instructions: {},
-                callees: {},
-                callers: {},
-                strings: {},
-                constants: {},
-                globals: {},
-                tags: {},
-                mnemonic_hashes: {},
-                rvas: {},
-                candidates: {}
-            };
-
-            // Generate realistic mock data for each version
-            versions.forEach(version => {
-                const baseSize = Math.floor(Math.random() * 2000) + 100;
-                const instrCount = Math.floor(baseSize / 4) + Math.floor(Math.random() * 20);
-
-                mockData.sizes[version] = baseSize;
-                mockData.instructions[version] = Array.from({length: instrCount}, (_, i) => `instr_${i}`);
-                mockData.callees[version] = Array.from({length: Math.floor(Math.random() * 10)}, (_, i) => `callee_${i}`);
-                mockData.callers[version] = Array.from({length: Math.floor(Math.random() * 5)}, (_, i) => `caller_${i}`);
-                mockData.strings[version] = Array.from({length: Math.floor(Math.random() * 8)}, (_, i) => `"string_${i}"`);
-                mockData.constants[version] = Array.from({length: Math.floor(Math.random() * 12)}, (_, i) => Math.floor(Math.random() * 1000));
-                mockData.globals[version] = Array.from({length: Math.floor(Math.random() * 6)}, (_, i) => `global_${i}`);
-                mockData.tags[version] = Math.random() > 0.5 ? [`tag_${Math.floor(Math.random() * 3)}`] : [];
-                mockData.mnemonic_hashes[version] = Math.random().toString(36).substring(2, 18);
-                mockData.rvas[version] = '0x' + Math.floor(Math.random() * 0xFFFFFF).toString(16).toUpperCase().padStart(6, '0');
-            });
-
-            // Update currentFuncData if available
-            if (currentFuncData?.functions?.[canonicalId]) {
-                Object.assign(currentFuncData.functions[canonicalId], {
-                    ...mockData,
-                    _detailsLoaded: true
-                });
-            }
-
-            return mockData;
+        // Quote a value for use as an argument inside an onclick="..." attribute
+        function jsArg(value) {
+            return escapeHtml(JSON.stringify(String(value))).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
         // Toast notification functions
@@ -5223,39 +5005,24 @@
         document.addEventListener('DOMContentLoaded', async function () {
             console.log('DOM loaded, starting simplified initialization...');
 
-            // Try simplified version loading first
-            const versionsLoaded = await loadVersionsOnly();
-            if (versionsLoaded && VERSIONS_DATA.length > 0) {
-                console.log('Versions loaded successfully, rendering...');
-                renderVersionList();
+            if (!await loadVersionsOnly()) {
+                showErrorToast('Could not reach the API');
                 return;
             }
-
-            // Fallback to full API loading
-            console.log('Falling back to full API loading...');
-            const dataLoaded = await loadAPIData();
-            console.log('Data loaded result:', dataLoaded, 'VERSIONS_DATA.length:', VERSIONS_DATA.length);
-            if (!dataLoaded || !VERSIONS_DATA.length) {
-                console.error('Failed to load API data - dataLoaded:', dataLoaded, 'versions:', VERSIONS_DATA.length);
-                showErrorToast('Failed to load BSim data from API');
+            if (!VERSIONS_DATA.length) {
+                document.getElementById('versionList').innerHTML =
+                    '<div class="details-empty">The database is empty. See the README to add your game files.</div>';
                 return;
             }
-            console.log('Proceeding with UI initialization...');
-
-            // Update footer stats
-            document.getElementById('statVersions').textContent = VERSIONS_DATA.length;
-            document.getElementById('statFiles').textContent = Object.keys(FILE_HISTORY_DATA || {}).length;
-
-            // Count total variants
-            let totalVariants = 0;
-            Object.values(FILE_HISTORY_DATA || {}).forEach(f => {
-                totalVariants += f.variant_count || 0;
-            });
-            document.getElementById('statHashes').textContent = totalVariants;
-
             updateFilterButtons();
-            console.log('About to render version list with', VERSIONS_DATA.length, 'versions');
             renderVersionList();
+
+            const stats = await fetch(`${API_BASE_URL}/stats`).then(r => r.ok ? r.json() : null).catch(() => null);
+            if (stats) {
+                document.getElementById('statVersions').textContent = stats.versionCount;
+                document.getElementById('statFiles').textContent = stats.fileCount;
+                document.getElementById('statHashes').textContent = stats.executableCount;
+            }
         });
 
         function toggleVersionFilter(filterKey) {
@@ -5440,7 +5207,7 @@
 
             try {
                 // Load binaries from API
-                const response = await fetch(`${API_BASE_URL}/binaries?gameType=${gameType}&version=${version}`);
+                const response = await fetch(`${API_BASE_URL}/binaries?version=${encodeURIComponent(version)}`);
                 if (!response.ok) {
                     console.error('Failed to fetch binaries:', response.status);
                     currentBinaries = [];
@@ -5822,7 +5589,7 @@
 
             // Load content for the currently active tab
             if (selectedFile) {
-                loadTabContent(currentTab, selectedFile);
+                loadComparisonTab(selectedFile);
             }
         }
 
@@ -6633,7 +6400,7 @@
                         prevAddr = candAddr;
                         prevVersion = version;
                         // Use cellSourceVersion (based on selectedVersion) instead of candidate.source
-                        return `<td class="${cellClass}" onclick="showComparePanel('${key}', '${version}', '${cellSourceVersion}', true)" title="${confidenceTitle}">${candAddr}</td>`;
+                        return `<td class="${cellClass}" onclick="showComparePanel(${jsArg(key)}, '${version}', '${cellSourceVersion}', true)" title="${confidenceTitle}">${candAddr}</td>`;
                     }
 
                     const isChanged = prevAddr !== null && addr !== prevAddr && addr;
@@ -6651,7 +6418,7 @@
                     if (addr) {
                         // Clickable confirmed address
                         const tierMatchTitle = tier > 0 ? tierTitle + ' - Click to compare' : 'Click to compare';
-                        return `<td class="addr-cell ${cellClass}" onclick="showComparePanel('${key}', '${version}', '${cellSourceVersion}', false)" style="cursor:pointer" title="${tierMatchTitle}">${addr}</td>`;
+                        return `<td class="addr-cell ${cellClass}" onclick="showComparePanel(${jsArg(key)}, '${version}', '${cellSourceVersion}', false)" style="cursor:pointer" title="${tierMatchTitle}">${addr}</td>`;
                     }
                     return '<td class="addr-cell ' + cellClass + '">—</td>';
                 }).join('');
@@ -6947,19 +6714,19 @@
 
                         prevAddr = candAddr;
                         // Use cellSourceVersion (based on selectedVersion) instead of candidate.source
-                        return '<td class="' + cellClass + '" onclick="showComparePanel(\'' + key + '\', \'' + version + '\', \'' + cellSourceVersion + '\', true)" title="' + confidenceTitle + '">' + candAddr + '</td>';
+                        return '<td class="' + cellClass + '" onclick="showComparePanel(' + jsArg(key) + ', \'' + version + '\', \'' + cellSourceVersion + '\', true)" title="' + confidenceTitle + '">' + candAddr + '</td>';
                     }
 
                     const isChanged = prevAddr !== null && addr !== prevAddr && addr;
                     let cellClass = !addr ? 'missing' : (isChanged ? 'changed' : '');
 
-                    // Add BSim similarity-based color coding
+                    // Add signature-match color coding
                     if (selectedVersion && addr) {
                         if (version === selectedVersion) {
                             // Selected version column: baseline - always blue
                             cellClass += ' exact-match';
                         } else {
-                            // Other versions: color based on BSim similarity score
+                            // Other versions: color based on the signature match score
                             const similarity = func.similarities && func.similarities[version];
                             if (similarity !== undefined) {
                                 cellClass += ' ' + getSimilarityColorClass(similarity);
@@ -6980,10 +6747,10 @@
                         const similarity = func.similarities && func.similarities[version];
                         let tooltip = 'Click to compare';
                         if (similarity !== undefined) {
-                            tooltip = `BSim Similarity: ${(similarity * 100).toFixed(1)}% | ${tooltip}`;
+                            tooltip = `Signature match: ${(similarity * 100).toFixed(1)}% | ${tooltip}`;
                         }
 
-                        return '<td class="addr-cell ' + cellClass + '" onclick="showComparePanel(\'' + key + '\', \'' + version + '\', \'' + cellSourceVersion + '\', false)" style="cursor:pointer" title="' + tooltip + '">' + addr + '</td>';
+                        return '<td class="addr-cell ' + cellClass + '" onclick="showComparePanel(' + jsArg(key) + ', \'' + version + '\', \'' + cellSourceVersion + '\', false)" style="cursor:pointer" title="' + tooltip + '">' + addr + '</td>';
                     }
                     return '<td class="addr-cell ' + cellClass + '">—</td>';
                 }).join('');
@@ -7208,7 +6975,7 @@
             return colors[category] || '#FFFFFF';
         }
 
-        // Get CSS class based on BSim similarity score
+        // Get CSS class based on the signature match score
         function getSimilarityColorClass(similarity) {
             if (similarity >= 0.95) return 'similarity-identical';   // #0066ff - Blue (very high similarity)
             if (similarity >= 0.85) return 'similarity-high';        // #0099cc - Light Blue (high similarity)
@@ -7260,7 +7027,7 @@
                     console.log(`Searching version: ${folderName} (${gameType}/${versionNum})`);
 
                     // Fetch binaries for this version
-                    const response = await fetch(`${API_BASE_URL}/binaries?gameType=${gameType}&version=${versionNum}`);
+                    const response = await fetch(`${API_BASE_URL}/binaries?version=${encodeURIComponent(versionNum)}`);
                     if (!response.ok) {
                         console.log(`Failed to fetch binaries for ${folderName}: ${response.status}`);
                         continue;
@@ -8114,8 +7881,8 @@
             const tgtCopyable = targetDisplay !== '—' ? 'copyable' : '';
             const srcEscaped = escapeHtml(String(sourceDisplay)).replace(/'/g, "\\'");
             const tgtEscaped = escapeHtml(String(targetDisplay)).replace(/'/g, "\\'");
-            const srcOnclick = srcCopyable ? `onclick="copyToClipboard('${srcEscaped}', this); event.stopPropagation();"` : '';
-            const tgtOnclick = tgtCopyable ? `onclick="copyToClipboard('${tgtEscaped}', this); event.stopPropagation();"` : '';
+            const srcOnclick = srcCopyable ? `onclick="copyToClipboard(this.title, this); event.stopPropagation();"` : '';
+            const tgtOnclick = tgtCopyable ? `onclick="copyToClipboard(this.title, this); event.stopPropagation();"` : '';
 
             return `
                 <div class="compare-row">
@@ -8243,8 +8010,8 @@
 
                     const srcCopyable = pair.source ? 'copyable' : '';
                     const tgtCopyable = pair.target ? 'copyable' : '';
-                    const srcOnclick = pair.source ? `onclick="copyToClipboard('${srcFull.replace(/'/g, "\\'")}', this); event.stopPropagation();"` : '';
-                    const tgtOnclick = pair.target ? `onclick="copyToClipboard('${tgtFull.replace(/'/g, "\\'")}', this); event.stopPropagation();"` : '';
+                    const srcOnclick = pair.source ? `onclick="copyToClipboard(this.title, this); event.stopPropagation();"` : '';
+                    const tgtOnclick = pair.target ? `onclick="copyToClipboard(this.title, this); event.stopPropagation();"` : '';
 
                     listHtml += `
                         <div class="compare-paired-row ${matchClass}">
@@ -8443,8 +8210,8 @@
 
             const srcCopyable = sourceHash ? 'copyable' : '';
             const tgtCopyable = targetHash ? 'copyable' : '';
-            const srcOnclick = sourceHash ? `onclick="copyToClipboard('${sourceHash}', this); event.stopPropagation();"` : '';
-            const tgtOnclick = targetHash ? `onclick="copyToClipboard('${targetHash}', this); event.stopPropagation();"` : '';
+            const srcOnclick = sourceHash ? `onclick="copyToClipboard(this.title, this); event.stopPropagation();"` : '';
+            const tgtOnclick = targetHash ? `onclick="copyToClipboard(this.title, this); event.stopPropagation();"` : '';
 
             return `
                 <div class="compare-section${collapsedClass}">
@@ -8486,8 +8253,8 @@
             const tgtSigCopyable = targetSig !== '—' ? 'copyable' : '';
             const srcSigEscaped = escapeHtml(sourceSig).replace(/'/g, "\\'");
             const tgtSigEscaped = escapeHtml(targetSig).replace(/'/g, "\\'");
-            const srcSigOnclick = srcSigCopyable ? `onclick="copyToClipboard('${srcSigEscaped}', this); event.stopPropagation();"` : '';
-            const tgtSigOnclick = tgtSigCopyable ? `onclick="copyToClipboard('${tgtSigEscaped}', this); event.stopPropagation();"` : '';
+            const srcSigOnclick = srcSigCopyable ? `onclick="copyToClipboard(this.title, this); event.stopPropagation();"` : '';
+            const tgtSigOnclick = tgtSigCopyable ? `onclick="copyToClipboard(this.title, this); event.stopPropagation();"` : '';
 
             return `
                 <div class="compare-section${collapsedClass}">
@@ -8738,119 +8505,39 @@
         // Build the complete comparison panel content
         function buildCompareContent(funcData, candidateFuncData, sourceVersion, targetVersion, identityMatch) {
             const targetData = candidateFuncData || funcData;
+            const metrics = [
+                ['Instructions', 'instruction_counts'],
+                ['Basic blocks', 'basic_block_counts'],
+                ['Complexity', 'cyclomatic_complexity'],
+                ['Calls made', 'callee_counts'],
+                ['Calls received', 'caller_counts'],
+                ['Stack frame', 'stack_frame_sizes'],
+                ['Parameters', 'param_counts'],
+                ['Strings', 'string_counts']
+            ];
 
-            // Check if detailed data is available
-            const hasSourceDetails = funcData._detailsLoaded;
-            const hasTargetDetails = targetData._detailsLoaded;
-            const hasDetailedData = hasSourceDetails && hasTargetDetails;
-
-            // Extract all values for source with graceful degradation
-            const sourceSize = funcData.sizes?.[sourceVersion] || (hasSourceDetails ? null : 'N/A');
-            const sourceInstrCount = funcData.instructions?.[sourceVersion]?.length || (hasSourceDetails ? 0 : 'N/A');
-            const sourceCalleeCount = funcData.callees?.[sourceVersion]?.length || (hasSourceDetails ? 0 : 'N/A');
-            const sourceStringCount = funcData.strings?.[sourceVersion]?.length || (hasSourceDetails ? 0 : 'N/A');
-            const sourceConstCount = funcData.constants?.[sourceVersion]?.length || (hasSourceDetails ? 0 : 'N/A');
-            const sourceGlobalCount = funcData.globals?.[sourceVersion]?.length || (hasSourceDetails ? 0 : 'N/A');
-
-            // Extract all values for target with graceful degradation
-            const targetSize = targetData.sizes?.[targetVersion] || (hasTargetDetails ? null : 'N/A');
-            const targetInstrCount = targetData.instructions?.[targetVersion]?.length || (hasTargetDetails ? 0 : 'N/A');
-            const targetCalleeCount = targetData.callees?.[targetVersion]?.length || (hasTargetDetails ? 0 : 'N/A');
-            const targetStringCount = targetData.strings?.[targetVersion]?.length || (hasTargetDetails ? 0 : 'N/A');
-            const targetConstCount = targetData.constants?.[targetVersion]?.length || (hasTargetDetails ? 0 : 'N/A');
-            const targetGlobalCount = targetData.globals?.[targetVersion]?.length || (hasTargetDetails ? 0 : 'N/A');
-
-            // Build structural counts section (Size and Instructions only - other counts shown in section headers)
-            const countsRows =
-                renderCompareRow(sourceSize, 'Size (bytes)', targetSize, getMatchType(sourceSize, targetSize, 0.15)) +
-                renderCompareRow(sourceInstrCount, 'Instructions', targetInstrCount, getMatchType(sourceInstrCount, targetInstrCount, 0.15));
-
-            // Count matches for summary
-            let matchedCounts = 0;
-            if (sourceSize === targetSize) matchedCounts++;
-            if (sourceInstrCount === targetInstrCount) matchedCounts++;
-
-            // Get arrays for list sections with graceful degradation
-            const sourceCallees = funcData.callees?.[sourceVersion] || (hasSourceDetails ? [] : null);
-            const targetCallees = targetData.callees?.[targetVersion] || (hasTargetDetails ? [] : null);
-            const sourceCallers = funcData.callers?.[sourceVersion] || (hasSourceDetails ? [] : null);
-            const targetCallers = targetData.callers?.[targetVersion] || (hasTargetDetails ? [] : null);
-            const sourceStrings = funcData.strings?.[sourceVersion] || (hasSourceDetails ? [] : null);
-            const targetStrings = targetData.strings?.[targetVersion] || (hasTargetDetails ? [] : null);
-            const sourceConstants = funcData.constants?.[sourceVersion] || (hasSourceDetails ? [] : null);
-            const targetConstants = targetData.constants?.[targetVersion] || (hasTargetDetails ? [] : null);
-            const sourceGlobals = funcData.globals?.[sourceVersion] || (hasSourceDetails ? [] : null);
-            const targetGlobals = targetData.globals?.[targetVersion] || (hasTargetDetails ? [] : null);
-            const sourceTags = funcData.tags?.[sourceVersion] || (hasSourceDetails ? [] : null);
-            const targetTags = targetData.tags?.[targetVersion] || (hasTargetDetails ? [] : null);
-
-            // Get hashes with graceful degradation
-            const sourceMnemonicHash = funcData.mnemonic_hashes?.[sourceVersion] || (hasSourceDetails ? '' : 'N/A');
-            const targetMnemonicHash = targetData.mnemonic_hashes?.[targetVersion] || (hasTargetDetails ? '' : 'N/A');
-
-            // Build content
-            let html = '';
-
-            // Add notice if detailed data is not available
-            if (!hasDetailedData) {
-                html += `
-                    <div class="compare-notice">
-                        <div class="compare-notice-icon">ℹ️</div>
-                        <div class="compare-notice-text">
-                            ${!hasSourceDetails && !hasTargetDetails ? 'Detailed comparison data not available for either version' :
-                              !hasSourceDetails ? `Detailed data not available for ${sourceVersion}` :
-                              `Detailed data not available for ${targetVersion}`}
-                            <br><small>Showing basic comparison with available data</small>
-                        </div>
-                    </div>
-                `;
+            let rows = '', known = 0, equal = 0;
+            for (const [label, field] of metrics) {
+                const source = funcData[field]?.[sourceVersion];
+                const target = targetData[field]?.[targetVersion];
+                const bothKnown = source !== undefined && target !== undefined;
+                if (bothKnown) {
+                    known++;
+                    if (source === target) equal++;
+                }
+                rows += renderCompareRow(source ?? 'N/A', label, target ?? 'N/A',
+                    bothKnown ? getMatchType(source, target, 0.15) : 'missing');
             }
+            let html = renderCompareSection('Structure', rows,
+                `<span class="match-count">${equal}</span>/${known} equal`, false);
 
-            // Structural Counts - with score alongside counts summary
-            const scoreInfo = identityMatch ? ` · ${identityMatch.score}%` : '';
-            const countsSummaryWithScore = `<span class="match-count">${matchedCounts}</span>/2 exact${scoreInfo}`;
-            html += renderCompareSection('Structural Counts', countsRows, countsSummaryWithScore, false);
-
-            // Section 2: Mnemonic Hash (only if we have hash data)
-            if (hasDetailedData && (sourceMnemonicHash !== 'N/A' || targetMnemonicHash !== 'N/A')) {
-                html += renderCompareHashSection('Mnemonic Hash', sourceMnemonicHash, targetMnemonicHash, false);
+            for (const [title, field] of [['Strings used', 'strings'], ['Global addresses used', 'globals']]) {
+                const source = funcData[field]?.[sourceVersion];
+                const target = targetData[field]?.[targetVersion];
+                if (source && target) {
+                    html += renderCompareListSection(title, source, target, false, field);
+                }
             }
-
-            // Section 3: Signature (only if we have detailed data)
-            if (hasDetailedData) {
-                html += renderCompareSignatureSection(funcData, targetData, false);
-            }
-
-            // Section 4: Callees (match by function name) - only if we have data
-            if (sourceCallees !== null && targetCallees !== null) {
-                html += renderCompareListSection('Callees', sourceCallees, targetCallees, false, 'callees');
-            }
-
-            // Section 5: Callers (match by function name) - only if we have data
-            if (sourceCallers !== null && targetCallers !== null) {
-                html += renderCompareListSection('Callers', sourceCallers, targetCallers, false, 'callers');
-            }
-
-            // Section 6: Strings (match by value with path normalization) - only if we have data
-            if (sourceStrings !== null && targetStrings !== null) {
-                html += renderCompareListSection('String References', sourceStrings, targetStrings, false, 'strings');
-            }
-
-            // Section 7: Constants (match by value) - only if we have data
-            if (sourceConstants !== null && targetConstants !== null) {
-                html += renderCompareListSection('Constants', sourceConstants, targetConstants, false, 'constants');
-            }
-
-            // Section 8: Globals (match by name) - only if we have data
-            if (sourceGlobals !== null && targetGlobals !== null) {
-                html += renderCompareListSection('Global References', sourceGlobals, targetGlobals, false, 'globals');
-            }
-
-            // Section 9: Tags - only if we have data
-            if (sourceTags !== null && targetTags !== null) {
-                html += renderCompareListSection('Function Tags', sourceTags, targetTags, false, 'default');
-            }
-
             return html;
         }
 
@@ -8979,7 +8666,13 @@
                 indexes: funcData.indexes || parseIndexToObject(funcData.index),
                 loop_count: funcData.loop_counts?.[sourceVersion],
                 stack_frame: funcData.stack_frame_sizes?.[sourceVersion] || 0,
-                instructions: funcData.instructions?.[sourceVersion] || []
+                instructions: funcData.instructions?.[sourceVersion] || [],
+                instruction_count: funcData.instruction_counts?.[sourceVersion],
+                stack_frame_size: funcData.stack_frame_sizes?.[sourceVersion],
+                callee_count: funcData.callee_counts?.[sourceVersion],
+                caller_count: funcData.caller_counts?.[sourceVersion],
+                string_count: funcData.string_counts?.[sourceVersion],
+                param_count: funcData.param_counts?.[sourceVersion]
             };
             const targetObj = {
                 size: targetData.sizes?.[version],
@@ -8991,7 +8684,13 @@
                 indexes: targetData.indexes || parseIndexToObject(targetData.index),
                 loop_count: targetData.loop_counts?.[version],
                 stack_frame: targetData.stack_frame_sizes?.[version] || 0,
-                instructions: targetData.instructions?.[version] || []
+                instructions: targetData.instructions?.[version] || [],
+                instruction_count: targetData.instruction_counts?.[version],
+                stack_frame_size: targetData.stack_frame_sizes?.[version],
+                callee_count: targetData.callee_counts?.[version],
+                caller_count: targetData.caller_counts?.[version],
+                string_count: targetData.string_counts?.[version],
+                param_count: targetData.param_counts?.[version]
             };
 
             // Calculate identity match score
@@ -9083,7 +8782,7 @@
                         const altName = alt.name.length > 20 ? alt.name.substring(0, 17) + '...' : alt.name;
                         alternateMatchesHtml += `
                             <button class="alternate-match-btn"
-                                    onclick="selectAlternateMatch('${canonicalId}', '${version}', '${sourceVersion}', '${alt.canonicalId}', '${alt.address}')"
+                                    onclick="selectAlternateMatch(${jsArg(canonicalId)}, '${version}', '${sourceVersion}', ${jsArg(alt.canonicalId)}, '${alt.address}')"
                                     title="${alt.name}&#10;Address: ${alt.address}&#10;Score: ${alt.score}%">
                                 <span class="alt-name">${escapeHtml(altName)}</span>
                                 <span class="alt-score ${altScoreClass}">${alt.score}%</span>
@@ -9098,41 +8797,25 @@
                 }
             }
 
-            // Check if detailed data is available for comparison
-            const needsDetailedData = !funcData._detailsLoaded || (candidateFuncData && !candidateFuncData._detailsLoaded);
-
-            // Build content with loading state if needed
-            let contentHtml = alternateMatchesHtml ? alternateMatchesHtml : '';
-
-            if (needsDetailedData) {
-                // Show loading state initially
-                contentHtml += `
-                    <div class="compare-loading">
-                        <div class="compare-loading-spinner">⟳</div>
-                        <div class="compare-loading-text">Loading detailed comparison data...</div>
-                    </div>
-                `;
-                document.getElementById('compareContent').innerHTML = contentHtml;
-
-                // Load detailed data and update content
-                loadDetailedFunctionData(canonicalId, currentFuncBaseName, version, sourceVersion)
-                    .then(() => {
-                        // Rebuild content with loaded data
-                        const updatedContentHtml = (alternateMatchesHtml ? alternateMatchesHtml : '') +
-                            buildCompareContent(funcData, candidateFuncData, sourceVersion, version, identityMatch);
-                        document.getElementById('compareContent').innerHTML = updatedContentHtml;
-                    })
-                    .catch(error => {
-                        console.error('Failed to load detailed comparison data:', error);
-                        // Show content with available data anyway
-                        const fallbackContentHtml = (alternateMatchesHtml ? alternateMatchesHtml : '') +
-                            buildCompareContent(funcData, candidateFuncData, sourceVersion, version, identityMatch);
-                        document.getElementById('compareContent').innerHTML = fallbackContentHtml;
-                    });
-            } else {
-                // Data already available, build content immediately
-                contentHtml += buildCompareContent(funcData, candidateFuncData, sourceVersion, version, identityMatch);
-                document.getElementById('compareContent').innerHTML = contentHtml;
+            const targetFunc = candidateFuncData || funcData;
+            const needsDetails = !funcData.strings?.[sourceVersion] || !targetFunc.strings?.[version];
+            const showContent = () => {
+                document.getElementById('compareContent').innerHTML = (alternateMatchesHtml || '') +
+                    buildCompareContent(funcData, candidateFuncData, sourceVersion, version, identityMatch);
+            };
+            showContent();
+            if (needsDetails) {
+                Promise.all([
+                    loadDetailedFunctionData(funcData, currentFuncData.filename, [sourceVersion]),
+                    loadDetailedFunctionData(targetFunc, currentFuncData.filename, [version])
+                ]).then(() => {
+                    // Skip if another comparison was opened while this one was loading
+                    if (currentComparisonData?.canonicalId === canonicalId &&
+                        currentComparisonData?.targetVersion === version) showContent();
+                }).catch(error => {
+                    console.error(error);
+                    showErrorToast('Could not load strings and globals');
+                });
             }
 
             // Show/hide action buttons based on whether it's a candidate
@@ -9287,7 +8970,7 @@
                     const isSelected = alt.canonicalId === altCanonicalId;
                     alternateMatchesHtml += `
                         <button class="alternate-match-btn ${isSelected ? 'selected' : ''}"
-                                onclick="selectAlternateMatch('${sourceCanonicalId}', '${targetVersion}', '${sourceVersion}', '${alt.canonicalId}', '${alt.address}')"
+                                onclick="selectAlternateMatch(${jsArg(sourceCanonicalId)}, '${targetVersion}', '${sourceVersion}', ${jsArg(alt.canonicalId)}, '${alt.address}')"
                                 title="${alt.name}&#10;Address: ${alt.address}&#10;Score: ${alt.score}%">
                             <span class="alt-name">${escapeHtml(altDisplayName)}</span>
                             <span class="alt-score ${altScoreClass}">${alt.score}%</span>
@@ -9383,7 +9066,7 @@
 
             if (displayAddr) {
                 // Confirmed address - clickable for comparison
-                return `<td class="addr-cell" onclick="showComparePanel('${canonicalId}', '${version}', '${sourceVersion}', false)" style="cursor:pointer;" title="Click to compare">${displayAddr}</td>`;
+                return `<td class="addr-cell" onclick="showComparePanel(${jsArg(canonicalId)}, '${version}', '${sourceVersion}', false)" style="cursor:pointer;" title="Click to compare">${displayAddr}</td>`;
             }
 
             // Check for candidate
@@ -9407,52 +9090,11 @@
                 const confidenceTitle = `Candidate (${(confidence * 100).toFixed(0)}% confidence, ${candidate.method})`;
 
                 // Use sourceVersion parameter instead of candidate.source
-                return `<td class="${cellClass}" onclick="showComparePanel('${canonicalId}', '${version}', '${sourceVersion}', true)" title="${confidenceTitle}">${candAddr}</td>`;
+                return `<td class="${cellClass}" onclick="showComparePanel(${jsArg(canonicalId)}, '${version}', '${sourceVersion}', true)" title="${confidenceTitle}">${candAddr}</td>`;
             }
 
             // Empty cell
             return '<td class="addr-cell missing">—</td>';
-        }
-
-        // Tab Management Functions
-        let currentTab = 'comparison';
-
-        function switchTab(tabName) {
-            // Deactivate all tabs
-            document.querySelectorAll('.tab-button').forEach(button => {
-                button.classList.remove('active');
-            });
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.remove('active');
-            });
-
-            // Activate selected tab
-            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
-            document.getElementById(`${tabName}Tab`).classList.add('active');
-
-            currentTab = tabName;
-
-            // Load tab-specific content if file is selected
-            if (selectedFile) {
-                loadTabContent(tabName, selectedFile);
-            }
-        }
-
-        function loadTabContent(tabName, fileInfo) {
-            switch (tabName) {
-                case 'comparison':
-                    loadComparisonTab(fileInfo);
-                    break;
-                case 'assembly':
-                    loadAssemblyTab(fileInfo);
-                    break;
-                case 'documentation':
-                    loadDocumentationTab(fileInfo);
-                    break;
-                case 'community':
-                    loadCommunityTab(fileInfo);
-                    break;
-            }
         }
 
         function loadComparisonTab(fileInfo) {
@@ -9460,956 +9102,6 @@
             const panel = document.getElementById('comparisonPanel');
             renderDetailsInPanel(panel, fileInfo);
         }
-
-        function loadAssemblyTab(fileInfo) {
-            const panel = document.getElementById('assemblyPanel');
-            panel.innerHTML = `
-                <div class="assembly-container">
-                    <div class="assembly-header">
-                        <h3>Static Analysis - ${fileInfo.name}</h3>
-                        <div class="assembly-controls">
-                            <button class="assembly-btn" onclick="refreshAssembly('${fileInfo.md5}')">🔄 Refresh</button>
-                            <button class="assembly-btn" onclick="exportAssembly()">💾 Export</button>
-                            <select class="assembly-select" id="functionSelect" onchange="loadFunctionAssembly(this.value, '${fileInfo.md5}')">
-                                <option value="">Select function...</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="assembly-content">
-                        <div class="loading-placeholder">
-                            <div class="loading-icon">🔧</div>
-                            <div class="loading-text">Loading Ghidra MCP analysis...</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            // Load assembly data from Ghidra MCP
-            loadGhidraAssemblyData(fileInfo);
-        }
-
-        async function loadGhidraAssemblyData(fileInfo) {
-            try {
-                // First check if the binary is already loaded in Ghidra MCP
-                const healthResponse = await fetch('http://localhost:8089/health');
-                if (!healthResponse.ok) {
-                    throw new Error('Ghidra MCP service unavailable');
-                }
-
-                const healthData = await healthResponse.json();
-                console.log('Ghidra MCP Status:', healthData);
-
-                // Load program metadata and functions
-                await loadGhidraProgram(fileInfo);
-
-            } catch (error) {
-                console.error('Error loading Ghidra assembly data:', error);
-                const panel = document.getElementById('assemblyPanel');
-                const content = panel.querySelector('.assembly-content');
-                content.innerHTML = `
-                    <div class="error-placeholder">
-                        <div class="error-icon">⚠️</div>
-                        <div class="error-text">Failed to connect to Ghidra MCP</div>
-                        <div class="error-detail">${error.message}</div>
-                        <button class="retry-btn" onclick="refreshAssembly('${fileInfo.md5}')">Retry</button>
-                    </div>
-                `;
-            }
-        }
-
-        async function loadGhidraProgram(fileInfo) {
-            // For now, we'll work with already analyzed functions from BSim database
-            // In a full implementation, we'd load the binary file into Ghidra MCP first
-
-            const content = document.querySelector('#assemblyPanel .assembly-content');
-
-            // Fetch functions for this executable from BSim
-            // For now, simulate with mock data since we don't have the API endpoint
-            const functions = await getMockFunctionData(fileInfo.md5);
-
-            // Populate function selector
-            const functionSelect = document.getElementById('functionSelect');
-            functions.forEach(func => {
-                const option = document.createElement('option');
-                option.value = func.address;
-                option.textContent = `${func.name} (0x${func.address.toString(16)})`;
-                functionSelect.appendChild(option);
-            });
-
-            // Show function overview
-            content.innerHTML = `
-                <div class="assembly-overview">
-                    <div class="assembly-stats">
-                        <div class="stat-item">
-                            <span class="stat-label">Functions Found:</span>
-                            <span class="stat-value">${functions.length}</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Binary:</span>
-                            <span class="stat-value">${fileInfo.name}</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Architecture:</span>
-                            <span class="stat-value">${fileInfo.architecture || 'x86'}</span>
-                        </div>
-                    </div>
-                    <div class="function-list">
-                        <h4>Available Functions:</h4>
-                        <div class="function-grid">
-                            ${functions.slice(0, 20).map(func => `
-                                <div class="function-item" onclick="loadFunctionAssembly('${func.address}', '${fileInfo.md5}')">
-                                    <div class="function-name">${func.name}</div>
-                                    <div class="function-address">0x${func.address.toString(16)}</div>
-                                </div>
-                            `).join('')}
-                        </div>
-                        ${functions.length > 20 ? `<div class="more-functions">... and ${functions.length - 20} more functions</div>` : ''}
-                    </div>
-                </div>
-            `;
-        }
-
-        async function loadFunctionAssembly(address, md5) {
-            if (!address) return;
-
-            const content = document.querySelector('#assemblyPanel .assembly-content');
-            content.innerHTML = `
-                <div class="loading-placeholder">
-                    <div class="loading-icon">🔧</div>
-                    <div class="loading-text">Loading function assembly...</div>
-                </div>
-            `;
-
-            try {
-                // Try to get assembly from Ghidra MCP
-                // For now, we'll simulate with placeholder data since we need the binary loaded
-                const response = await fetch(`http://localhost:8089/decompile_function?address=0x${address.toString(16)}`);
-
-                if (response.ok) {
-                    const decompiled = await response.json();
-                    displayAssemblyData(decompiled, address);
-                } else {
-                    // Fallback to BSim data if Ghidra MCP doesn't have the program loaded
-                    displayBSimAssemblyPlaceholder(address, md5);
-                }
-
-            } catch (error) {
-                console.error('Error loading function assembly:', error);
-                displayBSimAssemblyPlaceholder(address, md5);
-            }
-        }
-
-        function displayAssemblyData(data, address) {
-            const content = document.querySelector('#assemblyPanel .assembly-content');
-            content.innerHTML = `
-                <div class="assembly-view">
-                    <div class="assembly-header">
-                        <h4>Function at 0x${address.toString(16)}</h4>
-                    </div>
-                    <div class="assembly-sections">
-                        <div class="assembly-section">
-                            <h5>📋 Decompiled Code</h5>
-                            <pre class="code-block">${data.decompiled_code || 'No decompiled code available'}</pre>
-                        </div>
-                        <div class="assembly-section">
-                            <h5>⚙️ Assembly Instructions</h5>
-                            <pre class="code-block">${data.assembly || 'No assembly available'}</pre>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function displayBSimAssemblyPlaceholder(address, md5) {
-            const content = document.querySelector('#assemblyPanel .assembly-content');
-            content.innerHTML = `
-                <div class="assembly-placeholder">
-                    <div class="placeholder-icon">📝</div>
-                    <h4>Function Analysis Available</h4>
-                    <p>Function at address 0x${address.toString(16)} found in BSim database.</p>
-                    <div class="assembly-actions">
-                        <button class="assembly-btn" onclick="loadIntoGhidra('${md5}', '${address}')">
-                            🔧 Load into Ghidra MCP
-                        </button>
-                        <button class="assembly-btn" onclick="viewBSimData('${address}', '${md5}')">
-                            📊 View BSim Data
-                        </button>
-                    </div>
-                    <div class="assembly-note">
-                        <strong>Note:</strong> To view full disassembly and decompiled code, the binary needs to be loaded into Ghidra MCP.
-                    </div>
-                </div>
-            `;
-        }
-
-        function refreshAssembly(md5) {
-            const fileInfo = { md5, name: 'Selected Binary' }; // Simplified for refresh
-            loadGhidraAssemblyData(fileInfo);
-        }
-
-        function exportAssembly() {
-            alert('Export functionality will export current assembly view to various formats');
-        }
-
-        function loadIntoGhidra(md5, address) {
-            alert('Loading binary into Ghidra MCP - This would integrate with the binary file loading system');
-        }
-
-        function viewBSimData(address, md5) {
-            alert('Viewing BSim metadata for function - This would show BSim analysis results');
-        }
-
-        async function getMockFunctionData(md5) {
-            // Mock function data based on BSim database structure
-            const commonFunctions = [
-                { address: 0x401000, name: 'WinMain' },
-                { address: 0x401060, name: 'InitializeEngine' },
-                { address: 0x4010A0, name: 'GameLoop' },
-                { address: 0x401120, name: 'ProcessInput' },
-                { address: 0x401180, name: 'UpdateGameState' },
-                { address: 0x4011E0, name: 'RenderFrame' },
-                { address: 0x401240, name: 'LoadTextures' },
-                { address: 0x4012A0, name: 'CreatePlayer' },
-                { address: 0x401300, name: 'SpawnMonster' },
-                { address: 0x401360, name: 'CheckCollision' },
-                { address: 0x4013C0, name: 'CalculateDamage' },
-                { address: 0x401420, name: 'UpdateInventory' },
-                { address: 0x401480, name: 'SaveGame' },
-                { address: 0x4014E0, name: 'LoadGame' },
-                { address: 0x401540, name: 'NetworkUpdate' },
-                { address: 0x4015A0, name: 'CleanupResources' }
-            ];
-
-            // Simulate network delay
-            await new Promise(resolve => setTimeout(resolve, 500));
-
-            return commonFunctions;
-        }
-
-        function loadDocumentationTab(fileInfo) {
-            const panel = document.getElementById('documentationPanel');
-            panel.innerHTML = `
-                <div class="documentation-container">
-                    <div class="doc-header">
-                        <h3>AI Documentation - ${fileInfo.name}</h3>
-                        <div class="doc-controls">
-                            <button class="doc-btn" onclick="generateDocs('${fileInfo.md5}', '${fileInfo.name}')">✨ Generate</button>
-                            <button class="doc-btn" onclick="exportDocs()">💾 Export</button>
-                            <select class="doc-model-select" id="modelSelect">
-                                <option value="claude-sonnet">Claude Sonnet (Recommended)</option>
-                                <option value="claude-haiku">Claude Haiku (Fast)</option>
-                                <option value="openai-gpt4">GPT-4 (Alternative)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="doc-content">
-                        <div class="doc-placeholder">
-                            <div class="doc-icon">🤖</div>
-                            <h4>AI-Generated Documentation</h4>
-                            <p>Generate comprehensive documentation using advanced AI models</p>
-                            <div class="doc-features">
-                                <div class="feature-item">✨ Function analysis and documentation</div>
-                                <div class="feature-item">🔍 Code structure explanation</div>
-                                <div class="feature-item">📊 Cross-reference generation</div>
-                                <div class="feature-item">🎯 Context-aware insights</div>
-                            </div>
-                            <button class="generate-btn" onclick="generateDocumentation('${fileInfo.md5}', '${fileInfo.name}')">
-                                🚀 Start AI Documentation
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            // Check AI orchestration service status
-            checkAIServiceStatus();
-        }
-
-        async function checkAIServiceStatus() {
-            try {
-                const response = await fetch('http://localhost:8092/health');
-                const status = await response.json();
-
-                if (status.status === 'healthy') {
-                    console.log('AI Orchestration service is healthy:', status);
-                    updateAIServiceIndicator(true);
-                } else {
-                    updateAIServiceIndicator(false);
-                }
-            } catch (error) {
-                console.error('AI Orchestration service unavailable:', error);
-                updateAIServiceIndicator(false);
-            }
-        }
-
-        function updateAIServiceIndicator(isHealthy) {
-            const docContent = document.querySelector('#documentationPanel .doc-content');
-            if (!docContent) return;
-
-            const statusIndicator = document.createElement('div');
-            statusIndicator.className = 'ai-status-indicator';
-            statusIndicator.innerHTML = `
-                <div class="status-icon ${isHealthy ? 'healthy' : 'unhealthy'}">
-                    ${isHealthy ? '🟢' : '🔴'}
-                </div>
-                <span class="status-text">
-                    AI Service: ${isHealthy ? 'Connected' : 'Unavailable'}
-                </span>
-            `;
-
-            // Insert at the top of doc-content
-            docContent.insertBefore(statusIndicator, docContent.firstChild);
-        }
-
-        async function generateDocumentation(md5, name) {
-            const content = document.querySelector('#documentationPanel .doc-content');
-            const modelSelect = document.getElementById('modelSelect');
-            const selectedModel = modelSelect ? modelSelect.value : 'claude-sonnet';
-
-            // Show loading state
-            content.innerHTML = `
-                <div class="doc-loading">
-                    <div class="loading-spinner">🔄</div>
-                    <h4>Generating AI Documentation</h4>
-                    <div class="loading-steps">
-                        <div class="step active">📊 Analyzing binary structure...</div>
-                        <div class="step">🤖 Invoking ${selectedModel}...</div>
-                        <div class="step">📝 Generating comprehensive docs...</div>
-                        <div class="step">✨ Finalizing documentation...</div>
-                    </div>
-                    <div class="loading-progress">
-                        <div class="progress-bar"></div>
-                    </div>
-                </div>
-            `;
-
-            // Simulate progress animation
-            animateDocumentationProgress();
-
-            try {
-                // Prepare analysis request
-                const analysisRequest = {
-                    binary_md5: md5,
-                    binary_name: name,
-                    model: selectedModel,
-                    analysis_type: 'comprehensive',
-                    include_functions: true,
-                    include_structure: true,
-                    include_cross_refs: true
-                };
-
-                // Call AI orchestration service
-                const response = await fetch('http://localhost:8092/analyze/documentation', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(analysisRequest)
-                });
-
-                if (response.ok) {
-                    const documentation = await response.json();
-                    displayGeneratedDocumentation(documentation);
-                } else {
-                    throw new Error(`AI service error: ${response.statusText}`);
-                }
-
-            } catch (error) {
-                console.error('Error generating documentation:', error);
-                showDocumentationError(error.message);
-            }
-        }
-
-        function animateDocumentationProgress() {
-            const steps = document.querySelectorAll('.loading-steps .step');
-            const progressBar = document.querySelector('.progress-bar');
-            let currentStep = 0;
-
-            const progressInterval = setInterval(() => {
-                if (currentStep < steps.length) {
-                    if (currentStep > 0) {
-                        steps[currentStep - 1].classList.remove('active');
-                        steps[currentStep - 1].classList.add('completed');
-                    }
-                    steps[currentStep].classList.add('active');
-
-                    if (progressBar) {
-                        progressBar.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
-                    }
-
-                    currentStep++;
-                } else {
-                    clearInterval(progressInterval);
-                }
-            }, 1500);
-
-            return progressInterval;
-        }
-
-        function displayGeneratedDocumentation(docs) {
-            const content = document.querySelector('#documentationPanel .doc-content');
-
-            content.innerHTML = `
-                <div class="doc-results">
-                    <div class="doc-summary">
-                        <h4>📋 Documentation Summary</h4>
-                        <div class="summary-stats">
-                            <div class="stat-item">
-                                <span class="stat-label">Functions Documented:</span>
-                                <span class="stat-value">${docs.function_count || 0}</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-label">Coverage:</span>
-                                <span class="stat-value">${docs.coverage_percentage || 'N/A'}%</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-label">Model Used:</span>
-                                <span class="stat-value">${docs.model_used || 'Unknown'}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="doc-sections">
-                        <div class="doc-section">
-                            <div class="section-header" onclick="toggleSection('overview')">
-                                <h5>🔍 Binary Overview</h5>
-                                <span class="toggle-icon">▼</span>
-                            </div>
-                            <div class="section-content" id="overview">
-                                <pre class="doc-text">${docs.overview || 'No overview available'}</pre>
-                            </div>
-                        </div>
-
-                        <div class="doc-section">
-                            <div class="section-header" onclick="toggleSection('architecture')">
-                                <h5>🏗️ Architecture Analysis</h5>
-                                <span class="toggle-icon">▼</span>
-                            </div>
-                            <div class="section-content" id="architecture">
-                                <pre class="doc-text">${docs.architecture || 'No architecture analysis available'}</pre>
-                            </div>
-                        </div>
-
-                        <div class="doc-section">
-                            <div class="section-header" onclick="toggleSection('functions')">
-                                <h5>⚙️ Key Functions</h5>
-                                <span class="toggle-icon">▼</span>
-                            </div>
-                            <div class="section-content" id="functions">
-                                <div class="function-docs">
-                                    ${docs.key_functions ? docs.key_functions.map(func => `
-                                        <div class="function-doc-item">
-                                            <div class="function-header">
-                                                <span class="function-name">${func.name}</span>
-                                                <span class="function-address">0x${func.address}</span>
-                                            </div>
-                                            <div class="function-description">${func.description}</div>
-                                        </div>
-                                    `).join('') : 'No function documentation available'}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="doc-section">
-                            <div class="section-header" onclick="toggleSection('insights')">
-                                <h5>💡 AI Insights</h5>
-                                <span class="toggle-icon">▼</span>
-                            </div>
-                            <div class="section-content" id="insights">
-                                <pre class="doc-text">${docs.insights || 'No insights available'}</pre>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="doc-actions">
-                        <button class="doc-btn" onclick="regenerateDocumentation('${docs.binary_md5}', '${docs.binary_name}')">
-                            🔄 Regenerate
-                        </button>
-                        <button class="doc-btn" onclick="exportDocumentation()">
-                            💾 Export Documentation
-                        </button>
-                        <button class="doc-btn" onclick="shareDocumentation()">
-                            🔗 Share
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function showDocumentationError(errorMessage) {
-            const content = document.querySelector('#documentationPanel .doc-content');
-
-            content.innerHTML = `
-                <div class="doc-error">
-                    <div class="error-icon">⚠️</div>
-                    <h4>Documentation Generation Failed</h4>
-                    <div class="error-message">${errorMessage}</div>
-                    <div class="error-suggestions">
-                        <p><strong>Possible solutions:</strong></p>
-                        <ul>
-                            <li>Check AI Orchestration service is running (port 8092)</li>
-                            <li>Verify API keys are configured in environment</li>
-                            <li>Ensure binary data is available in BSim database</li>
-                            <li>Try a different AI model</li>
-                        </ul>
-                    </div>
-                    <div class="error-actions">
-                        <button class="doc-btn" onclick="checkAIServiceStatus()">
-                            🔍 Check Service Status
-                        </button>
-                        <button class="doc-btn" onclick="loadDocumentationTab({md5: '${md5}', name: '${name}'})">
-                            🔄 Retry
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function toggleSection(sectionId) {
-            const content = document.getElementById(sectionId);
-            const icon = content.parentElement.querySelector('.toggle-icon');
-
-            if (content.style.display === 'none') {
-                content.style.display = 'block';
-                icon.textContent = '▼';
-            } else {
-                content.style.display = 'none';
-                icon.textContent = '▶';
-            }
-        }
-
-        function generateDocs(md5, name) {
-            generateDocumentation(md5, name);
-        }
-
-        function exportDocs() {
-            alert('Export documentation to PDF, Markdown, or HTML formats');
-        }
-
-        function regenerateDocumentation(md5, name) {
-            generateDocumentation(md5, name);
-        }
-
-        function exportDocumentation() {
-            alert('Exporting documentation - this would save the generated docs in various formats');
-        }
-
-        function shareDocumentation() {
-            alert('Sharing documentation - this would generate shareable links or export options');
-        }
-
-        function loadCommunityTab(fileInfo) {
-            const panel = document.getElementById('communityPanel');
-            panel.innerHTML = `
-                <div class="community-container">
-                    <div class="community-header">
-                        <h3>Community Knowledge - ${fileInfo.name}</h3>
-                        <div class="community-controls">
-                            <button class="community-btn" onclick="refreshCommunity('${fileInfo.md5}')">🔄 Refresh</button>
-                            <button class="community-btn" onclick="searchCommunity()">🔍 Search</button>
-                            <input type="text" class="community-search" id="communitySearch" placeholder="Search community knowledge..." onchange="filterCommunityData(this.value)">
-                        </div>
-                    </div>
-                    <div class="community-content">
-                        <div class="loading-placeholder">
-                            <div class="loading-icon">🌐</div>
-                            <div class="loading-text">Loading community insights...</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            // Load community knowledge from GitHub mining service
-            loadCommunityKnowledge(fileInfo);
-        }
-
-        async function loadCommunityKnowledge(fileInfo) {
-            try {
-                // Check GitHub mining service status
-                const healthResponse = await fetch('http://localhost:8094/health');
-                if (!healthResponse.ok) {
-                    throw new Error('GitHub mining service unavailable');
-                }
-
-                const healthData = await healthResponse.json();
-                console.log('GitHub Mining Service Status:', healthData);
-
-                // Load community data
-                await loadGitHubMiningData(fileInfo);
-
-            } catch (error) {
-                console.error('Error loading community knowledge:', error);
-                showCommunityError(error.message, fileInfo);
-            }
-        }
-
-        async function loadGitHubMiningData(fileInfo) {
-            const content = document.querySelector('#communityPanel .community-content');
-
-            try {
-                // Query GitHub mining service for community knowledge
-                const response = await fetch(`http://localhost:8094/community/knowledge/${fileInfo.md5}`, {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    }
-                });
-
-                if (response.ok) {
-                    const communityData = await response.json();
-                    displayCommunityKnowledge(communityData, fileInfo);
-                } else {
-                    // Fallback to mock data if service doesn't have specific data
-                    const mockData = await generateMockCommunityData(fileInfo);
-                    displayCommunityKnowledge(mockData, fileInfo);
-                }
-
-            } catch (error) {
-                console.error('Error fetching community data:', error);
-                const mockData = await generateMockCommunityData(fileInfo);
-                displayCommunityKnowledge(mockData, fileInfo);
-            }
-        }
-
-        function displayCommunityKnowledge(data, fileInfo) {
-            const content = document.querySelector('#communityPanel .community-content');
-
-            content.innerHTML = `
-                <div class="community-overview">
-                    <div class="community-stats">
-                        <div class="stat-grid">
-                            <div class="stat-item">
-                                <div class="stat-icon">📚</div>
-                                <div class="stat-info">
-                                    <div class="stat-value">${data.sources?.length || 0}</div>
-                                    <div class="stat-label">Sources Found</div>
-                                </div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-icon">⭐</div>
-                                <div class="stat-info">
-                                    <div class="stat-value">${data.total_stars || 0}</div>
-                                    <div class="stat-label">Total Stars</div>
-                                </div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-icon">🔍</div>
-                                <div class="stat-info">
-                                    <div class="stat-value">${data.functions_documented || 0}</div>
-                                    <div class="stat-label">Functions Documented</div>
-                                </div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-icon">🏆</div>
-                                <div class="stat-info">
-                                    <div class="stat-value">${data.trust_score || 0}%</div>
-                                    <div class="stat-label">Trust Score</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="community-sections">
-                        <div class="community-section">
-                            <div class="section-header" onclick="toggleCommunitySection('repositories')">
-                                <h4>📂 Related Repositories</h4>
-                                <span class="toggle-icon">▼</span>
-                            </div>
-                            <div class="section-content" id="repositories">
-                                <div class="repo-grid">
-                                    ${data.repositories ? data.repositories.map(repo => `
-                                        <div class="repo-card">
-                                            <div class="repo-header">
-                                                <div class="repo-name">
-                                                    <a href="${repo.url}" target="_blank">${repo.name}</a>
-                                                </div>
-                                                <div class="repo-stats">
-                                                    <span class="repo-stars">⭐ ${repo.stars || 0}</span>
-                                                    <span class="repo-forks">🍴 ${repo.forks || 0}</span>
-                                                </div>
-                                            </div>
-                                            <div class="repo-description">${repo.description || 'No description available'}</div>
-                                            <div class="repo-relevance">
-                                                <div class="relevance-bar">
-                                                    <div class="relevance-fill" style="width: ${repo.relevance || 0}%"></div>
-                                                </div>
-                                                <span class="relevance-text">${repo.relevance || 0}% relevant</span>
-                                            </div>
-                                            <div class="repo-tags">
-                                                ${repo.topics ? repo.topics.map(topic => `<span class="repo-tag">${topic}</span>`).join('') : ''}
-                                            </div>
-                                        </div>
-                                    `).join('') : '<div class="no-data">No repositories found</div>'}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="community-section">
-                            <div class="section-header" onclick="toggleCommunitySection('insights')">
-                                <h4>💡 Community Insights</h4>
-                                <span class="toggle-icon">▼</span>
-                            </div>
-                            <div class="section-content" id="insights">
-                                <div class="insights-grid">
-                                    ${data.insights ? data.insights.map(insight => `
-                                        <div class="insight-card">
-                                            <div class="insight-header">
-                                                <div class="insight-type">${insight.type || 'General'}</div>
-                                                <div class="insight-confidence">${insight.confidence || 0}% confidence</div>
-                                            </div>
-                                            <div class="insight-content">${insight.content || 'No insight available'}</div>
-                                            <div class="insight-sources">
-                                                Sources: ${insight.source_count || 0} repositories
-                                            </div>
-                                        </div>
-                                    `).join('') : '<div class="no-data">No community insights available</div>'}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="community-section">
-                            <div class="section-header" onclick="toggleCommunitySection('functions')">
-                                <h4>⚙️ Function Knowledge</h4>
-                                <span class="toggle-icon">▼</span>
-                            </div>
-                            <div class="section-content" id="functions">
-                                <div class="function-knowledge-grid">
-                                    ${data.function_knowledge ? data.function_knowledge.map(func => `
-                                        <div class="function-knowledge-item">
-                                            <div class="function-knowledge-header">
-                                                <div class="function-name">${func.name || 'Unknown'}</div>
-                                                <div class="function-address">0x${func.address || '000000'}</div>
-                                            </div>
-                                            <div class="function-community-desc">${func.community_description || 'No community description'}</div>
-                                            <div class="function-sources">
-                                                <span class="sources-label">Found in:</span>
-                                                <div class="sources-list">
-                                                    ${func.sources ? func.sources.map(source => `
-                                                        <a href="${source.url}" target="_blank" class="source-link">${source.name}</a>
-                                                    `).join('') : 'No sources'}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    `).join('') : '<div class="no-data">No function knowledge available</div>'}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="community-section">
-                            <div class="section-header" onclick="toggleCommunitySection('discussions')">
-                                <h4>💬 Community Discussions</h4>
-                                <span class="toggle-icon">▼</span>
-                            </div>
-                            <div class="section-content" id="discussions">
-                                <div class="discussions-list">
-                                    ${data.discussions ? data.discussions.map(discussion => `
-                                        <div class="discussion-item">
-                                            <div class="discussion-header">
-                                                <div class="discussion-title">
-                                                    <a href="${discussion.url}" target="_blank">${discussion.title}</a>
-                                                </div>
-                                                <div class="discussion-meta">
-                                                    <span class="discussion-date">${discussion.date}</span>
-                                                    <span class="discussion-platform">${discussion.platform}</span>
-                                                </div>
-                                            </div>
-                                            <div class="discussion-preview">${discussion.preview || 'No preview available'}</div>
-                                            <div class="discussion-stats">
-                                                <span class="discussion-replies">💬 ${discussion.replies || 0} replies</span>
-                                                <span class="discussion-relevance">🎯 ${discussion.relevance || 0}% relevant</span>
-                                            </div>
-                                        </div>
-                                    `).join('') : '<div class="no-data">No discussions found</div>'}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function showCommunityError(errorMessage, fileInfo) {
-            const content = document.querySelector('#communityPanel .community-content');
-
-            content.innerHTML = `
-                <div class="community-error">
-                    <div class="error-icon">⚠️</div>
-                    <h4>Community Knowledge Unavailable</h4>
-                    <div class="error-message">${errorMessage}</div>
-                    <div class="error-suggestions">
-                        <p><strong>Possible solutions:</strong></p>
-                        <ul>
-                            <li>Check GitHub Mining service is running (port 8094)</li>
-                            <li>Verify GitHub API token is configured</li>
-                            <li>Ensure network connectivity to GitHub</li>
-                            <li>Wait for initial community data mining to complete</li>
-                        </ul>
-                    </div>
-                    <div class="error-actions">
-                        <button class="community-btn" onclick="loadCommunityKnowledge({md5: '${fileInfo.md5}', name: '${fileInfo.name}'})">
-                            🔄 Retry Loading
-                        </button>
-                        <button class="community-btn" onclick="triggerCommunityMining('${fileInfo.md5}')">
-                            🚀 Start Mining
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        async function generateMockCommunityData(fileInfo) {
-            // Generate realistic mock data for development
-            await new Promise(resolve => setTimeout(resolve, 800));
-
-            return {
-                sources: [
-                    { name: 'DiabloEvolution', url: 'https://github.com/user/DiabloEvolution' },
-                    { name: 'D2ModdingTools', url: 'https://github.com/user/D2ModdingTools' },
-                    { name: 'D2Reverse', url: 'https://github.com/user/D2Reverse' }
-                ],
-                total_stars: 1247,
-                functions_documented: 89,
-                trust_score: 87,
-                repositories: [
-                    {
-                        name: 'DiabloEvolution',
-                        url: 'https://github.com/user/DiabloEvolution',
-                        description: 'Complete Diablo II reverse engineering and modding toolkit',
-                        stars: 456,
-                        forks: 78,
-                        relevance: 95,
-                        topics: ['diablo2', 'reverse-engineering', 'modding']
-                    },
-                    {
-                        name: 'D2ModdingTools',
-                        url: 'https://github.com/user/D2ModdingTools',
-                        description: 'Collection of tools for Diablo II modification',
-                        stars: 234,
-                        forks: 45,
-                        relevance: 82,
-                        topics: ['diablo2', 'tools', 'modding']
-                    },
-                    {
-                        name: 'D2Reverse',
-                        url: 'https://github.com/user/D2Reverse',
-                        description: 'Diablo II binary analysis and documentation',
-                        stars: 567,
-                        forks: 123,
-                        relevance: 90,
-                        topics: ['diablo2', 'reverse-engineering', 'analysis']
-                    }
-                ],
-                insights: [
-                    {
-                        type: 'Architecture',
-                        content: 'Community analysis suggests this binary uses a custom message dispatch system for game events.',
-                        confidence: 89,
-                        source_count: 3
-                    },
-                    {
-                        type: 'Performance',
-                        content: 'Multiple sources indicate critical performance bottlenecks in the rendering pipeline functions.',
-                        confidence: 76,
-                        source_count: 5
-                    }
-                ],
-                function_knowledge: [
-                    {
-                        name: 'GameLoop',
-                        address: '4010A0',
-                        community_description: 'Main game loop handling input, update, and render phases. Critical for understanding game timing.',
-                        sources: [
-                            { name: 'DiabloEvolution', url: 'https://github.com/user/DiabloEvolution' },
-                            { name: 'D2Reverse', url: 'https://github.com/user/D2Reverse' }
-                        ]
-                    },
-                    {
-                        name: 'ProcessInput',
-                        address: '401120',
-                        community_description: 'Handles all keyboard and mouse input processing. Contains anti-cheat validation.',
-                        sources: [
-                            { name: 'D2ModdingTools', url: 'https://github.com/user/D2ModdingTools' }
-                        ]
-                    }
-                ],
-                discussions: [
-                    {
-                        title: 'Understanding D2Game.dll message dispatch system',
-                        url: 'https://forums.example.com/discussion/1234',
-                        platform: 'Forum',
-                        date: '2024-01-15',
-                        preview: 'Deep dive into how Diablo II handles inter-module communication...',
-                        replies: 23,
-                        relevance: 92
-                    },
-                    {
-                        title: 'Reverse engineering the inventory system',
-                        url: 'https://reddit.com/r/diablo2/discussion/5678',
-                        platform: 'Reddit',
-                        date: '2024-01-20',
-                        preview: 'Analysis of how items are stored and managed in memory...',
-                        replies: 45,
-                        relevance: 88
-                    }
-                ]
-            };
-        }
-
-        function toggleCommunitySection(sectionId) {
-            const content = document.getElementById(sectionId);
-            const icon = content.parentElement.querySelector('.toggle-icon');
-
-            if (content.style.display === 'none') {
-                content.style.display = 'block';
-                icon.textContent = '▼';
-            } else {
-                content.style.display = 'none';
-                icon.textContent = '▶';
-            }
-        }
-
-        function refreshCommunity(md5) {
-            const fileInfo = { md5, name: 'Selected Binary' };
-            loadCommunityKnowledge(fileInfo);
-        }
-
-        function searchCommunity() {
-            const searchTerm = document.getElementById('communitySearch').value;
-            filterCommunityData(searchTerm);
-        }
-
-        function filterCommunityData(searchTerm) {
-            if (!searchTerm) return;
-
-            // Filter displayed community data based on search term
-            const allItems = document.querySelectorAll('.repo-card, .insight-card, .function-knowledge-item, .discussion-item');
-
-            allItems.forEach(item => {
-                const text = item.textContent.toLowerCase();
-                if (text.includes(searchTerm.toLowerCase())) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        }
-
-        function triggerCommunityMining(md5) {
-            // Trigger community mining for specific binary
-            alert('Triggering community mining - this would start background mining process for the selected binary');
-        }
-
-        // Placeholder functions for tab-specific actions
-        function refreshAssembly() { console.log('Refreshing assembly...'); }
-        function exportAssembly() { console.log('Exporting assembly...'); }
-        function generateDocs() { console.log('Generating documentation...'); }
-        function exportDocs() { console.log('Exporting documentation...'); }
-        function generateDocumentation(filename) {
-            // TODO: Integrate with AI orchestration service
-            console.log('Generating AI documentation for:', filename);
-        }
-        function refreshCommunity() { console.log('Refreshing community data...'); }
-        function searchCommunity() { console.log('Searching community knowledge...'); }
     </script>
 </body>
 

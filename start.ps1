@@ -1,1 +1,0 @@
-scripts/core/start.ps1

@@ -1,0 +1,18 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json
+
+spring:
+  application:
+    name: d2-version-comparison-api
+  datasource:
+    url: jdbc:postgresql://${BSIM_DB_HOST:localhost}:${BSIM_DB_PORT:5432}/${BSIM_DB_NAME:bsim}
+    username: ${BSIM_DB_USER:bsim_user}
+    password: ${BSIM_DB_PASSWORD:}
+    hikari:
+      read-only: true
+      # Start even if the database is not ready yet; /api/health reports it.
+      initialization-fail-timeout: -1
+      connection-timeout: 5000

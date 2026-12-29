@@ -1,1 +1,0 @@
-scripts/core/stop.sh
