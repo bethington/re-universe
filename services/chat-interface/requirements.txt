@@ -23,7 +23,7 @@ python-jose[cryptography]==3.5.0
 passlib[bcrypt]==1.7.4
 
 # WebSocket and real-time features
-python-socketio==5.11.0
+python-socketio==5.20.0
 
 # Monitoring and logging
 structlog==23.2.0
