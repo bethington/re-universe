@@ -1,1 +1,0 @@
-scripts/testing/test-connectivity.sh

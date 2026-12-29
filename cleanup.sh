@@ -1,1 +1,0 @@
-scripts/core/cleanup.sh

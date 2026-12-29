@@ -1,1 +1,0 @@
-scripts/backup/backup.sh
